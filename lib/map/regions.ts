@@ -102,7 +102,7 @@ export const REGIONS: Region[] = [
     blurb: "Private equity, property, hedge funds and crypto: what they are and what they cost.",
     teaser: "Private equity, property, hedge funds and crypto: what they are and what they cost.",
     x: 880,
-    y: 560,
+    y: 540,
     nearest: "index-funds",
   },
   {
