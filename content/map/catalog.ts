@@ -30,6 +30,8 @@ export const CATALOG: CatalogEntry[] = [
   { id: "hedging-or-speculating", region: "managing-risk", title: "Hedging or Speculating?", competency: "I can tell hedging from speculating, and why most leveraged retail traders lose", easierAfter: ["forwards-futures"] },
   { id: "put-call-parity", region: "managing-risk", title: "Put-Call Parity", competency: "I can explain why a call, a put and the share must be priced in step", easierAfter: ["calls-and-puts"] },
   { id: "company-worth", region: "stocks", title: "What Is a Company Worth?", competency: "I can explain what a discounted cash flow says a company is worth, and why it is only an estimate", easierAfter: ["compounding", "cash-flow"] },
+  { id: "valuing-multiples", region: "stocks", title: "Valuing with Multiples", competency: "I can value a company against its peers using P/E and EV/EBITDA", easierAfter: ["company-worth", "profitability"] },
+  { id: "required-return", region: "stocks", title: "The Return Shareholders Require", competency: "I can estimate a cost of equity with CAPM, and say why it's only an estimate", easierAfter: ["estimating-beta", "central-banks-rates"] },
   { id: "what-is-a-bond", region: "bonds", title: "What a Bond Is", competency: "I can explain what a bond promises: face value, coupon and maturity", easierAfter: [] },
   { id: "bond-prices-yields", region: "bonds", title: "Bond Prices and Yields", competency: "I can explain why a bond's price falls when market yields rise", easierAfter: ["compounding", "what-is-a-bond"] },
   { id: "duration", region: "bonds", title: "Duration", competency: "I can estimate how much a bond's price moves when rates change", easierAfter: ["bond-prices-yields"] },

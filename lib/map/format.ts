@@ -25,7 +25,7 @@ export function formatValue(v: number, unit: Unit): string {
 }
 
 const AS_PCT = /rate|growth|margin|weight|\bratio|return|fee|roe|yield|spread|inflation|probability|recovery|share\b|σ|^[rgw]$/i;
-const AS_COUNT = /years|shares|units|days|passed|duration|beta|unemployed|lab(ou|o)r force/i;
+const AS_COUNT = /years|shares|units|days|passed|duration|beta|unemployed|lab(ou|o)r force|p\/e|ev\/ebitda|multiple/i;
 
 /** The unit an input is shown in: rates as percentages, counts as plain numbers, otherwise the step's unit. */
 export function inputUnit(name: string, stepUnit: Unit): Unit {

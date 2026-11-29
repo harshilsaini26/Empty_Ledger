@@ -288,6 +288,14 @@ export const SOURCES: Source[] = [
     license: PD,
     aiReadable: true,
   },
+  {
+    id: "investor-gov-pe",
+    title: "Investor.gov, Price-earnings (P/E) Ratio",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/price-earnings-pe-ratio",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
 ];
 
 const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));

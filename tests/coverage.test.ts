@@ -17,8 +17,9 @@ describe("coverage", () => {
     const fsa = rows.find((r) => r.topic === "FSA")!;
     expect(fsa.meets).toBe(true);
   });
-  it("meets the one-third target in every topic topped up so far", () => {
-    const meets = Object.fromEntries(coverage(NODES).map((r) => [r.topic, r.meets]));
-    for (const t of ["QM", "ECO", "FSA", "DER", "ALT", "PM", "FI", "ETH", "CF"]) expect(meets[t], t).toBe(true);
+  it("meets the one-third target in every topic", () => {
+    const rows = coverage(NODES);
+    expect(rows.filter((r) => !r.meets).map((r) => r.topic)).toEqual([]);
+    expect(rows.reduce((s, r) => s + r.modulesCovered, 0)).toBeGreaterThanOrEqual(44);
   });
 });
