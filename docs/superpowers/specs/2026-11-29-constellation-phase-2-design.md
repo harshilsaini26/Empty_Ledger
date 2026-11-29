@@ -1,6 +1,6 @@
 # Learning Map, phase 2: every constellation lit
 
-**Status:** draft for Harshil's approval, 29 November 2026
+**Status:** approved by Harshil, 29 November 2026
 **Builds on:** `docs/superpowers/specs/2026-11-29-learning-map-phase-1-design.md`. Everything in its sections 5, 7 and 8 (vocabulary, content model, content rules) still holds unless this document says otherwise.
 **Input:** Harshil's "Finance App Curriculum and Sources" research document (29 November 2026). We used it to choose topics and sources. Nothing from it is copied into learner text.
 
