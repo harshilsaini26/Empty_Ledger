@@ -93,3 +93,15 @@ describe("sandbox defaults", () => {
     expect(dcfValue(d.fcf, d.r, d.g)!).toBeCloseTo(cw.work.steps[2].result, 1);
   });
 });
+
+describe("summary grammar", () => {
+  it("uses 'an' before rates read aloud with a vowel sound", () => {
+    expect(dcfSummary({ fcf: [100, 110, 120], r: 0.115, g: 0.03 })).toMatch(/^At an 11\.5% discount rate/);
+    expect(dcfSummary({ fcf: [100, 110, 120], r: 0.08, g: 0.03 })).toMatch(/^At an 8\.0% discount rate/);
+    expect(bondSummary({ face: 1000, couponRate: 0.08, years: 3, yld: 0.06 })).toMatch(/paying an 8\.0% coupon/);
+    expect(bondSummary({ face: 1000, couponRate: 0.05, years: 3, yld: 0.06 })).toMatch(/paying a 5\.0% coupon/);
+    expect(bondSummary({ face: 1000, couponRate: 0.05, years: 8, yld: 0.06 })).toMatch(/^An 8-year bond/);
+    expect(bondSummary({ face: 1000, couponRate: 0.05, years: 11, yld: 0.06 })).toMatch(/^An 11-year bond/);
+  });
+});
+

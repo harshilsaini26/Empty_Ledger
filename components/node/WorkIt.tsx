@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { QuizCard, type QuizItem } from "@/components/QuizCard";
 import { StepList } from "@/components/walkthrough/StepList";
+import { Sandbox } from "@/components/node/sandbox/Sandbox";
 import type { BankCompany } from "@/lib/game/bank";
 import { useProgress } from "@/lib/game/progress";
 import { DRILLS, drillQuestion, pick, rng } from "@/lib/game/questions";
@@ -48,6 +49,12 @@ export function WorkIt({ id, work, bank }: { id: string; work: PublicNode["work"
       <div className="mt-5">
         <StepList steps={work.steps} />
       </div>
+
+      {work.sandbox && (
+        <div className="mt-10">
+          <Sandbox id={work.sandbox} />
+        </div>
+      )}
 
       <section className="mt-10">
         <h2 className="text-3xl">Try it on real companies</h2>

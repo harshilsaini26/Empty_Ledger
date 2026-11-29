@@ -73,6 +73,9 @@ export const FREQUENCIES: { perYear: number; label: string; words: string }[] = 
 
 const usd = (v: number) => formatValue(v, "usd");
 const pct = (v: number) => formatValue(v, "pct");
+/** "a 5.0%" but "an 8.0%" or "an 11.5%": the article follows how the number sounds. */
+const article = (s: string) => (/^(8|11|18)(\D|$)|^8\d/.test(s) ? "an" : "a");
+const aPct = (v: number) => `${article(pct(v))} ${pct(v)}`;
 
 export function compoundingSummary(p: CompoundingParams): string {
   const end = futureValue(p.amount, p.rate, p.years, p.perYear);
@@ -89,12 +92,12 @@ export function bondSummary(p: BondParams): string {
       : price < p.face
         ? `below ${face}, because buyers want more than the coupon pays`
         : `above ${face}, because the coupon pays more than buyers want`;
-  const year = p.years === 1 ? "1-year" : `${p.years}-year`;
-  return `A ${year} bond paying a ${pct(p.couponRate)} coupon is worth ${usd(price)} when buyers want ${pct(p.yld)}. That is ${why}.`;
+  const a = article(String(p.years));
+  return `${a[0].toUpperCase()}${a.slice(1)} ${p.years}-year bond paying ${aPct(p.couponRate)} coupon is worth ${usd(price)} when buyers want ${pct(p.yld)}. That is ${why}.`;
 }
 
 export function dcfSummary(p: DcfParams): string {
   const v = dcfValue(p.fcf, p.r, p.g);
   if (v === null) return "With the discount rate at or below growth, this model has no answer. Set the discount rate above growth.";
-  return `At a ${pct(p.r)} discount rate and ${pct(p.g)} growth, the company is worth ${usd(v)} million. A higher discount rate or lower growth makes it worth less.`;
+  return `At ${aPct(p.r)} discount rate and ${pct(p.g)} growth, the company is worth ${usd(v)} million. A higher discount rate or lower growth makes it worth less.`;
 }
