@@ -154,6 +154,12 @@ export function trailProgress(p: Progress, t: Trail): { done: number; total: num
   return { done, total: t.stars.length, next };
 }
 
+/** Where Resume opens a trail: the last star seen in it, if it is still in the trail, else its first star. */
+export function resumeTarget(p: Progress, t: Trail): string {
+  const last = p.trailLast[t.id];
+  return last && t.stars.includes(last) ? last : t.stars[0];
+}
+
 export function continueTarget(p: Progress, trails: Trail[], exists: (id: string) => boolean): string | null {
   const t = p.activeTrail ? trails.find((x) => x.id === p.activeTrail) : undefined;
   if (t) return trailProgress(p, t).next;

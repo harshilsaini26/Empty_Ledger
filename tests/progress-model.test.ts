@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY, PROVE_XP, VISIT_XP, badgesEarned, continueTarget, migrate, raise, stateOf, trailProgress } from "../lib/map/progress-model";
+import { EMPTY, PROVE_XP, VISIT_XP, badgesEarned, continueTarget, migrate, raise, resumeTarget, stateOf, trailProgress } from "../lib/map/progress-model";
 import { CATALOG as NODES } from "../content/map/catalog";
 import { nodeById } from "../content/map";
 import { TRAILS } from "../lib/map/trails";
@@ -70,5 +70,16 @@ describe("trails and continue", () => {
     const onTrail = { ...raise(EMPTY, health.stars[0], "visited").p, activeTrail: health.id };
     expect(continueTarget(onTrail, TRAILS, exists)).toBe(health.stars[1]);
     expect(continueTarget({ ...EMPTY, activeTrail: "gone", lastStar: "gone-too" }, TRAILS, exists)).toBeNull();
+  });
+});
+
+describe("resumeTarget", () => {
+  const health = TRAILS[0];
+  it("resumes at the last star seen in the trail, or its first star", () => {
+    expect(resumeTarget(EMPTY, health)).toBe(health.stars[0]);
+    expect(resumeTarget({ ...EMPTY, trailLast: { [health.id]: health.stars[2] } }, health)).toBe(health.stars[2]);
+  });
+  it("ignores a remembered star that is no longer in the trail", () => {
+    expect(resumeTarget({ ...EMPTY, trailLast: { [health.id]: "removed-star" } }, health)).toBe(health.stars[0]);
   });
 });

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { track } from "@/lib/analytics";
 import type { Progress } from "@/lib/map/progress-model";
-import { trailProgress } from "@/lib/map/progress-model";
+import { resumeTarget, trailProgress } from "@/lib/map/progress-model";
 import type { Trail } from "@/lib/map/types";
 
 /** One card per trail: the question it answers, how far along you are, and Start or Resume. */
@@ -23,7 +23,7 @@ export function TrailCards({
         const { done, total } = trailProgress(p, t);
         const started = done > 0 || p.activeTrail === t.id;
         // Resume opens the last star visited in this trail, or its first star (spec R5 AC2).
-        const target = started ? (p.trailLast[t.id] ?? t.stars[0]) : t.stars[0];
+        const target = started ? resumeTarget(p, t) : t.stars[0];
         return (
           <li key={t.id} className="card flex flex-col p-5">
             <h3 className="text-2xl leading-tight">{t.title}</h3>
