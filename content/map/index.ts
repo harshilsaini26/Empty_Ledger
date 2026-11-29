@@ -14,6 +14,12 @@ import earningsQuality from "./financial-statements/earnings-quality";
 import distressScores from "./financial-statements/distress-scores";
 import banks from "./financial-statements/banks";
 import forecasting from "./financial-statements/forecasting";
+import compounding from "./time-value/compounding";
+import diversification from "./investing/diversification";
+import indexFunds from "./investing/index-funds";
+import retirementSpending from "./investing/retirement-spending";
+import companyWorth from "./stocks/company-worth";
+import budgetVsActual from "./financial-manager/budget-vs-actual";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -27,6 +33,12 @@ const ALL: MapNode[] = [
   distressScores,
   banks,
   forecasting,
+  compounding,
+  diversification,
+  indexFunds,
+  retirementSpending,
+  companyWorth,
+  budgetVsActual,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));

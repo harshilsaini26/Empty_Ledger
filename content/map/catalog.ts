@@ -14,4 +14,10 @@ export const CATALOG: CatalogEntry[] = [
   { id: "distress-scores", region: "financial-statements", title: "Distress & Strength Scores", competency: "I can explain what a distress score says about a company and where it misleads", easierAfter: ["liquidity-solvency"] },
   { id: "banks", region: "financial-statements", title: "Reading a Bank", competency: "I can read a bank's results, which work differently from other companies'", easierAfter: ["income-statement", "balance-sheet"] },
   { id: "forecasting", region: "financial-statements", title: "Simple Forecasting", competency: "I can turn a company's history into a simple, honest forecast", easierAfter: ["profitability"] },
+  { id: "compounding", region: "time-value", title: "Compounding", competency: "I can explain how compounding turns small, early savings into large sums", easierAfter: [] },
+  { id: "diversification", region: "investing", title: "Spreading Your Bets", competency: "I can explain why owning many different assets lowers risk without giving up return", easierAfter: ["compounding"] },
+  { id: "index-funds", region: "investing", title: "Index Funds", competency: "I can explain why low-cost index funds are hard for most investors to beat", easierAfter: ["diversification"] },
+  { id: "retirement-spending", region: "investing", title: "Spending in Retirement", competency: "I can explain the trade-offs in turning savings into an income that lasts", easierAfter: ["compounding"] },
+  { id: "budget-vs-actual", region: "financial-manager", title: "Budget Versus Actual", competency: "I can explain why actual results differ from the plan, line by line", easierAfter: ["income-statement"] },
+  { id: "company-worth", region: "stocks", title: "What Is a Company Worth?", competency: "I can explain what a discounted cash flow says a company is worth, and why it is only an estimate", easierAfter: ["compounding", "cash-flow"] },
 ];
