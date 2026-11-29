@@ -272,6 +272,22 @@ export const SOURCES: Source[] = [
     license: PD,
     aiReadable: true,
   },
+  {
+    id: "investor-gov-insider-trading",
+    title: "Investor.gov, Insider Trading",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/insider-trading",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-manipulation",
+    title: "Investor.gov, Market Manipulation",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/market-manipulation",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
 ];
 
 const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));

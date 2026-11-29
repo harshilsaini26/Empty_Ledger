@@ -43,6 +43,8 @@ import conflictsOfInterest from "./ethics/conflicts-of-interest";
 import yieldCurve from "./bonds/yield-curve";
 import governmentBonds from "./bonds/government-bonds";
 import pooledLoans from "./bonds/pooled-loans";
+import fairMarkets from "./ethics/fair-markets";
+import putCallParity from "./managing-risk/put-call-parity";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -85,6 +87,8 @@ const ALL: MapNode[] = [
   yieldCurve,
   governmentBonds,
   pooledLoans,
+  fairMarkets,
+  putCallParity,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));

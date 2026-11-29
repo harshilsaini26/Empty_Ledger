@@ -26,6 +26,7 @@ export const CATALOG: CatalogEntry[] = [
   { id: "forwards-futures", region: "managing-risk", title: "Forwards and Futures", competency: "I can explain how a forward or future locks in a price today", easierAfter: ["compounding"] },
   { id: "calls-and-puts", region: "managing-risk", title: "Options: Calls and Puts", competency: "I can draw what a call or put pays at expiry", easierAfter: ["forwards-futures"] },
   { id: "hedging-or-speculating", region: "managing-risk", title: "Hedging or Speculating?", competency: "I can tell hedging from speculating, and why most leveraged retail traders lose", easierAfter: ["forwards-futures"] },
+  { id: "put-call-parity", region: "managing-risk", title: "Put-Call Parity", competency: "I can explain why a call, a put and the share must be priced in step", easierAfter: ["calls-and-puts"] },
   { id: "company-worth", region: "stocks", title: "What Is a Company Worth?", competency: "I can explain what a discounted cash flow says a company is worth, and why it is only an estimate", easierAfter: ["compounding", "cash-flow"] },
   { id: "what-is-a-bond", region: "bonds", title: "What a Bond Is", competency: "I can explain what a bond promises: face value, coupon and maturity", easierAfter: [] },
   { id: "bond-prices-yields", region: "bonds", title: "Bond Prices and Yields", competency: "I can explain why a bond's price falls when market yields rise", easierAfter: ["compounding", "what-is-a-bond"] },
@@ -43,4 +44,5 @@ export const CATALOG: CatalogEntry[] = [
   { id: "why-trust-matters", region: "ethics", title: "Why Trust Matters in Finance", competency: "I can explain why finance only works when clients can trust advisers", easierAfter: [] },
   { id: "clients-first", region: "ethics", title: "Putting Clients First", competency: "I can tell when an adviser is acting in a client's interest and when they aren't", easierAfter: ["why-trust-matters", "index-funds"] },
   { id: "conflicts-of-interest", region: "ethics", title: "Conflicts of Interest", competency: "I can spot a conflict of interest and say how it should be handled", easierAfter: ["clients-first"] },
+  { id: "fair-markets", region: "ethics", title: "Fair and Honest Markets", competency: "I can explain why trading on inside information or spreading false rumours harms everyone", easierAfter: ["why-trust-matters"] },
 ];
