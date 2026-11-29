@@ -45,6 +45,8 @@ import governmentBonds from "./bonds/government-bonds";
 import pooledLoans from "./bonds/pooled-loans";
 import fairMarkets from "./ethics/fair-markets";
 import putCallParity from "./managing-risk/put-call-parity";
+import npvIrr from "./financial-manager/npv-irr";
+import debtAndEquity from "./financial-manager/debt-and-equity";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -89,6 +91,8 @@ const ALL: MapNode[] = [
   pooledLoans,
   fairMarkets,
   putCallParity,
+  npvIrr,
+  debtAndEquity,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));

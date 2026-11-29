@@ -19,6 +19,6 @@ describe("coverage", () => {
   });
   it("meets the one-third target in every topic topped up so far", () => {
     const meets = Object.fromEntries(coverage(NODES).map((r) => [r.topic, r.meets]));
-    for (const t of ["QM", "ECO", "FSA", "DER", "ALT", "PM", "FI", "ETH"]) expect(meets[t], t).toBe(true);
+    for (const t of ["QM", "ECO", "FSA", "DER", "ALT", "PM", "FI", "ETH", "CF"]) expect(meets[t], t).toBe(true);
   });
 });

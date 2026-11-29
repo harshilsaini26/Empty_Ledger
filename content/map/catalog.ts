@@ -23,6 +23,8 @@ export const CATALOG: CatalogEntry[] = [
   { id: "index-funds", region: "investing", title: "Index Funds", competency: "I can explain why low-cost index funds are hard for most investors to beat", easierAfter: ["diversification"] },
   { id: "retirement-spending", region: "investing", title: "Spending in Retirement", competency: "I can explain the trade-offs in turning savings into an income that lasts", easierAfter: ["compounding"] },
   { id: "budget-vs-actual", region: "financial-manager", title: "Budget Versus Actual", competency: "I can explain why actual results differ from the plan, line by line", easierAfter: ["income-statement"] },
+  { id: "npv-irr", region: "financial-manager", title: "Choosing Projects: NPV and IRR", competency: "I can rank projects by net present value and explain where IRR misleads", easierAfter: ["compounding"] },
+  { id: "debt-and-equity", region: "financial-manager", title: "Mixing Debt and Equity", competency: "I can explain how borrowing changes risk and return for owners", easierAfter: ["returns-dupont", "npv-irr"] },
   { id: "forwards-futures", region: "managing-risk", title: "Forwards and Futures", competency: "I can explain how a forward or future locks in a price today", easierAfter: ["compounding"] },
   { id: "calls-and-puts", region: "managing-risk", title: "Options: Calls and Puts", competency: "I can draw what a call or put pays at expiry", easierAfter: ["forwards-futures"] },
   { id: "hedging-or-speculating", region: "managing-risk", title: "Hedging or Speculating?", competency: "I can tell hedging from speculating, and why most leveraged retail traders lose", easierAfter: ["forwards-futures"] },
