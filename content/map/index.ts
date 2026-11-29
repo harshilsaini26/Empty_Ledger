@@ -14,6 +14,9 @@ import earningsQuality from "./financial-statements/earnings-quality";
 import distressScores from "./financial-statements/distress-scores";
 import banks from "./financial-statements/banks";
 import forecasting from "./financial-statements/forecasting";
+import cashVsAccrual from "./financial-statements/cash-vs-accrual";
+import capitalizeOrExpense from "./financial-statements/capitalize-or-expense";
+import commonSize from "./financial-statements/common-size";
 import compounding from "./time-value/compounding";
 import diversification from "./investing/diversification";
 import indexFunds from "./investing/index-funds";
@@ -33,6 +36,9 @@ const ALL: MapNode[] = [
   distressScores,
   banks,
   forecasting,
+  cashVsAccrual,
+  capitalizeOrExpense,
+  commonSize,
   compounding,
   diversification,
   indexFunds,

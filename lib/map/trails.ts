@@ -5,8 +5,8 @@ export const TRAILS: Trail[] = [
   {
     id: "company-health",
     title: "Is this company healthy?",
-    question: "Seven stars from the income statement to a distress score.",
-    stars: ["income-statement", "balance-sheet", "cash-flow", "profitability", "liquidity-solvency", "earnings-quality", "distress-scores"],
+    question: "Eight stars from the income statement to a distress score.",
+    stars: ["income-statement", "cash-vs-accrual", "balance-sheet", "cash-flow", "profitability", "liquidity-solvency", "earnings-quality", "distress-scores"],
   },
   {
     id: "company-worth",
