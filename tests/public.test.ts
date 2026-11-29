@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toPublic, toQuizItem } from "../lib/map/public";
-import { formatValue } from "../lib/map/format";
+import { formatValue, inputUnit } from "../lib/map/format";
 import { NODES, nodeById } from "../content/map";
 
 describe("toPublic", () => {
@@ -51,5 +51,14 @@ describe("toQuizItem", () => {
     expect(item.choices).toHaveLength(3);
     expect(item.whys).toEqual(q.options.map((o) => o.why));
     expect(item.explain).toBe(q.options[q.answer].why);
+  });
+});
+
+describe("inputUnit", () => {
+  it("shows new rate-like inputs as percentages and measures as plain", () => {
+    for (const n of ["Yield", "Market yield", "Spread", "Inflation", "Probability", "Recovery", "Unemployed share"]) expect(inputUnit(n, "usd"), n).toBe("pct");
+    for (const n of ["Duration", "Beta", "Unemployed", "Labour force"]) expect(inputUnit(n, "pct"), n).toBe("plain");
+    expect(formatValue(-0.07, "pct")).toBe("-7.0%");
+    expect(formatValue(-27.25, "usd")).toBe("-$27.25");
   });
 });

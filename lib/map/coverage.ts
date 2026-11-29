@@ -8,6 +8,9 @@ export interface CoverageRow {
   modulesCovered: number;
   outcomes: number;
   outcomesTagged: number;
+  /** A third of the topic's modules, rounded up. */
+  target: number;
+  meets: boolean;
 }
 
 const TOPICS: TopicCode[] = ["QM", "ECO", "CF", "FSA", "EQ", "FI", "DER", "ALT", "PM", "ETH"];
@@ -25,10 +28,14 @@ export function coverage(nodes: MapNode[]): CoverageRow[] {
   }
   return TOPICS.map((topic) => {
     const mine = MODULES.filter((m) => m.topic === topic);
+    const covered = mine.filter((m) => modules.has(m.id)).length;
+    const target = Math.ceil(mine.length / 3);
     return {
       topic,
       modules: mine.length,
-      modulesCovered: mine.filter((m) => modules.has(m.id)).length,
+      modulesCovered: covered,
+      target,
+      meets: covered >= target,
       outcomes: mine.reduce((s, m) => s + m.outcomes, 0),
       outcomesTagged: [...outcomes].filter((o) => o.startsWith(`${topic}.`)).length,
     };

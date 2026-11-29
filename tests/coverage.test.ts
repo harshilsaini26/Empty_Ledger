@@ -10,4 +10,11 @@ describe("coverage", () => {
     const fsa = rows.find((r) => r.topic === "FSA")!;
     expect(fsa.modulesCovered).toBeGreaterThanOrEqual(7);
   });
+  it("sets a one-third target per topic", () => {
+    const rows = coverage(NODES);
+    const t = Object.fromEntries(rows.map((r) => [r.topic, r.target]));
+    expect(t).toEqual({ QM: 4, ECO: 3, CF: 3, FSA: 4, EQ: 4, FI: 7, DER: 4, ALT: 3, PM: 2, ETH: 4 });
+    const fsa = rows.find((r) => r.topic === "FSA")!;
+    expect(fsa.meets).toBe(true);
+  });
 });
