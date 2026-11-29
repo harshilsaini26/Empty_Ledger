@@ -50,4 +50,7 @@ describe("map content", () => {
     for (const o of ["FSA.02.5", "FSA.03.5", "FSA.05.1", "FSA.11.2"]) expect(p.cfa.outcomes).toContain(o);
     expect(p.prove.length).toBeLessThanOrEqual(6);
   });
+  it("lights every constellation", () => {
+    for (const r of REGION_IDS) expect(nodesIn(r).length, r).toBeGreaterThanOrEqual(1);
+  });
 });

@@ -4,8 +4,12 @@ import { NODES, nodeById } from "../content/map";
 import { ALL_ACTIVITY_IDS } from "../lib/map/activities";
 
 describe("trails", () => {
-  it("has the three launch trails", () => {
-    expect(TRAILS.map((t) => t.id)).toEqual(["company-health", "company-worth", "beginner-investor"]);
+  it("has the launch trails plus the rates trail", () => {
+    expect(TRAILS.map((t) => t.id)).toEqual(["company-health", "company-worth", "beginner-investor", "rates"]);
+  });
+  it("crosses regions on the rates trail", () => {
+    const regions = new Set(TRAILS.find((t) => t.id === "rates")!.stars.map((s) => nodeById(s)!.region));
+    expect([...regions].sort()).toEqual(["bonds", "economics", "stocks"]);
   });
   it("uses 4 to 8 stars that all exist", () => {
     for (const t of TRAILS) {

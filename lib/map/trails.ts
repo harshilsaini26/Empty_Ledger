@@ -20,6 +20,12 @@ export const TRAILS: Trail[] = [
     question: "Four stars on growing savings, spreading risk and making the money last.",
     stars: ["compounding", "diversification", "index-funds", "retirement-spending"],
   },
+  {
+    id: "rates",
+    title: "Why does everything fall when rates go up?",
+    question: "Five stars from a central bank's decision to the price of a company.",
+    stars: ["central-banks-rates", "bond-prices-yields", "duration", "credit-risk", "company-worth"],
+  },
 ];
 
 const BY_ID = new Map(TRAILS.map((t) => [t.id, t]));
