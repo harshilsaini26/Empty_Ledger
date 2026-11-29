@@ -23,7 +23,7 @@ export function DcfSandbox() {
       </p>
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-right font-mono text-sm">
-          <caption className="mb-2 text-left font-sans text-xs text-muted">Company value in $ millions. Rows are discount rates, columns are growth rates.</caption>
+          <caption className="mb-2 text-left font-sans text-xs text-muted">Company value in $ millions. Rows are discount rates, columns are growth rates. — means the discount rate is at or below growth, so the model has no answer.</caption>
           <thead>
             <tr>
               <th scope="col" className="p-1.5 text-left font-sans text-xs text-muted">

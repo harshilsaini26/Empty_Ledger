@@ -101,3 +101,10 @@ export function dcfSummary(p: DcfParams): string {
   if (v === null) return "With the discount rate at or below growth, this model has no answer. Set the discount rate above growth.";
   return `At ${aPct(p.r)} discount rate and ${pct(p.g)} growth, the company is worth ${usd(v)} million. A higher discount rate or lower growth makes it worth less.`;
 }
+
+/** Short dollar labels for a chart axis: $500, $1.5k, $12.5k, $150k. */
+export function axisUsd(v: number): string {
+  if (Math.abs(v) < 1000) return `$${Math.round(v)}`;
+  const k = v / 1000;
+  return `$${Math.abs(k) < 100 ? k.toFixed(1).replace(/\.0$/, "") : Math.round(k)}k`;
+}

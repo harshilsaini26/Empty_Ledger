@@ -3,10 +3,9 @@ import { useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Slider } from "@/components/research/Slider";
 import { formatValue } from "@/lib/map/format";
-import { compoundingSummary, FREQUENCIES, growthPath, SANDBOX_DEFAULTS } from "@/lib/map/sandbox";
+import { axisUsd, compoundingSummary, FREQUENCIES, growthPath, SANDBOX_DEFAULTS } from "@/lib/map/sandbox";
 
 const usd = (v: number) => formatValue(v, "usd");
-const short = (v: number) => (v >= 1000 ? `$${Math.round(v / 1000)}k` : `$${Math.round(v)}`);
 
 export function CompoundingSandbox() {
   const d = SANDBOX_DEFAULTS.compounding;
@@ -44,7 +43,7 @@ export function CompoundingSandbox() {
           <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid stroke="var(--line)" vertical={false} />
             <XAxis dataKey="year" tick={{ fill: "var(--muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
-            <YAxis tickFormatter={short} tick={{ fill: "var(--muted)", fontSize: 12 }} axisLine={false} tickLine={false} width={48} />
+            <YAxis tickFormatter={axisUsd} tick={{ fill: "var(--muted)", fontSize: 12 }} axisLine={false} tickLine={false} width={48} />
             <Tooltip formatter={(v) => usd(Number(v))} labelFormatter={(y) => `Year ${y}`} contentStyle={{ background: "var(--panel)", border: "1px solid var(--line)", color: "var(--ink)" }} />
             <Area type="monotone" dataKey="value" name="Value" stroke="var(--accent)" fill="var(--accent-soft)" strokeWidth={2} isAnimationActive={false} />
           </AreaChart>

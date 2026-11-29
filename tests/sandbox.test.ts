@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { DcfSandbox } from "../components/node/sandbox/DcfSandbox";
+import { axisUsd } from "../lib/map/sandbox";
 import { bondPrice, bondSummary, compoundingSummary, dcfGrid, dcfSummary, dcfValue, futureValue, growthPath, priceYieldCurve, SANDBOX_DEFAULTS } from "../lib/map/sandbox";
 import { nodeById } from "../content/map";
 
@@ -105,3 +109,15 @@ describe("summary grammar", () => {
   });
 });
 
+
+describe("final review fixes", () => {
+  it("labels the compounding axis without repeats or wrong roundings", () => {
+    expect([0, 500, 1000, 1500, 2000].map(axisUsd)).toEqual(["$0", "$500", "$1k", "$1.5k", "$2k"]);
+    expect(axisUsd(12_500)).toBe("$12.5k");
+    expect(axisUsd(150_000)).toBe("$150k");
+  });
+  it("explains the dash cells in the DCF table", () => {
+    const html = renderToStaticMarkup(createElement(DcfSandbox));
+    expect(html).toContain("— means the discount rate is at or below growth, so the model has no answer.");
+  });
+});
