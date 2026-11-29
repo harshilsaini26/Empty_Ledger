@@ -22,6 +22,10 @@ import indexFunds from "./investing/index-funds";
 import retirementSpending from "./investing/retirement-spending";
 import companyWorth from "./stocks/company-worth";
 import budgetVsActual from "./financial-manager/budget-vs-actual";
+import whatIsABond from "./bonds/what-is-a-bond";
+import bondPricesYields from "./bonds/bond-prices-yields";
+import duration from "./bonds/duration";
+import creditRisk from "./bonds/credit-risk";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -43,6 +47,10 @@ const ALL: MapNode[] = [
   retirementSpending,
   companyWorth,
   budgetVsActual,
+  whatIsABond,
+  bondPricesYields,
+  duration,
+  creditRisk,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));

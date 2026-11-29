@@ -112,6 +112,30 @@ export const SOURCES: Source[] = [
     license: "Terms not yet read",
     aiReadable: false,
   },
+  {
+    id: "investor-gov-bonds",
+    title: "Investor.gov, Bonds: FAQs",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/bonds-or-fixed-income-products/bonds",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-rate-risk",
+    title: "Investor.gov, Investor Bulletin: When interest rates go up, prices of fixed-rate bonds fall",
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-86",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-corp-bonds",
+    title: "Investor.gov, What Are Corporate Bonds?",
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/what-are",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
 ];
 
 const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));
