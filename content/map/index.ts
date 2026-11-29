@@ -16,13 +16,30 @@ import banks from "./financial-statements/banks";
 import forecasting from "./financial-statements/forecasting";
 import cashVsAccrual from "./financial-statements/cash-vs-accrual";
 import capitalizeOrExpense from "./financial-statements/capitalize-or-expense";
-import commonSize from "./financial-statements/common-size";
 import compounding from "./time-value/compounding";
 import diversification from "./investing/diversification";
 import indexFunds from "./investing/index-funds";
 import retirementSpending from "./investing/retirement-spending";
 import companyWorth from "./stocks/company-worth";
 import budgetVsActual from "./financial-manager/budget-vs-actual";
+import whatIsABond from "./bonds/what-is-a-bond";
+import bondPricesYields from "./bonds/bond-prices-yields";
+import duration from "./bonds/duration";
+import creditRisk from "./bonds/credit-risk";
+import describingReturns from "./statistics/describing-returns";
+import estimatingBeta from "./statistics/estimating-beta";
+import marketStructures from "./economics/market-structures";
+import businessCycle from "./economics/business-cycle";
+import centralBanksRates from "./economics/central-banks-rates";
+import forwardsFutures from "./managing-risk/forwards-futures";
+import callsAndPuts from "./managing-risk/calls-and-puts";
+import hedgingOrSpeculating from "./managing-risk/hedging-or-speculating";
+import privateEquity from "./alternatives/private-equity";
+import realEstateReits from "./alternatives/real-estate-reits";
+import hedgeFundFees from "./alternatives/hedge-fund-fees";
+import whyTrustMatters from "./ethics/why-trust-matters";
+import clientsFirst from "./ethics/clients-first";
+import conflictsOfInterest from "./ethics/conflicts-of-interest";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -38,13 +55,30 @@ const ALL: MapNode[] = [
   forecasting,
   cashVsAccrual,
   capitalizeOrExpense,
-  commonSize,
   compounding,
   diversification,
   indexFunds,
   retirementSpending,
   companyWorth,
   budgetVsActual,
+  whatIsABond,
+  bondPricesYields,
+  duration,
+  creditRisk,
+  describingReturns,
+  estimatingBeta,
+  marketStructures,
+  businessCycle,
+  centralBanksRates,
+  forwardsFutures,
+  callsAndPuts,
+  hedgingOrSpeculating,
+  privateEquity,
+  realEstateReits,
+  hedgeFundFees,
+  whyTrustMatters,
+  clientsFirst,
+  conflictsOfInterest,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));

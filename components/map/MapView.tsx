@@ -97,7 +97,8 @@ export function MapView() {
               ))}
             </ul>
             <p className="px-2 pb-1 text-xs text-[var(--sky-dim)]">
-              Hollow: not started · Grey: visited · Coloured: worked through · Gold: proven. Dashed rings are being charted.
+              Hollow: not started · Grey: visited · Coloured: worked through · Gold: proven.
+              {regions.some((r) => r.stars.length === 0) && " Dashed rings are being charted."}
             </p>
           </div>
           <div ref={panelRef} className="scroll-mt-24">

@@ -83,3 +83,24 @@ describe("resumeTarget", () => {
     expect(resumeTarget({ ...EMPTY, trailLast: { [health.id]: "removed-star" } }, health)).toBe(health.stars[0]);
   });
 });
+
+describe("merged stars", () => {
+  it("moves a removed star's record onto its replacement, keeping the higher state and best", () => {
+    const p = migrate({ v: 2, nodes: { "common-size": { s: 3, best: 0.8 }, profitability: { s: 2, best: 0.4 } } });
+    expect(p.nodes["common-size"]).toBeUndefined();
+    expect(p.nodes.profitability).toEqual({ s: 3, best: 0.8 });
+  });
+  it("never lowers the replacement", () => {
+    const p = migrate({ v: 2, nodes: { "common-size": { s: 1 }, profitability: { s: 3, best: 0.9 } } });
+    expect(p.nodes.profitability).toEqual({ s: 3, best: 0.9 });
+  });
+  it("repoints lastStar and trail pointers", () => {
+    const p = migrate({ v: 2, lastStar: "common-size", trailLast: { "company-health": "common-size" }, nodes: {} });
+    expect(p.lastStar).toBe("profitability");
+    expect(p.trailLast["company-health"]).toBe("profitability");
+  });
+  it("is the same after a second load", () => {
+    const once = migrate({ v: 2, nodes: { "common-size": { s: 2, best: 0.5 } } });
+    expect(migrate(once)).toEqual(once);
+  });
+});
