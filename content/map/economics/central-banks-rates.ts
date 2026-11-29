@@ -20,9 +20,9 @@ export default {
     visual: { kind: "flow", steps: ["The central bank sets its policy rate", "Banks change loan and deposit rates", "Bond yields and share prices adjust", "Spending and inflation respond"] },
   },
   work: {
-    intro: "A central bank's policy rate is 5.25% while inflation runs at 3%.",
+    intro: "A central bank's policy rate is 5.5% while inflation runs at 3%.",
     steps: [
-      { label: "Real policy rate", formula: "Policy rate − Inflation", inputs: { "Policy rate": 0.0525, Inflation: 0.03 }, unit: "pct", evaluate: (i) => i["Policy rate"] - i.Inflation, result: 0.0225, note: "A real rate well above zero is meant to slow spending." },
+      { label: "Real policy rate", formula: "Policy rate − Inflation", inputs: { "Policy rate": 0.055, Inflation: 0.03 }, unit: "pct", evaluate: (i) => i["Policy rate"] - i.Inflation, result: 0.025, note: "A real rate well above zero is meant to slow spending." },
       { label: "Extra yearly interest on a loan", formula: "Loan × (New rate − Old rate)", inputs: { Loan: 200000, "New rate": 0.065, "Old rate": 0.06 }, unit: "usd", evaluate: (i) => i.Loan * (i["New rate"] - i["Old rate"]), result: 1000, note: "Half a point more on a $200,000 loan costs $1,000 a year." },
     ],
     drills: [],

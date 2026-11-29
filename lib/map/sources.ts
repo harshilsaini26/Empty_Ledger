@@ -176,6 +176,46 @@ export const SOURCES: Source[] = [
     license: PD,
     aiReadable: true,
   },
+  {
+    id: "cftc-futures-basics",
+    title: "CFTC, Basics of Futures Trading",
+    url: "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/FuturesMarketBasics/index.htm",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-options",
+    title: "Investor.gov, An Introduction to Options (Investor Bulletin)",
+    url: "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-private-equity",
+    title: "Investor.gov, Private Equity Funds",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds/private-equity",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-reits",
+    title: "Investor.gov, Real Estate Investment Trusts (REITs)",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/real-estate-investment-trusts-reits",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-hedge-funds",
+    title: "Investor.gov, Hedge Funds",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/private-investment-funds/hedge-funds",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
 ];
 
 const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));

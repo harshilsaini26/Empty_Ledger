@@ -22,7 +22,7 @@ export default {
   work: {
     intro: "Over five years of monthly data, a stock's returns and the market's returns were measured.",
     steps: [
-      { label: "Beta", formula: "Covariance ÷ Market variance", inputs: { Covariance: 0.0024, "Market variance": 0.002 }, unit: "x", evaluate: (i) => i.Covariance / i["Market variance"], result: 1.2, note: "The stock tends to move 1.2 points for each point the market moves." },
+      { label: "Beta", formula: "Covariance ÷ Market variance", inputs: { Covariance: 0.03, "Market variance": 0.025 }, unit: "x", evaluate: (i) => i.Covariance / i["Market variance"], result: 1.2, note: "The stock tends to move 1.2 points for each point the market moves." },
       { label: "Expected stock return if the market gains 5%", formula: "Beta × Market return", inputs: { Beta: 1.2, "Market return": 0.05 }, unit: "pct", evaluate: (i) => i.Beta * i["Market return"], result: 0.06, note: "This assumes the line passes through zero." },
     ],
     drills: [],

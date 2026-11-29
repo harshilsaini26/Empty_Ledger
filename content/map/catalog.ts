@@ -23,6 +23,9 @@ export const CATALOG: CatalogEntry[] = [
   { id: "index-funds", region: "investing", title: "Index Funds", competency: "I can explain why low-cost index funds are hard for most investors to beat", easierAfter: ["diversification"] },
   { id: "retirement-spending", region: "investing", title: "Spending in Retirement", competency: "I can explain the trade-offs in turning savings into an income that lasts", easierAfter: ["compounding"] },
   { id: "budget-vs-actual", region: "financial-manager", title: "Budget Versus Actual", competency: "I can explain why actual results differ from the plan, line by line", easierAfter: ["income-statement"] },
+  { id: "forwards-futures", region: "managing-risk", title: "Forwards and Futures", competency: "I can explain how a forward or future locks in a price today", easierAfter: ["compounding"] },
+  { id: "calls-and-puts", region: "managing-risk", title: "Options: Calls and Puts", competency: "I can draw what a call or put pays at expiry", easierAfter: ["forwards-futures"] },
+  { id: "hedging-or-speculating", region: "managing-risk", title: "Hedging or Speculating?", competency: "I can tell hedging from speculating, and why most leveraged retail traders lose", easierAfter: ["forwards-futures"] },
   { id: "company-worth", region: "stocks", title: "What Is a Company Worth?", competency: "I can explain what a discounted cash flow says a company is worth, and why it is only an estimate", easierAfter: ["compounding", "cash-flow"] },
   { id: "what-is-a-bond", region: "bonds", title: "What a Bond Is", competency: "I can explain what a bond promises: face value, coupon and maturity", easierAfter: [] },
   { id: "bond-prices-yields", region: "bonds", title: "Bond Prices and Yields", competency: "I can explain why a bond's price falls when market yields rise", easierAfter: ["compounding", "what-is-a-bond"] },
@@ -31,4 +34,7 @@ export const CATALOG: CatalogEntry[] = [
   { id: "market-structures", region: "economics", title: "How Markets Compete", competency: "I can explain how market structure shapes a firm's pricing power and margins", easierAfter: ["profitability"] },
   { id: "business-cycle", region: "economics", title: "The Business Cycle", competency: "I can read GDP, unemployment and inflation to say where an economy is in its cycle", easierAfter: [] },
   { id: "central-banks-rates", region: "economics", title: "Central Banks and Interest Rates", competency: "I can explain how a central bank's rate moves reach loans, bonds and share prices", easierAfter: ["business-cycle", "bond-prices-yields"] },
+  { id: "private-equity", region: "alternatives", title: "Private Equity", competency: "I can explain how private equity buys, improves and sells companies, and how it is paid", easierAfter: ["what-is-a-bond", "company-worth"] },
+  { id: "real-estate-reits", region: "alternatives", title: "Real Estate and REITs", competency: "I can explain how property earns a return, and what a REIT is", easierAfter: [] },
+  { id: "hedge-fund-fees", region: "alternatives", title: "Hedge Funds and Their Fees", competency: "I can work out what \"2 and 20\" fees cost an investor", easierAfter: ["index-funds"] },
 ];

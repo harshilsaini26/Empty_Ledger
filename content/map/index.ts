@@ -31,6 +31,12 @@ import estimatingBeta from "./statistics/estimating-beta";
 import marketStructures from "./economics/market-structures";
 import businessCycle from "./economics/business-cycle";
 import centralBanksRates from "./economics/central-banks-rates";
+import forwardsFutures from "./managing-risk/forwards-futures";
+import callsAndPuts from "./managing-risk/calls-and-puts";
+import hedgingOrSpeculating from "./managing-risk/hedging-or-speculating";
+import privateEquity from "./alternatives/private-equity";
+import realEstateReits from "./alternatives/real-estate-reits";
+import hedgeFundFees from "./alternatives/hedge-fund-fees";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -61,6 +67,12 @@ const ALL: MapNode[] = [
   marketStructures,
   businessCycle,
   centralBanksRates,
+  forwardsFutures,
+  callsAndPuts,
+  hedgingOrSpeculating,
+  privateEquity,
+  realEstateReits,
+  hedgeFundFees,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));
