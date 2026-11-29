@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { REGION_IDS } from "../lib/map/types";
 import { REGIONS } from "../lib/map/regions";
 import { MODULES, isOutcomeId, moduleById } from "../lib/map/curriculum";
+import { SOURCES, sourceById } from "../lib/map/sources";
+import { ALL_ACTIVITY_IDS, activity } from "../lib/map/activities";
 
 describe("regions", () => {
   it("has the 11 constellations in order", () => {
@@ -47,5 +49,31 @@ describe("hidden module registry", () => {
     expect(isOutcomeId("FSA.02.6")).toBe(false);
     expect(isOutcomeId("FSA.13.1")).toBe(false);
     expect(isOutcomeId("FSA.02")).toBe(false);
+  });
+});
+
+describe("sources register", () => {
+  it("has unique IDs, https URLs and a known kind", () => {
+    expect(new Set(SOURCES.map((s) => s.id)).size).toBe(SOURCES.length);
+    for (const s of SOURCES) {
+      expect(s.url).toMatch(/^https:\/\//);
+      expect(["government", "university", "open-text", "reference"]).toContain(s.kind);
+    }
+  });
+  it("marks sources whose terms bar or don't mention AI reading", () => {
+    expect(sourceById("ifrs-framework")?.aiReadable).toBe(false);
+    expect(sourceById("bogleheads-wiki")?.aiReadable).toBe(false);
+    expect(sourceById("sec-fs-guide")?.aiReadable).toBe(true);
+  });
+});
+
+describe("activities", () => {
+  it("covers every game, paper, chapter and walkthrough", () => {
+    expect(ALL_ACTIVITY_IDS).toHaveLength(4 + 3 + 6 + 3);
+    expect(activity("game:ratio-rush")?.href).toBe("/play/ratio-rush");
+    expect(activity("research:buffetts-alpha")?.href).toBe("/research/buffetts-alpha");
+    expect(activity("bogleheads:saving-early")?.href).toBe("/bogleheads/saving-early");
+    expect(activity("walkthrough:dcf")?.href).toBe("/company/NIMBUS?tab=dcf");
+    expect(activity("game:nope")).toBeUndefined();
   });
 });

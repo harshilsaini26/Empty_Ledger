@@ -75,3 +75,7 @@ cd pipeline && python -m unittest discover -s tests
 SEC EDGAR XBRL company facts are public-domain US government data. Training companies are fictional.
 Scores and projections are teaching tools, not investment advice. CFA® and Chartered Financial
 Analyst® are trademarks of CFA Institute, which does not endorse this project.
+
+## License
+
+Learning content in content/ is CC BY-SA 4.0 (see content/LICENSE). The code is MIT.
