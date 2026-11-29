@@ -24,7 +24,7 @@ const TAPE = [
 ];
 
 const PLAYBOOK = [
-  { Art: ArtBook, title: "Learn", href: "/learn", link: "Open the path", body: "Eleven short lessons, from the income statement to forecasting. Each has a read, a quiz and drills on real company numbers. Score 60% to unlock the next." },
+  { Art: ArtBook, title: "Learn", href: "/learn", link: "Open the map", body: "A map of finance in 11 constellations. Start anywhere, go as deep as you like." },
   { Art: ArtArcade, title: "Play", href: "/play", link: "Insert coin", body: "Ratio Rush, Mystery Ledger, Red Flag Hunt and Higher or Lower. Earn XP, keep a streak and collect badges while the formulas sink in." },
   { Art: ArtBuildings, title: "Explore", href: "/companies", link: "Browse companies", body: "Five-year reports for the 50 largest S&P 500 companies: common-size statements, 70+ ratios with peer percentiles, DuPont and quality scores." },
   { Art: ArtSheet, title: "Analyze a file", href: "/upload", link: "Drop in a statement", body: "Upload a CSV or Excel statement. Rows are matched to line items, you can fix the mapping, and the full report runs in your browser. Nothing leaves it." },
@@ -68,12 +68,12 @@ export default function Home() {
               </span>
             </h1>
             <p className="hero-in mt-8 max-w-md text-lg leading-relaxed" style={{ ["--w" as string]: 7 }}>
-              League of Ledger turns financial statement analysis into a game: real 10-K numbers, lessons that unlock, and an arcade that pays XP.
+              League of Ledger turns financial statement analysis into a game: real 10-K numbers, a map of finance you can explore in any order, and an arcade that pays XP.
             </p>
             <div className="hero-in mt-9 flex flex-wrap items-center gap-4" style={{ ["--w" as string]: 8 }}>
               <Magnetic>
                 <Link href="/learn" className="btn btn-primary">
-                  Start the learning path <span aria-hidden>→</span>
+                  Open the map <span aria-hidden>→</span>
                 </Link>
               </Magnetic>
               <Magnetic>
@@ -109,7 +109,7 @@ export default function Home() {
             Beneish and Piotroski, all computed the way analysts are taught to read them.
           </p>
           <p data-reveal style={{ ["--d" as string]: 2 }}>
-            Every lesson ends in a quiz, every game pays XP, and every company report is one click from the next. You won&apos;t notice you&apos;re studying until you can read a 10-K
+            Every star ends in a quiz, every game pays XP, and every company report is one click from the next. You won&apos;t notice you&apos;re studying until you can read a 10-K
             faster than the people around you.
           </p>
           <div data-reveal style={{ ["--d" as string]: 3 }} className="pt-2">

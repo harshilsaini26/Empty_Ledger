@@ -85,7 +85,6 @@ interface Ctx {
   answer: (correct: boolean, xp?: number) => number;
   addXp: (xp: number, why?: string) => void;
   badge: (id: string) => void;
-  setLesson: (id: string, score: number) => void;
   /** Move a star up (never down). Awards XP and any badges now due. */
   markStar: (id: string, to: "visited" | "practised" | "proven", best?: number) => { firstProven: boolean };
   /** Make a trail the active one. */
@@ -192,7 +191,6 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           setTimeout(() => toast(`Badge unlocked: ${BADGES[id].icon} ${BADGES[id].name}`, "badge"), 0);
           return { ...p, badges: [...p.badges, id] };
         }),
-      setLesson: (id, score) => update((p) => ({ ...p, lessons: { ...p.lessons, [id]: Math.max(score, p.lessons[id] ?? 0) } })),
       markStar: (id, to, best) => {
         const r = raise(p, id, to, best);
         update((prev) => {

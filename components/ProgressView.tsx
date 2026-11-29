@@ -1,6 +1,8 @@
 "use client";
 import { BADGES, LEVELS, levelFor, streakOf, useProgress } from "@/lib/game/progress";
-import { LESSONS, PASS_MARK } from "@/lib/learn/lessons";
+import { CATALOG } from "@/content/map/catalog";
+import { regionLit } from "@/lib/map/progress-model";
+import { REGIONS } from "@/lib/map/regions";
 import { GAMES } from "./games/registry";
 import { CountUp, Ring } from "./fx";
 import { PageHead } from "./PageHead";
@@ -10,12 +12,13 @@ export function ProgressView() {
   if (!ready) return null;
   const lv = levelFor(p.xp);
   const acc = p.answered ? Math.round((100 * p.correct) / p.answered) : 0;
-  const passed = LESSONS.filter((l) => (p.lessons[l.id] ?? 0) >= PASS_MARK).length;
+  const lit = REGIONS.map((r) => ({ r, ...regionLit(p, CATALOG.filter((c) => c.region === r.id)) })).filter((x) => x.total > 0);
+  const provenAll = lit.reduce((s, x) => s + x.proven, 0);
   const streak = streakOf(p.days);
   return (
     <div className="grid gap-8">
       <PageHead eyebrow="Saved in this browser only" title={<>Your <span className="highlight">career</span></>}>
-        XP, badges and lesson scores live in this browser. Clearing site data resets them.
+        XP, badges and star progress live in this browser. Clearing site data resets them.
       </PageHead>
 
       <div className="rise grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -96,23 +99,23 @@ export function ProgressView() {
       <div className="grid gap-4 md:grid-cols-2">
         <section className="card p-5">
           <h2 className="text-xl font-extrabold">
-            Lessons <span className="font-mono text-sm text-muted">{passed}/{LESSONS.length} passed</span>
+            Constellations{" "}
+            <span className="font-mono text-sm text-muted">
+              {provenAll}/{CATALOG.length} stars proven
+            </span>
           </h2>
           <ul className="mt-3 grid gap-2 text-sm">
-            {LESSONS.map((l) => {
-              const sc = p.lessons[l.id];
-              return (
-                <li key={l.id} className="grid grid-cols-[1fr_6rem_2.5rem] items-center gap-3">
-                  <span className="truncate">
-                    <span aria-hidden>{l.icon}</span> {l.title}
-                  </span>
-                  <span className="hatch h-2 overflow-hidden rounded-full" aria-hidden>
-                    <span className={`block h-full rounded-full ${(sc ?? 0) >= PASS_MARK ? "bg-accent" : "bg-bad"}`} style={{ width: `${Math.round((sc ?? 0) * 100)}%` }} />
-                  </span>
-                  <span className="num text-right font-mono text-muted">{sc !== undefined ? `${Math.round(sc * 100)}%` : "–"}</span>
-                </li>
-              );
-            })}
+            {lit.map(({ r, proven, total }) => (
+              <li key={r.id} className="grid grid-cols-[1fr_6rem_4.5rem] items-center gap-3">
+                <span className="truncate">{r.name}</span>
+                <span className="hatch h-2 overflow-hidden rounded-full" aria-hidden>
+                  <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round((proven / total) * 100)}%` }} />
+                </span>
+                <span className="num text-right font-mono text-muted">
+                  {proven} / {total} proven
+                </span>
+              </li>
+            ))}
           </ul>
         </section>
         <section className="card p-5">
@@ -145,7 +148,7 @@ export function ProgressView() {
         <button
           className="btn btn-sm btn-ghost text-bad"
           onClick={() => {
-            if (confirm("Reset all XP, badges and lesson scores in this browser? This cannot be undone.")) reset();
+            if (confirm("Reset all XP, badges and star progress in this browser? This cannot be undone.")) reset();
           }}
         >
           Reset my progress

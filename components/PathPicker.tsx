@@ -14,7 +14,7 @@ const PATHS = [
     color: "#4e9a72",
     span: "lg:col-span-2",
     links: [
-      { href: "/learn", label: "Start the learning path" },
+      { href: "/learn", label: "Open the map" },
       { href: "/play/ratio-rush", label: "Drill ratios against the clock" },
       { href: "/learn/returns-dupont", label: "Untangle DuPont" },
     ],

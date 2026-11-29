@@ -1,6 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { NODES, nodeById, nodesIn, toCatalogEntry } from "../content/map";
-import { LESSONS } from "../lib/learn/lessons";
+
+// The 11 lessons of the old path, now Financial Statements stars, with the drills each kept.
+const LESSON_DRILLS: Record<string, string[]> = {
+  "income-statement": ["gross_margin", "operating_margin", "net_margin"],
+  "balance-sheet": ["current_ratio", "debt_to_equity"],
+  "cash-flow": ["fcf", "cash_conversion"],
+  "profitability": ["gross_margin", "operating_margin"],
+  "liquidity-solvency": ["current_ratio", "debt_to_equity", "interest_coverage"],
+  "efficiency": ["dso", "dio", "asset_turnover"],
+  "returns-dupont": ["roe", "roa", "asset_turnover"],
+  "earnings-quality": ["cash_conversion", "fcf"],
+  "distress-scores": ["interest_coverage", "current_ratio"],
+  "banks": ["efficiency_ratio", "loan_to_deposit"],
+  "forecasting": ["payout", "net_margin"],
+};
 import { CATALOG } from "../content/map/catalog";
 import { lintNode } from "../lib/map/lint";
 import { REGION_IDS } from "../lib/map/types";
@@ -18,12 +32,13 @@ describe("map content", () => {
   it("links easierAfter only to stars that exist", () => {
     for (const n of NODES) for (const e of n.easierAfter) expect(nodeById(e), `${n.id} -> ${e}`).toBeDefined();
   });
-  it("turns every lesson into a Financial Statements star with the same ID", () => {
+  it("keeps every lesson as a Financial Statements star with its drills", () => {
+    expect(Object.keys(LESSON_DRILLS)).toHaveLength(11);
     const fs = nodesIn("financial-statements").map((n) => n.id);
-    for (const l of LESSONS) expect(fs).toContain(l.id);
-  });
-  it("keeps every lesson's drills", () => {
-    for (const l of LESSONS) expect(nodeById(l.id)?.work.drills).toEqual(l.drills);
+    for (const [id, drills] of Object.entries(LESSON_DRILLS)) {
+      expect(fs).toContain(id);
+      expect(nodeById(id)?.work.drills).toEqual(drills);
+    }
   });
   it("puts every star in a known region", () => {
     for (const n of NODES) expect(REGION_IDS).toContain(n.region);
