@@ -73,6 +73,14 @@ export const SOURCES: Source[] = [
     aiReadable: true,
   },
   {
+    id: "fdic-qbp",
+    title: "FDIC, Quarterly Banking Profile",
+    url: "https://www.fdic.gov/quarterly-banking-profile",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
     id: "nist-handbook",
     title: "NIST/SEMATECH e-Handbook of Statistical Methods",
     url: "https://www.itl.nist.gov/div898/handbook/",

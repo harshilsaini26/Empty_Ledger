@@ -5,8 +5,29 @@ import { REGION_IDS } from "@/lib/map/types";
 
 import incomeStatement from "./financial-statements/income-statement";
 import balanceSheet from "./financial-statements/balance-sheet";
+import cashFlow from "./financial-statements/cash-flow";
+import profitability from "./financial-statements/profitability";
+import liquiditySolvency from "./financial-statements/liquidity-solvency";
+import efficiency from "./financial-statements/efficiency";
+import returnsDupont from "./financial-statements/returns-dupont";
+import earningsQuality from "./financial-statements/earnings-quality";
+import distressScores from "./financial-statements/distress-scores";
+import banks from "./financial-statements/banks";
+import forecasting from "./financial-statements/forecasting";
 
-const ALL: MapNode[] = [incomeStatement, balanceSheet];
+const ALL: MapNode[] = [
+  incomeStatement,
+  balanceSheet,
+  cashFlow,
+  profitability,
+  liquiditySolvency,
+  efficiency,
+  returnsDupont,
+  earningsQuality,
+  distressScores,
+  banks,
+  forecasting,
+];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));
 
