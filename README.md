@@ -11,7 +11,7 @@ you upload.
 
 | Area | What it does |
 |---|---|
-| **Learn** (`/learn`) | A map of 11 constellations and 37 stars, from reading an income statement to bonds, options and ethics. Every star is open, and each has three depths: Get it (plain words), Work it (the numbers, step by step) and Prove it (a short quiz with a why on every answer). Trails link stars into short routes that answer one question. |
+| **Learn** (`/learn`) | A map of 11 constellations and 46 stars, from reading an income statement to bonds, options and ethics. Every star is open, and each has three depths: Get it (plain words), Work it (the numbers, step by step) and Prove it (a short quiz with a why on every answer). Trails link stars into short routes that answer one question. Three stars have a Try the numbers sandbox with sliders. |
 | **Play** (`/play`) | Ratio Rush (90-second ratio sprint), Mystery Ledger (name the company from its common-size statements), Red Flag Hunt (forensic accounting) and Higher or Lower (ratio intuition). |
 | **Companies** (`/companies`) | Full reports: statements (as reported, common-size, trend), 70+ ratios with peer percentiles, DuPont, Altman Z'', Beneish M, Piotroski F, red flags, a durable-business checklist and simple projections. |
 | **Analyze a file** (`/upload`) | Upload CSV or Excel. Rows are matched to line items by label ("Net sales", "Total current assets"...), you can fix the mapping, and the full report runs in the browser. Nothing is uploaded to a server. |
