@@ -3,7 +3,7 @@ import { activity } from "./activities";
 import { formatValue, inputUnit } from "./format";
 import { sourceById } from "./sources";
 import type { QuizItem } from "@/components/QuizCard";
-import type { MapNode, ProveQ, RegionId } from "./types";
+import type { MapNode, ProveQ, RegionId, SandboxId } from "./types";
 
 export interface PublicStep {
   label: string;
@@ -22,7 +22,7 @@ export interface PublicNode {
   minutes: number;
   easierAfter: { id: string; title: string }[];
   get: MapNode["get"];
-  work: { intro: string; steps: PublicStep[]; drills: string[]; explore?: MapNode["work"]["explore"] };
+  work: { intro: string; steps: PublicStep[]; drills: string[]; explore?: MapNode["work"]["explore"]; sandbox?: SandboxId };
   prove: MapNode["prove"];
   activities: { label: string; href: string; kind: string; blurb: string }[];
   furtherReading?: { title: string; url: string };
@@ -54,6 +54,7 @@ export function toPublic(n: MapNode, titleOf: (id: string) => string | undefined
   });
   const work: PublicNode["work"] = { intro: n.work.intro, steps, drills: [...n.work.drills] };
   if (n.work.explore) work.explore = n.work.explore;
+  if (n.work.sandbox) work.sandbox = n.work.sandbox;
   const out: PublicNode = {
     id: n.id,
     region: n.region,

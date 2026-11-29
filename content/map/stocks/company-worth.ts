@@ -28,6 +28,7 @@ export default {
       { label: "Value per share", formula: "(Company value − Net debt) ÷ Shares", inputs: { "Company value": 1598.58, "Net debt": 200, Shares: 50 }, unit: "usd", evaluate: (i) => (i["Company value"] - i["Net debt"]) / i.Shares, result: 27.97 },
     ],
     drills: [],
+    sandbox: "dcf-sensitivity",
   },
   prove: [
     {

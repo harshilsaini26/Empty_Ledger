@@ -62,3 +62,13 @@ describe("inputUnit", () => {
     expect(formatValue(-27.25, "usd")).toBe("-$27.25");
   });
 });
+
+describe("sandbox passthrough", () => {
+  const pub = (id: string) => toPublic(nodeById(id)!, (x) => nodeById(x)?.title);
+  it("passes a star's sandbox to the browser", () => {
+    expect(pub("compounding").work.sandbox).toBe("compounding");
+  });
+  it("leaves the key off for a star with no sandbox", () => {
+    expect("sandbox" in pub("income-statement").work).toBe(false);
+  });
+});
