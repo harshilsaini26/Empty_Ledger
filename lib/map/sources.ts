@@ -216,6 +216,22 @@ export const SOURCES: Source[] = [
     license: PD,
     aiReadable: true,
   },
+  {
+    id: "investor-gov-professionals",
+    title: "Investor.gov, Working with an Investment Professional",
+    url: "https://www.investor.gov/introduction-investing/getting-started/working-investment-professional",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "sec-reg-bi",
+    title: "SEC, press release 2019-89: Regulation Best Interest and Form CRS adopted",
+    url: "https://www.sec.gov/newsroom/press-releases/2019-89",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
 ];
 
 const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));

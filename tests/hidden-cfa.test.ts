@@ -38,3 +38,16 @@ describe("ratio catalog sent to the browser", () => {
     expect(publicCatalog(raw)).toHaveLength(raw.length);
   });
 });
+
+describe("ethics stars", () => {
+  it("keeps ethics stars free of the ceiling's code names", async () => {
+    const { nodesIn } = await import("../content/map");
+    const NAMES = /\bStandards? (of Professional Conduct|[IVX]{1,4}\b)|\bmembers? (and|or) candidates?\b|\bCode of Ethics\b/i;
+    const stars = nodesIn("ethics");
+    expect(stars.length).toBeGreaterThanOrEqual(3);
+    for (const n of stars) {
+      const text = JSON.stringify({ t: n.title, c: n.competency, s: n.summary, g: n.get, w: n.work.intro, p: n.prove });
+      expect(text, n.id).not.toMatch(NAMES);
+    }
+  });
+});

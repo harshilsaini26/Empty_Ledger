@@ -37,4 +37,7 @@ export const CATALOG: CatalogEntry[] = [
   { id: "private-equity", region: "alternatives", title: "Private Equity", competency: "I can explain how private equity buys, improves and sells companies, and how it is paid", easierAfter: ["what-is-a-bond", "company-worth"] },
   { id: "real-estate-reits", region: "alternatives", title: "Real Estate and REITs", competency: "I can explain how property earns a return, and what a REIT is", easierAfter: [] },
   { id: "hedge-fund-fees", region: "alternatives", title: "Hedge Funds and Their Fees", competency: "I can work out what \"2 and 20\" fees cost an investor", easierAfter: ["index-funds"] },
+  { id: "why-trust-matters", region: "ethics", title: "Why Trust Matters in Finance", competency: "I can explain why finance only works when clients can trust advisers", easierAfter: [] },
+  { id: "clients-first", region: "ethics", title: "Putting Clients First", competency: "I can tell when an adviser is acting in a client's interest and when they aren't", easierAfter: ["why-trust-matters", "index-funds"] },
+  { id: "conflicts-of-interest", region: "ethics", title: "Conflicts of Interest", competency: "I can spot a conflict of interest and say how it should be handled", easierAfter: ["clients-first"] },
 ];

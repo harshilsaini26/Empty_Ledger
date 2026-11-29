@@ -37,6 +37,9 @@ import hedgingOrSpeculating from "./managing-risk/hedging-or-speculating";
 import privateEquity from "./alternatives/private-equity";
 import realEstateReits from "./alternatives/real-estate-reits";
 import hedgeFundFees from "./alternatives/hedge-fund-fees";
+import whyTrustMatters from "./ethics/why-trust-matters";
+import clientsFirst from "./ethics/clients-first";
+import conflictsOfInterest from "./ethics/conflicts-of-interest";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -73,6 +76,9 @@ const ALL: MapNode[] = [
   privateEquity,
   realEstateReits,
   hedgeFundFees,
+  whyTrustMatters,
+  clientsFirst,
+  conflictsOfInterest,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));
