@@ -7,7 +7,7 @@ import { useState } from "react";
 
 const PATHS = [
   {
-    id: "cfa",
+    id: "student",
     title: "I'm studying finance.",
     body: "I want financial statements to finally click before the exam.",
     ask: "What do you need?",

@@ -2,7 +2,8 @@
 import { activity } from "./activities";
 import { formatValue, inputUnit } from "./format";
 import { sourceById } from "./sources";
-import type { MapNode, RegionId } from "./types";
+import type { QuizItem } from "@/components/QuizCard";
+import type { MapNode, ProveQ, RegionId } from "./types";
 
 export interface PublicStep {
   label: string;
@@ -69,4 +70,14 @@ export function toPublic(n: MapNode, titleOf: (id: string) => string | undefined
   };
   if (n.furtherReading) out.furtherReading = n.furtherReading;
   return out;
+}
+
+export function toQuizItem(q: ProveQ): QuizItem {
+  return {
+    prompt: q.stem,
+    choices: q.options.map((o) => o.text),
+    answer: q.answer,
+    whys: q.options.map((o) => o.why),
+    explain: q.options[q.answer].why,
+  };
 }

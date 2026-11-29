@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toPublic } from "../lib/map/public";
+import { toPublic, toQuizItem } from "../lib/map/public";
 import { formatValue } from "../lib/map/format";
 import { NODES, nodeById } from "../content/map";
 
@@ -41,5 +41,15 @@ describe("input formatting", () => {
   it("shows rates, ratios and returns as percentages", () => {
     expect(steps("forecasting")[2].inputs).toContainEqual(["Retention ratio", "60.0%"]);
     expect(steps("index-funds")[0].inputs).toContainEqual(["Fee", "0.05%"]);
+  });
+});
+
+describe("toQuizItem", () => {
+  it("turns a Prove it question into a quiz item with whys", () => {
+    const q = nodeById("income-statement")!.prove[0];
+    const item = toQuizItem(q);
+    expect(item.choices).toHaveLength(3);
+    expect(item.whys).toEqual(q.options.map((o) => o.why));
+    expect(item.explain).toBe(q.options[q.answer].why);
   });
 });

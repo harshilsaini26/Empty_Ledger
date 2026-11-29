@@ -8,6 +8,8 @@ export interface QuizItem {
   choices: string[];
   answer: number;
   explain: string;
+  /** Why each choice is tempting, and why it is right or wrong. Shown after an answer instead of `explain`. */
+  whys?: string[];
 }
 
 const RIGHT_STAMPS = ["Tied out", "Audited", "Balanced", "Booked"];
@@ -76,7 +78,12 @@ export function QuizCard({
       </div>
       {done && (
         <div className={`pop mt-5 rounded-2xl p-4 text-sm leading-relaxed ${ok ? "bg-accent-soft/60" : "bg-bad-soft/70"}`} role="status">
-          <b className={ok ? "text-good" : "text-bad"}>{ok ? "Correct." : "Not quite."}</b> {item.explain}
+          <b className={ok ? "text-good" : "text-bad"}>{ok ? "Correct." : "Not quite."}</b> {item.whys ? item.whys[chosen] : item.explain}
+          {item.whys && !ok && (
+            <p className="mt-2">
+              <b className="text-good">Right answer:</b> {item.whys[item.answer]}
+            </p>
+          )}
         </div>
       )}
       {(footer || (done && onNext)) && (

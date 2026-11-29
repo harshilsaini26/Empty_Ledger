@@ -1,22 +1,28 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getAllCompanies } from "@/lib/data";
-import { toBank } from "@/lib/game/bank";
-import { LESSONS, lessonById } from "@/lib/learn/lessons";
-import { LessonRunner } from "@/components/LessonRunner";
+import { NODES, nodeById } from "@/content/map";
+import { GetIt } from "@/components/node/GetIt";
+import { NodeFooter } from "@/components/node/NodeFooter";
+import { NodeShell } from "@/components/node/NodeShell";
+import { toPublic } from "@/lib/map/public";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => LESSONS.map((l) => ({ id: l.id }));
+export const generateStaticParams = () => NODES.map((n) => ({ id: n.id }));
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  return { title: lessonById(id)?.title ?? "Lesson" };
+  return { title: nodeById(id)?.title ?? "Star" };
 }
 
-export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function StarPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const lesson = lessonById(id);
-  if (!lesson) notFound();
-  const bank = getAllCompanies().map(toBank);
-  return <LessonRunner lessonId={lesson.id} bank={bank} />;
+  const n = nodeById(id);
+  if (!n) notFound();
+  const node = toPublic(n, (x) => nodeById(x)?.title);
+  return (
+    <NodeShell node={node} depth="get">
+      <GetIt get={node.get} minutes={node.minutes} />
+      <NodeFooter node={node} />
+    </NodeShell>
+  );
 }
