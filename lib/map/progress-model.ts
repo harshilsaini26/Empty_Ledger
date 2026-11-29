@@ -105,6 +105,27 @@ export function migrate(raw: unknown): Progress {
       };
     }
   }
+  return foldMerged(p);
+}
+
+/** Stars folded into another star. Their stored progress moves to the replacement on load. */
+export const MERGED: Record<string, string> = { "common-size": "profitability" };
+
+/** Moves each merged star's record onto its replacement (higher state, higher best) and repoints pointers. */
+export function foldMerged(p: Progress): Progress {
+  const to = (id: string) => MERGED[id] ?? id;
+  for (const [from, into] of Object.entries(MERGED)) {
+    const old = p.nodes[from];
+    if (!old) continue;
+    const cur = p.nodes[into];
+    const rec: StarRecord = { s: Math.max(old.s, cur?.s ?? 0) as 1 | 2 | 3 };
+    const bests = [old.best, cur?.best].filter((b): b is number => b !== undefined);
+    if (bests.length) rec.best = Math.max(...bests);
+    p.nodes[into] = rec;
+    delete p.nodes[from];
+  }
+  if (p.lastStar) p.lastStar = to(p.lastStar);
+  for (const [t, id] of Object.entries(p.trailLast)) p.trailLast[t] = to(id);
   return p;
 }
 

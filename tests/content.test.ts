@@ -43,4 +43,11 @@ describe("map content", () => {
   it("puts every star in a known region", () => {
     for (const n of NODES) expect(REGION_IDS).toContain(n.region);
   });
+  it("has merged common-size into profitability without losing coverage", () => {
+    expect(nodeById("common-size")).toBeUndefined();
+    const p = nodeById("profitability")!;
+    expect(p.title).toBe("Margins & Common-Size Statements");
+    for (const o of ["FSA.02.5", "FSA.03.5", "FSA.05.1", "FSA.11.2"]) expect(p.cfa.outcomes).toContain(o);
+    expect(p.prove.length).toBeLessThanOrEqual(6);
+  });
 });
