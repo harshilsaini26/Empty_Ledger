@@ -155,11 +155,11 @@ export function Segmented<T extends string>({
     refs.current[n.id]?.focus();
   };
   return (
-    <div ref={wrap} role="tablist" aria-label={label} onKeyDown={onKey} className={`relative inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-panel-2 p-1 ${className}`}>
+    <div ref={wrap} role="tablist" aria-label={label} onKeyDown={onKey} className={`relative inline-flex max-w-full gap-1 overflow-x-auto rounded-full border-[1.5px] border-frame/70 bg-panel-2 p-1 ${className}`}>
       {thumb && (
         <span
           aria-hidden
-          className="absolute top-1 bottom-1 rounded-full bg-panel shadow-[0_2px_0_var(--line),0_6px_14px_-8px_rgba(0,0,0,0.3)]"
+          className="absolute top-1 bottom-1 rounded-full border-[1.5px] border-frame bg-panel shadow-[2px_2px_0_var(--league)]"
           style={{ left: thumb.x, width: thumb.w, transition: "left 320ms var(--ease-pop), width 320ms var(--ease-pop)" }}
         />
       )}
@@ -185,19 +185,17 @@ export function Segmented<T extends string>({
 /** Ticker tape of formulas. Decorative: pauses on hover, stops under reduced motion. */
 export function Ticker({ items }: { items: string[] }) {
   const row = (
-    <div className="flex shrink-0 items-center gap-8 pr-8">
+    <div className="flex shrink-0 items-center gap-10 pr-10">
       {items.map((t, i) => (
-        <span key={i} className="flex items-center gap-8 whitespace-nowrap font-mono text-sm">
+        <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-2xl italic">
           <span>{t}</span>
-          <span className="text-hi" aria-hidden>
-            ◆
-          </span>
+          <span className="inline-block h-3 w-3 rounded-full border-2 border-bg bg-league" aria-hidden />
         </span>
       ))}
     </div>
   );
   return (
-    <div aria-hidden className="marquee -mx-4 overflow-hidden border-y-2 border-ink bg-ink py-2.5 text-bg sm:mx-0 sm:rounded-full">
+    <div aria-hidden className="marquee rule-b overflow-hidden bg-frame py-4 text-bg">
       <div className="marquee-track">
         {row}
         {row}
@@ -219,7 +217,7 @@ export function Ring({ value, size = 72, stroke = 8, children }: { value: number
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="var(--hi)"
+          stroke="var(--league)"
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}

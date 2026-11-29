@@ -1,6 +1,6 @@
-# Ledger Legends
+# League of Ledger
 
-*(working name, set in `lib/brand.ts`)*
+*(name set in `lib/brand.ts`; design notes in `docs/designlanguage.md`)*
 
 A gamified web app for learning financial statement analysis, built around the CFA Level I
 Financial Statement Analysis topics. It covers the last five fiscal years of income statements,

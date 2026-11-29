@@ -33,7 +33,7 @@ export function HomeDashboard({ bank }: { bank: BankCompany[] }) {
   const streak = ready ? streakOf(p.days) : 0;
 
   return (
-    <div className="rise grid gap-4">
+    <div className="rise grid items-start gap-5 xl:grid-cols-[0.85fr_1.15fr]">
       {/* Player card */}
       <div className="card overflow-hidden" style={{ ["--i" as string]: 1 }}>
         <div className="flex items-center gap-4 p-5">
@@ -67,9 +67,9 @@ export function HomeDashboard({ bank }: { bank: BankCompany[] }) {
             </span>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-line bg-panel-2/60 px-5 py-3 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t-[1.5px] border-frame/70 bg-panel-2/60 px-5 py-3 text-sm">
           <div className="flex items-center gap-2">
-            <div className="hatch flex h-2.5 w-28 overflow-hidden rounded-full" aria-hidden>
+            <div className="hatch flex h-2.5 w-20 overflow-hidden rounded-full" aria-hidden>
               <div className="h-full rounded-full bg-accent" style={{ width: `${(passed / LESSONS.length) * 100}%`, transition: "width 600ms var(--ease-pop)" }} />
             </div>
             <span className="text-muted">
