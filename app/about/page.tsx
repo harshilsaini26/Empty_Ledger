@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { APP_NAME } from "@/lib/brand";
 import { getGeneratedAt, hasSecData } from "@/lib/data";
 
@@ -25,7 +26,7 @@ export default function About() {
       <h2 className="mt-6 text-xl font-bold">What is computed</h2>
       <ul className="mt-2 list-disc pl-6">
         <li>Common-size and trend statements, five-year CAGRs</li>
-        <li>70+ ratios across profitability, returns, leverage, coverage, liquidity, efficiency, cash-flow quality, growth and payout, using average balances as the CFA curriculum does</li>
+        <li>70+ ratios across profitability, returns, leverage, coverage, liquidity, efficiency, cash-flow quality, growth and payout, using average balances, as standard analysis does</li>
         <li>Three- and five-step DuPont, checked so the legs multiply back to ROE</li>
         <li>Bank and insurer layouts with their own ratios (NII / assets, efficiency ratio, loan-to-deposit, credit cost, loss ratio)</li>
         <li>Altman Z&apos;&apos;, Beneish M, Piotroski F, a Sloan-style accruals ratio and twelve rule-based red flags</li>
@@ -48,7 +49,9 @@ export default function About() {
         <li>Altman Z&apos;&apos; uses book equity because there are no market prices.</li>
         <li>NIM is approximated with total assets; regulatory capital ratios (CET1) are not in XBRL company facts.</li>
         <li>Projections and scores are teaching tools, not investment advice.</li>
-        <li>CFA® and Chartered Financial Analyst® are trademarks of CFA Institute, which does not endorse this app. Lesson topics follow the public Level I curriculum outline, written in our own words.</li>
+        <li>
+          Topics, explanations and questions are written by us. Further reading links to free books such as OpenStax. See <Link href="/credits">Credits</Link>.
+        </li>
       </ul>
     </article>
   );

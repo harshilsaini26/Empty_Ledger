@@ -38,7 +38,7 @@ export default function ResearchPage() {
       </div>
       <p className="mt-8 max-w-3xl text-xs text-muted">
         Summaries, formulas and interactive models are our own study notes for learning, written from the published papers. They are not a substitute for the
-        papers themselves, and nothing here is investment advice. CFA Institute and the authors do not endorse this project.
+        papers themselves, and nothing here is investment advice. The journal's publisher and the authors do not endorse this project.
       </p>
     </div>
   );
