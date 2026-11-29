@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { openSource, track } from "@/lib/analytics";
 import { useProgress } from "@/lib/game/progress";
 import type { PublicNode } from "@/lib/map/public";
 import { regionById } from "@/lib/map/regions";
@@ -8,10 +9,29 @@ import { TRAILS } from "@/lib/map/trails";
 import { DepthTabs, type DepthId } from "./DepthTabs";
 import { TrailBar } from "./TrailBar";
 
+// The star whose page was last shown in this tab, so moving between its depths is not a new "open".
+let lastOpened: string | null = null;
+
 /** The frame around every depth of a star: back link, title, depth tabs and the trail bar. */
 export function NodeShell({ node, depth, children }: { node: PublicNode; depth: DepthId; children: React.ReactNode }) {
-  const { p, ready, markStar, noteTrailStep } = useProgress();
+  const { p, ready, markStar, noteTrailStep, markFirstStarSent } = useProgress();
   const trail = TRAILS.find((t) => t.id === p.activeTrail && t.stars.includes(node.id));
+  const counted = useRef(false);
+
+  // Event counts, once per page load: where the star was opened from, which depth, and first-visit timing.
+  useEffect(() => {
+    if (!ready || counted.current) return;
+    counted.current = true;
+    if (lastOpened !== node.id) track("star-open", openSource(window.location.search, document.referrer));
+    lastOpened = node.id;
+    track("depth", depth);
+    if (!p.firstStarSent) {
+      if (p.firstSeen !== null && Date.now() - p.firstSeen <= 120_000) track("first-star-under-2m");
+      markFirstStarSent();
+    }
+    if (trail && trail.stars[trail.stars.length - 1] === node.id) track("trail-done", trail.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   // Opening any depth counts as a visit, so a learner who jumps straight to Prove it is still tracked.
   useEffect(() => {

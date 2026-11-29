@@ -9,7 +9,8 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "data:practice": "cd pipeline && python3 build_practice.py",
-    "coverage:hidden": "tsx scripts/coverage.ts"
+    "coverage:hidden": "tsx scripts/coverage.ts",
+    "check:originality": "tsx scripts/originality.ts"
   },
   "dependencies": {
     "katex": "^0.16.47",

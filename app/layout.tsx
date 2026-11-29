@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { ProgressProvider } from "@/lib/game/progress";
 import { Shell } from "@/components/Shell";
@@ -23,6 +24,8 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Privacy-friendly event counts (no cookies). Unset locally and in previews, so nothing loads there.
+  const goat = process.env.NEXT_PUBLIC_GOATCOUNTER_CODE;
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
@@ -33,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ProgressProvider>
           <Shell>{children}</Shell>
         </ProgressProvider>
+        {goat && <Script data-goatcounter={`https://${goat}.goatcounter.com/count`} src="https://gc.zgo.at/count.js" strategy="afterInteractive" />}
       </body>
     </html>
   );

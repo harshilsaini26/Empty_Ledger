@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATALOG } from "@/content/map/catalog";
+import { track } from "@/lib/analytics";
 import { useProgress } from "@/lib/game/progress";
 import { continueTarget, regionLit, stateOf } from "@/lib/map/progress-model";
 import { REGIONS } from "@/lib/map/regions";
@@ -26,7 +27,7 @@ export function MapView() {
   useEffect(() => {
     if (!ready || seen.current) return;
     seen.current = true;
-    seeMap();
+    if (seeMap()) track("map-first-visit");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 

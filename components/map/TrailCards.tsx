@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { track } from "@/lib/analytics";
 import type { Progress } from "@/lib/map/progress-model";
 import { trailProgress } from "@/lib/map/progress-model";
 import type { Trail } from "@/lib/map/types";
@@ -35,7 +36,10 @@ export function TrailCards({
                 {done}/{total}
               </span>
             </div>
-            <Link href={`/learn/${target}?from=${from}`} onClick={() => onStart(t.id)} className="btn btn-primary mt-5 self-start">
+            <Link href={`/learn/${target}?from=${from}`} onClick={() => {
+                if (!started) track("trail-start", t.id);
+                onStart(t.id);
+              }} className="btn btn-primary mt-5 self-start">
               {started ? "Resume" : "Start"} →
             </Link>
           </li>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Confetti, CountUp, Stamp } from "@/components/fx";
 import { QuizCard } from "@/components/QuizCard";
+import { track } from "@/lib/analytics";
 import { useProgress } from "@/lib/game/progress";
 import { PROVEN_MARK } from "@/lib/map/progress-model";
 import { toQuizItem } from "@/lib/map/public";
@@ -20,6 +21,7 @@ export function ProveIt({ id, prove }: { id: string; prove: ProveQ[] }) {
     const score = finalRight / items.length;
     let first = false;
     if (score >= PROVEN_MARK) first = markStar(id, "proven", score).firstProven;
+    if (first) track("proven");
     setResult({ score, first });
   };
 
