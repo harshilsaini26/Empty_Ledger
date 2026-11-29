@@ -28,3 +28,13 @@ describe("hidden CFA", () => {
     expect(hits).toEqual([]);
   });
 });
+
+describe("ratio catalog sent to the browser", () => {
+  it("drops the pipeline's internal reading tags", async () => {
+    const { publicCatalog } = await import("../lib/engine/catalog");
+    const raw = JSON.parse(readFileSync("pipeline/data/ratio_catalog.json", "utf8"));
+    const json = JSON.stringify(publicCatalog(raw));
+    expect(json).not.toMatch(/cfa_reading|\bCFA\b/);
+    expect(publicCatalog(raw)).toHaveLength(raw.length);
+  });
+});
