@@ -17,6 +17,8 @@ export const CATALOG: CatalogEntry[] = [
   { id: "cash-vs-accrual", region: "financial-statements", title: "Cash Versus Accrual", competency: "I can explain why profit and cash are different numbers", easierAfter: ["income-statement"] },
   { id: "capitalize-or-expense", region: "financial-statements", title: "Capitalize or Expense?", competency: "I can explain when a cost goes on the balance sheet instead of the income statement", easierAfter: ["income-statement", "balance-sheet"] },
   { id: "compounding", region: "time-value", title: "Compounding", competency: "I can explain how compounding turns small, early savings into large sums", easierAfter: [] },
+  { id: "describing-returns", region: "statistics", title: "Describing Returns", competency: "I can describe a set of returns by its average, spread, skew and fat tails", easierAfter: [] },
+  { id: "estimating-beta", region: "statistics", title: "Fitting a Line: Estimating Beta", competency: "I can explain what a regression line through returns says, and what beta is", easierAfter: ["describing-returns", "diversification"] },
   { id: "diversification", region: "investing", title: "Spreading Your Bets", competency: "I can explain why owning many different assets lowers risk without giving up return", easierAfter: ["compounding"] },
   { id: "index-funds", region: "investing", title: "Index Funds", competency: "I can explain why low-cost index funds are hard for most investors to beat", easierAfter: ["diversification"] },
   { id: "retirement-spending", region: "investing", title: "Spending in Retirement", competency: "I can explain the trade-offs in turning savings into an income that lasts", easierAfter: ["compounding"] },
@@ -26,4 +28,7 @@ export const CATALOG: CatalogEntry[] = [
   { id: "bond-prices-yields", region: "bonds", title: "Bond Prices and Yields", competency: "I can explain why a bond's price falls when market yields rise", easierAfter: ["compounding", "what-is-a-bond"] },
   { id: "duration", region: "bonds", title: "Duration", competency: "I can estimate how much a bond's price moves when rates change", easierAfter: ["bond-prices-yields"] },
   { id: "credit-risk", region: "bonds", title: "Credit Risk and Ratings", competency: "I can explain why riskier borrowers pay a wider spread", easierAfter: ["bond-prices-yields"] },
+  { id: "market-structures", region: "economics", title: "How Markets Compete", competency: "I can explain how market structure shapes a firm's pricing power and margins", easierAfter: ["profitability"] },
+  { id: "business-cycle", region: "economics", title: "The Business Cycle", competency: "I can read GDP, unemployment and inflation to say where an economy is in its cycle", easierAfter: [] },
+  { id: "central-banks-rates", region: "economics", title: "Central Banks and Interest Rates", competency: "I can explain how a central bank's rate moves reach loans, bonds and share prices", easierAfter: ["business-cycle", "bond-prices-yields"] },
 ];

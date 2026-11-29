@@ -136,6 +136,46 @@ export const SOURCES: Source[] = [
     license: PD,
     aiReadable: true,
   },
+  {
+    id: "doj-hhi",
+    title: "U.S. Department of Justice, Herfindahl-Hirschman Index",
+    url: "https://www.justice.gov/atr/herfindahl-hirschman-index",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "mit-1401",
+    title: "MIT OpenCourseWare, 14.01 Principles of Microeconomics",
+    url: "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/",
+    kind: "university",
+    license: "CC BY-NC-SA 4.0; OCW terms allow non-commercial AI use with attribution",
+    aiReadable: true,
+  },
+  {
+    id: "bea-gdp",
+    title: "U.S. Bureau of Economic Analysis, Gross domestic product (GDP)",
+    url: "https://www.bea.gov/help/glossary/gross-domestic-product-gdp",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "bls-unemployment",
+    title: "U.S. Bureau of Labor Statistics, How the Government Measures Unemployment",
+    url: "https://www.bls.gov/cps/cps_htgm.htm",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "fed-monetary-policy",
+    title: "Federal Reserve Board, The Fed Explained: Monetary Policy",
+    url: "https://www.federalreserve.gov/aboutthefed/fedexplained/monetary-policy.htm",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
 ];
 
 const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));

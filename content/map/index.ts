@@ -26,6 +26,11 @@ import whatIsABond from "./bonds/what-is-a-bond";
 import bondPricesYields from "./bonds/bond-prices-yields";
 import duration from "./bonds/duration";
 import creditRisk from "./bonds/credit-risk";
+import describingReturns from "./statistics/describing-returns";
+import estimatingBeta from "./statistics/estimating-beta";
+import marketStructures from "./economics/market-structures";
+import businessCycle from "./economics/business-cycle";
+import centralBanksRates from "./economics/central-banks-rates";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -51,6 +56,11 @@ const ALL: MapNode[] = [
   bondPricesYields,
   duration,
   creditRisk,
+  describingReturns,
+  estimatingBeta,
+  marketStructures,
+  businessCycle,
+  centralBanksRates,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));
