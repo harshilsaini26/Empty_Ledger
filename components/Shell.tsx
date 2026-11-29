@@ -6,6 +6,10 @@ import { APP_NAME } from "@/lib/brand";
 import { levelFor, streakOf, useProgress } from "@/lib/game/progress";
 import { Confetti, CountUp, Ring } from "./fx";
 import { IconCompanies, IconFlame, IconHome, IconLearn, IconPlay, IconUpload } from "./icons";
+import { RevealWatcher } from "./motion";
+import { LeagueCoins } from "./LeagueCoins";
+import { Wordmark } from "./Wordmark";
+import { SigmaMark } from "./SigmaMark";
 
 const NAV = [
   { href: "/", label: "Home", short: "Home", Icon: IconHome },
@@ -26,18 +30,18 @@ export function XpBar({ compact = false }: { compact?: boolean }) {
   const { p, ready } = useProgress();
   const lv = levelFor(p.xp);
   const streak = streakOf(p.days);
-  if (!ready) return <div className="h-10 w-40" />;
+  if (!ready) return <div className="h-9 w-32" />;
   return (
     <Link
       href="/progress"
-      className="group flex items-center gap-2.5 rounded-full border border-line bg-panel py-1 pr-3 pl-1 shadow-[0_3px_0_var(--line)] transition-transform duration-150 hover:-translate-y-px active:translate-y-0.5"
+      className="group flex items-center gap-2 rounded-full border-2 border-frame bg-panel py-0.5 pr-2.5 pl-0.5 shadow-[2px_2px_0_var(--frame)] transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0_var(--frame)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
       aria-label={`Level ${lv.index}, ${lv.title}, ${p.xp} XP${streak ? `, ${streak}-day streak` : ""}. Open your progress.`}
     >
-      <Ring value={lv.progress} size={34} stroke={4}>
-        <span className="font-display text-xs font-extrabold">{lv.index}</span>
+      <Ring value={lv.progress} size={30} stroke={3.5}>
+        <span className="font-mono text-[11px] font-bold">{lv.index}</span>
       </Ring>
       {!compact && <span className="hidden text-xs font-semibold text-muted lg:inline">{lv.title}</span>}
-      <span className="rounded-full bg-hi px-2 py-0.5 font-mono text-xs font-extrabold text-[#12201a]">
+      <span className="rounded-full bg-hi px-2 py-0.5 font-mono text-xs font-bold text-[#16130f]">
         <CountUp value={p.xp} /> XP
       </span>
       {streak > 0 && (
@@ -58,10 +62,10 @@ function Toasts() {
     <>
       <div className="pointer-events-none fixed inset-x-0 top-20 z-50 flex flex-col items-center gap-2" aria-live="assertive">
         {levelUps.map((t) => (
-          <div key={t.id} className="toast-in relative rounded-3xl border-2 border-ink bg-hi px-6 py-3 text-center text-[#12201a] shadow-[0_6px_0_var(--ink)]" style={{ ["--tilt" as string]: "-2deg" }}>
+          <div key={t.id} className="toast-in relative rounded-md border-2 border-frame bg-hi px-6 py-3 text-center text-[#16130f] shadow-[5px_5px_0_var(--frame)]" style={{ ["--tilt" as string]: "-2deg" }}>
             <Confetti fire={t.id} count={34} />
             <div className="font-mono text-[11px] font-extrabold tracking-[0.2em] uppercase">Promotion</div>
-            <div className="font-display text-xl font-extrabold">{t.text}</div>
+            <div className="font-display text-2xl">{t.text}</div>
           </div>
         ))}
       </div>
@@ -69,8 +73,8 @@ function Toasts() {
         {rest.map((t, i) => (
           <div
             key={t.id}
-            className={`toast-in rounded-2xl px-4 py-2 text-sm font-extrabold ${
-              t.kind === "xp" ? "bg-hi font-mono text-[#12201a] shadow-[0_4px_0_var(--hi-deep)]" : "sticker bg-panel text-ink"
+            className={`toast-in rounded-md border-2 border-frame px-4 py-2 text-sm font-bold ${
+              t.kind === "xp" ? "bg-hi font-mono text-[#16130f] shadow-[3px_3px_0_var(--frame)]" : "sticker bg-panel text-ink"
             }`}
             style={{ ["--tilt" as string]: t.kind === "badge" ? `${i % 2 ? 3 : -3}deg` : "0deg" }}
           >
@@ -82,25 +86,25 @@ function Toasts() {
   );
 }
 
-/** Desktop nav: a pill that slides to the current section. */
+/** Desktop nav: plain words on the rule. A league-coloured underline draws in on hover and stays under the current section. */
 function TopNav() {
   const path = usePathname();
   const refs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null);
+  const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
   const [hover, setHover] = useState<number | null>(null);
   const active = NAV.findIndex((n) => isActive(path, n.href));
   const target = hover ?? active;
   useLayoutEffect(() => {
-    const el = target >= 0 ? refs.current[target] : null;
-    setThumb(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
+    const el = target > 0 ? refs.current[target] : null;
+    setBar(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
   }, [target, path]);
   return (
-    <nav aria-label="Main" className="relative hidden items-center rounded-full border border-line bg-panel-2 p-1 md:flex" onMouseLeave={() => setHover(null)}>
-      {thumb && (
+    <nav aria-label="Main" className="relative hidden items-center gap-1 lg:flex" onMouseLeave={() => setHover(null)}>
+      {bar && (
         <span
           aria-hidden
-          className={`absolute top-1 bottom-1 rounded-full ${hover !== null && hover !== active ? "bg-panel/70" : "bg-panel shadow-[0_2px_0_var(--line)]"}`}
-          style={{ left: thumb.x, width: thumb.w, transition: "left 320ms var(--ease-pop), width 320ms var(--ease-pop), background 120ms" }}
+          className="nav-bar absolute -bottom-[3px] h-[3px] rounded-full bg-league"
+          style={{ left: bar.x + 8, width: bar.w - 16, transition: "left 380ms var(--ease-pop), width 380ms var(--ease-pop)" }}
         />
       )}
       {NAV.slice(1).map((n, j) => {
@@ -114,8 +118,10 @@ function TopNav() {
               refs.current[i] = el;
             }}
             onMouseEnter={() => setHover(i)}
+            onFocus={() => setHover(i)}
+            onBlur={() => setHover(null)}
             aria-current={on ? "page" : undefined}
-            className={`relative z-[1] rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${on ? "text-ink" : "text-muted hover:text-ink"}`}
+            className={`relative rounded-md px-2 py-1.5 text-[0.95rem] transition-colors ${on ? "font-semibold text-ink" : "text-muted hover:text-ink"}`}
           >
             {n.label}
           </Link>
@@ -129,18 +135,18 @@ function TopNav() {
 function TabBar() {
   const path = usePathname();
   return (
-    <nav
-      aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
-    >
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-frame bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
       <ul className="mx-auto grid max-w-lg grid-cols-5">
         {NAV.filter((n) => !n.desktopOnly).map((n) => {
           const on = isActiveTab(path, n.href);
           return (
             <li key={n.href}>
-              <Link href={n.href} aria-current={on ? "page" : undefined} className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${on ? "text-accent" : "text-muted"}`}>
-                <span className={`grid h-8 w-12 place-items-center rounded-full transition-all duration-300 ${on ? "bg-accent-soft" : ""}`} style={{ transitionTimingFunction: "var(--ease-pop)" }}>
-                  <n.Icon className={`h-[22px] w-[22px] transition-transform duration-300 ${on ? "scale-110" : ""}`} />
+              <Link href={n.href} aria-current={on ? "page" : undefined} className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] ${on ? "font-semibold text-ink" : "text-muted"}`}>
+                <span
+                  className={`grid h-8 w-12 place-items-center rounded-full border-2 transition-all duration-300 ${on ? "border-frame bg-league text-[#16130f] shadow-[2px_2px_0_var(--frame)]" : "border-transparent"}`}
+                  style={{ transitionTimingFunction: "var(--ease-pop)" }}
+                >
+                  <n.Icon className={`h-[20px] w-[20px] transition-transform duration-300 ${on ? "scale-105" : ""}`} />
                 </span>
                 {n.short}
               </Link>
@@ -152,45 +158,96 @@ function TabBar() {
   );
 }
 
+/** The mark: a Σ tile in the league colour. Hover it and it sums a few digits. */
 function Logo() {
   return (
-    <Link href="/" className="group flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight" aria-label={`${APP_NAME} home`}>
-      <span
-        aria-hidden
-        className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink bg-accent font-mono text-sm text-on-accent shadow-[0_3px_0_var(--ink)] transition-transform duration-300 group-hover:-rotate-12"
-        style={{ transitionTimingFunction: "var(--ease-pop)" }}
-      >
-        LL
+    <Link href="/" className="group flex items-center gap-2.5" aria-label={`${APP_NAME} home`}>
+      <SigmaMark />
+      <span className="text-[1.05rem] font-semibold tracking-tight whitespace-nowrap">
+        League <span className="font-display text-[1.25rem] italic">of</span> Ledger
       </span>
-      <span className="hidden sm:inline">{APP_NAME}</span>
     </Link>
   );
 }
 
+const FOOT = [
+  {
+    head: "Learn",
+    links: [
+      { href: "/learn", label: "Learning path" },
+      { href: "/research", label: "Research papers" },
+      { href: "/bogleheads", label: "Bogleheads" },
+      { href: "/progress", label: "Your progress" },
+    ],
+  },
+  {
+    head: "Practice",
+    links: [
+      { href: "/play", label: "Arcade" },
+      { href: "/companies", label: "Company reports" },
+      { href: "/upload", label: "Analyze a file" },
+      { href: "/about", label: "Method & sources" },
+    ],
+  },
+];
+
+function Footer() {
+  return (
+    <footer className="rule-t mt-8 pb-28 lg:pb-0">
+      <div className="grid gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+        <div>
+          <p className="max-w-sm font-display text-3xl leading-tight">Pick a colour. Join a league. Read the books.</p>
+          <LeagueCoins size={34} className="mt-6" />
+        </div>
+        {FOOT.map((c) => (
+          <div key={c.head}>
+            <div className="eyebrow">{c.head}</div>
+            <ul className="mt-3 grid gap-1.5">
+              {c.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="foot-link text-muted hover:text-ink">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="overflow-hidden px-2 md:px-6">
+        <Wordmark />
+      </div>
+      <div className="rule-t px-4 py-4 text-xs text-muted md:px-8">
+        Data: SEC EDGAR XBRL company facts (public domain). Training companies are fictional. For learning only, not investment advice.
+      </div>
+    </footer>
+  );
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  const home = path === "/";
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
+      <header className="rule-b sticky top-0 z-40 bg-bg/90 backdrop-blur-xl">
+        <div className="flex h-14 items-center justify-between gap-4 px-4 md:px-8">
           <Logo />
           <TopNav />
           <XpBar />
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-6xl px-4 pt-8 pb-28 md:pb-12">
-        {children}
+      <main id="main" className={home ? "" : "mx-auto max-w-[1600px] px-5 pt-10 pb-16 md:px-10"}>
+        <div key={path} className="page-in">
+          {children}
+        </div>
       </main>
-      <footer className="mx-auto max-w-6xl px-4 pb-28 text-xs text-muted md:pb-10">
-        Data: SEC EDGAR XBRL company facts (public domain). Training companies are fictional. For learning only, not investment advice.{" "}
-        <Link className="underline" href="/about">
-          Method & sources
-        </Link>
-      </footer>
+      <Footer />
       <TabBar />
       <Toasts />
+      <RevealWatcher />
     </>
   );
 }

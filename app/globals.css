@@ -1,87 +1,152 @@
 @import "tailwindcss";
 
 /*
-  Ledger Legends design tokens. See docs/designlanguage.md for the reasoning.
-  The visual world is an accountant's desk: green-ruled ledger paper, calculator
-  keys, highlighter, red pen and the rubber stamp that says the books tie out.
+  League of Ledger design tokens. See docs/designlanguage.md for the reasoning.
+  An editorial ledger: warm paper, ink rules that frame every section, a light
+  serif for headlines and a league colour the reader picks for themselves.
 */
 :root {
   /* Surfaces */
-  --bg: #f1f6ee; /* ledger paper */
-  --panel: #ffffff;
-  --panel-2: #e7efe4;
-  --line: #d3dfd0;
-  --rule: #d6e7d8; /* ruled lines on paper */
-  --margin: #f2b8ad; /* the red margin line */
+  --bg: #f6f1e8; /* warm ledger paper */
+  --panel: #fffcf6;
+  --panel-2: #eee6d8;
+  --line: #ddd3c3; /* quiet dividers */
+  --rule: #e7dece; /* ruled lines on paper */
+  --margin: #e8a99d; /* the red margin line */
+  --frame: #221e1a; /* structural ink rules */
 
   /* Content */
-  --ink: #12201a; /* 15.5:1 on --bg */
-  --muted: #4c5d55; /* 6.4:1 on --bg */
+  --ink: #221e1a; /* 14.7:1 on --bg */
+  --muted: #514a41; /* 8.0:1 on --bg */
 
-  /* Accent: ledger green, used for primary actions and "tied out" */
-  --accent: #0a7350; /* white text 5.6:1 */
-  --accent-deep: #054a33; /* calculator-key edge */
-  --accent-soft: #d3efe1;
+  /* League colour (the default league, "Auditors"). [data-league] swaps these. */
+  --league: #4e9a72; /* bright swatch: coins, hard shadows, decoration only */
+  --accent: #2e6b4e; /* text and fills; white text 6.3:1, 5.6:1 on paper */
+  --accent-deep: #1d4733;
+  --accent-soft: #dcebdf;
   --on-accent: #ffffff;
 
-  /* Signals */
-  --hi: #ffd43b; /* highlighter: XP, streaks, "best" */
-  --hi-deep: #b88a00;
-  --hi-soft: #fff1bf;
-  --gold: #7a4f00; /* text on --hi-soft, 7.1:1 */
+  /* Signals (fixed, whatever the league) */
+  --hi: #f2c14e; /* highlighter: XP, streaks, "best" */
+  --hi-deep: #b8861c;
+  --hi-soft: #fbedc6;
+  --gold: #7a4f00; /* text on --hi-soft */
   --gold-soft: var(--hi-soft);
-  --bad: #b8301e; /* red pen, 5.9:1 on white */
-  --bad-soft: #fce2dc;
-  --good: #11713a;
-  --blue: #2a50d8; /* blue pencil */
-  --blue-soft: #dfe6ff;
+  --bad: #b23b35; /* red pen */
+  --bad-soft: #f6ddd6;
+  --good: #2b6a49;
+  --blue: #3b62ae; /* blue pencil */
+  --blue-soft: #dfe6f5;
 
-  --chart-1: #0a7350;
-  --chart-2: #2a50d8;
+  --chart-1: var(--accent);
+  --chart-2: #3b62ae;
   --chart-3: #c58a00;
   --chart-4: #8e44ad;
 
-  --shadow-card: 0 1px 0 rgba(18, 32, 26, 0.04), 0 10px 30px -12px rgba(18, 32, 26, 0.18);
-  --shadow-lift: 0 2px 0 rgba(18, 32, 26, 0.05), 0 22px 40px -16px rgba(18, 32, 26, 0.28);
+  --shadow-card: none;
+  --shadow-lift: 6px 6px 0 var(--league);
+  --hard: 4px 4px 0 var(--ink);
 
   /* Motion: one signature curve (pop) for entrances and feedback, plus out/in for the rest */
   --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in: cubic-bezier(0.3, 0, 1, 1);
-  --dur-quick: 120ms;
-  --dur-std: 240ms;
-  --dur-slow: 420ms;
+  --ease-drift: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-quick: 140ms;
+  --dur-std: 260ms;
+  --dur-slow: 520ms;
+}
+
+:root[data-league="gold"] {
+  --league: #e0a23a;
+  --accent: #8f5a10;
+  --accent-deep: #5e3a08;
+  --accent-soft: #f6e5c4;
+}
+:root[data-league="blue"] {
+  --league: #5b85d0;
+  --accent: #3b62ae;
+  --accent-deep: #26427a;
+  --accent-soft: #dfe6f5;
+}
+:root[data-league="red"] {
+  --league: #d8645a;
+  --accent: #b23b35;
+  --accent-deep: #7a2420;
+  --accent-soft: #f6ddd6;
+}
+:root[data-league="teal"] {
+  --league: #4db3a3;
+  --accent: #1c7368;
+  --accent-deep: #0f4d45;
+  --accent-soft: #d5ece7;
+}
+:root[data-league="plum"] {
+  --league: #a06bc0;
+  --accent: #7a4796;
+  --accent-deep: #522e66;
+  --accent-soft: #eadcf2;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c1310;
-    --panel: #131c18;
-    --panel-2: #1a2621;
-    --line: #26342e;
-    --rule: #17221d;
-    --margin: #4a2621;
-    --ink: #e5eee9;
-    --muted: #9cb0a6;
-    --accent: #3dd69c;
-    --accent-deep: #1b8a5f;
-    --accent-soft: #10382a;
-    --on-accent: #032116;
-    --hi: #ffd43b;
-    --hi-deep: #a87d00;
-    --hi-soft: #3a300b;
-    --gold: #ffd76b;
-    --bad: #ff7d6b;
-    --bad-soft: #3d1a15;
-    --good: #5ad585;
-    --blue: #86a2ff;
-    --blue-soft: #18234a;
-    --chart-1: #3dd69c;
-    --chart-2: #86a2ff;
+    --bg: #16130f;
+    --panel: #1e1a15;
+    --panel-2: #29241d;
+    --line: #3a332a;
+    --rule: #241f19;
+    --margin: #5a2c25;
+    --frame: #f2ece2;
+    --ink: #f2ece2;
+    --muted: #c3bbad;
+    --league: #6fcf9f;
+    --accent: #6fcf9f;
+    --accent-deep: #3a8a63;
+    --accent-soft: #173126;
+    --on-accent: #10130f;
+    --hi: #f2c14e;
+    --hi-deep: #a87d1c;
+    --hi-soft: #3a2f12;
+    --gold: #f5d27a;
+    --bad: #f08a7e;
+    --bad-soft: #3a1b18;
+    --good: #6fcf9f;
+    --blue: #8faef0;
+    --blue-soft: #1c2540;
+    --chart-2: #8faef0;
     --chart-3: #ffd043;
     --chart-4: #c792ea;
-    --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 30px -14px rgba(0, 0, 0, 0.6);
-    --shadow-lift: 0 2px 0 rgba(0, 0, 0, 0.3), 0 24px 44px -16px rgba(0, 0, 0, 0.75);
+    --hard: 4px 4px 0 #000;
+  }
+  :root[data-league="gold"] {
+    --league: #f0b65a;
+    --accent: #f0b65a;
+    --accent-deep: #a8741f;
+    --accent-soft: #3a2a12;
+  }
+  :root[data-league="blue"] {
+    --league: #8faef0;
+    --accent: #8faef0;
+    --accent-deep: #4e6fb8;
+    --accent-soft: #1c2540;
+  }
+  :root[data-league="red"] {
+    --league: #f08a7e;
+    --accent: #f08a7e;
+    --accent-deep: #b2524a;
+    --accent-soft: #3a1b18;
+  }
+  :root[data-league="teal"] {
+    --league: #6ed3c3;
+    --accent: #6ed3c3;
+    --accent-deep: #2e9686;
+    --accent-soft: #11302c;
+  }
+  :root[data-league="plum"] {
+    --league: #c79be6;
+    --accent: #c79be6;
+    --accent-deep: #8c5bb0;
+    --accent-soft: #2c1d38;
   }
 }
 
@@ -92,6 +157,8 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-frame: var(--frame);
+  --color-league: var(--league);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-deep: var(--accent-deep);
@@ -105,37 +172,62 @@
   --color-good: var(--good);
   --color-blue: var(--blue);
   --color-blue-soft: var(--blue-soft);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
 html {
   background: var(--bg);
   color: var(--ink);
+  font-size: 100%;
+}
+/* Larger type on bigger screens: every rem-based size scales with it. */
+@media (min-width: 768px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+@media (min-width: 1536px) {
+  html {
+    font-size: 112.5%;
+  }
 }
 body {
   background: var(--bg);
   color: var(--ink);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+/*
+  Headlines are set in a single-weight serif. Pages still carry font-extrabold
+  from the old system, so synthesis is off: the browser keeps the real cut
+  instead of smearing a fake bold.
+*/
 h1,
 h2,
 .font-display {
   font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+h1 {
   letter-spacing: -0.02em;
 }
 
 :focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 ::selection {
-  background: var(--hi);
-  color: #12201a;
+  background: var(--league);
+  color: #16130f;
 }
 
 @layer components {
@@ -143,28 +235,37 @@ h2,
     font-variant-numeric: tabular-nums;
   }
 
+  /* Small bold label above a section, like a column heading in a ledger. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+
   .card {
     position: relative;
     background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    box-shadow: var(--shadow-card);
+    border: 1.5px solid color-mix(in srgb, var(--frame) 78%, transparent);
+    border-radius: 6px;
   }
 
-  /* Cards you can click: lift on hover, settle back with a little bounce. */
+  /* Cards you can click: lift up and left, and a hard shadow in the league colour slides out underneath. */
   .card-hover {
     transition:
       transform var(--dur-std) var(--ease-pop),
-      box-shadow var(--dur-std) var(--ease-out),
+      box-shadow var(--dur-std) var(--ease-pop),
       border-color var(--dur-quick) linear;
   }
   .card-hover:hover {
-    transform: translateY(-4px) rotate(-0.4deg);
-    box-shadow: var(--shadow-lift);
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    transform: translate(-4px, -4px);
+    box-shadow: 6px 6px 0 var(--league);
+    border-color: var(--frame);
   }
   .card-hover:active {
-    transform: translateY(-1px) scale(0.99);
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 var(--league);
     transition-duration: var(--dur-quick);
   }
 
@@ -179,7 +280,7 @@ h2,
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -40%), var(--spot, var(--accent-soft)), transparent 70%);
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, -40%), var(--spot, var(--accent-soft)), transparent 70%);
     opacity: 0;
     transition: opacity var(--dur-std) var(--ease-out);
   }
@@ -187,48 +288,46 @@ h2,
     opacity: 1;
   }
 
-  /* Calculator-key buttons: a solid edge underneath that squashes when pressed. */
+  /* Buttons: ink outline with a hard shadow that the button presses down into. */
   .btn {
-    --edge: var(--line);
+    --edge: var(--frame);
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
     min-height: 44px;
     border-radius: 999px;
-    padding: 0.6rem 1.15rem;
-    font-weight: 700;
+    border: 2px solid var(--frame);
+    padding: 0.55rem 1.2rem;
+    font-weight: 600;
     font-size: 0.95rem;
-    box-shadow: 0 4px 0 var(--edge);
-    transform: translateY(0);
+    letter-spacing: 0.005em;
+    box-shadow: 3px 3px 0 var(--edge);
+    transform: translate(0, 0);
     transition:
       transform var(--dur-quick) var(--ease-out),
       box-shadow var(--dur-quick) var(--ease-out),
-      background var(--dur-quick) linear,
-      filter var(--dur-quick) linear;
+      background var(--dur-quick) linear;
     user-select: none;
   }
   .btn:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 5px 0 var(--edge);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--edge);
   }
   .btn:active:not(:disabled) {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--edge);
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--edge);
   }
   .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
   .btn-primary {
-    --edge: var(--accent-deep);
     background: var(--accent);
     color: var(--on-accent);
   }
   .btn-ghost {
-    --edge: var(--line);
-    border: 1px solid var(--line);
     background: var(--panel);
     color: var(--ink);
   }
@@ -236,14 +335,14 @@ h2,
     background: var(--panel-2);
   }
   .btn-hi {
-    --edge: var(--hi-deep);
     background: var(--hi);
-    color: #12201a;
+    color: #16130f;
   }
   .btn-sm {
     min-height: 36px;
-    padding: 0.35rem 0.85rem;
+    padding: 0.3rem 0.85rem;
     font-size: 0.85rem;
+    box-shadow: 2px 2px 0 var(--edge);
   }
 
   .chip {
@@ -251,29 +350,30 @@ h2,
     align-items: center;
     gap: 0.3rem;
     border-radius: 999px;
-    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--line);
+    padding: 0.12rem 0.6rem;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     background: var(--panel-2);
     color: var(--muted);
   }
 
   /* Answer keys used by quizzes and games. */
   .choice {
-    --edge: var(--line);
+    --edge: transparent;
     position: relative;
     display: flex;
     align-items: center;
     gap: 0.75rem;
     min-height: 56px;
     width: 100%;
-    border-radius: 18px;
-    border: 2px solid var(--line);
+    border-radius: 8px;
+    border: 1.5px solid color-mix(in srgb, var(--frame) 55%, transparent);
     background: var(--panel);
     padding: 0.7rem 1rem;
     text-align: left;
-    font-weight: 700;
-    box-shadow: 0 4px 0 var(--edge);
+    font-weight: 600;
+    box-shadow: 0 0 0 var(--edge);
     transition:
       transform var(--dur-quick) var(--ease-out),
       box-shadow var(--dur-quick) var(--ease-out),
@@ -281,14 +381,14 @@ h2,
       background var(--dur-quick) linear;
   }
   .choice:hover:not(:disabled) {
-    border-color: var(--accent);
-    --edge: color-mix(in srgb, var(--accent) 45%, var(--line));
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 var(--edge);
+    border-color: var(--frame);
+    --edge: var(--league);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--edge);
   }
   .choice:active:not(:disabled) {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--edge);
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 var(--edge);
   }
   .choice:disabled {
     cursor: default;
@@ -299,18 +399,19 @@ h2,
     place-items: center;
     width: 30px;
     height: 30px;
-    border-radius: 9px;
-    border: 1.5px solid var(--line);
-    background: var(--panel-2);
-    color: var(--muted);
+    border-radius: 999px;
+    border: 1.5px solid var(--frame);
+    background: var(--panel);
+    color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
   .choice.is-right {
-    --edge: var(--accent-deep);
+    --edge: var(--good);
     border-color: var(--good);
     background: var(--accent-soft);
     color: var(--good);
+    box-shadow: 4px 4px 0 var(--edge);
     animation: pop-in var(--dur-std) var(--ease-pop);
   }
   .choice.is-right .key-cap {
@@ -319,7 +420,7 @@ h2,
     color: var(--panel);
   }
   .choice.is-wrong {
-    --edge: color-mix(in srgb, var(--bad) 55%, var(--line));
+    --edge: var(--bad);
     border-color: var(--bad);
     background: var(--bad-soft);
     color: var(--bad);
@@ -342,29 +443,24 @@ h2,
     animation: strike var(--dur-slow) var(--ease-out);
   }
 
-  /* Highlighter sweep behind a word. */
+  /* Highlighter sweep behind a word, in the league colour. */
   .highlight {
-    background-image: linear-gradient(100deg, transparent 0.2em, var(--hi) 0.2em, var(--hi) calc(100% - 0.1em), transparent calc(100% - 0.1em));
+    background-image: linear-gradient(100deg, transparent 0.1em, color-mix(in srgb, var(--league) 55%, transparent) 0.1em, color-mix(in srgb, var(--league) 55%, transparent) calc(100% - 0.05em), transparent calc(100% - 0.05em));
     background-repeat: no-repeat;
-    background-size: 100% 0.42em;
-    background-position: 0 88%;
-    animation: highlight-in 700ms var(--ease-out) 250ms both;
-  }
-  @media (prefers-color-scheme: dark) {
-    .highlight {
-      background-image: linear-gradient(100deg, transparent 0.2em, rgba(255, 212, 59, 0.45) 0.2em, rgba(255, 212, 59, 0.45) calc(100% - 0.1em), transparent calc(100% - 0.1em));
-    }
+    background-size: 100% 0.36em;
+    background-position: 0 86%;
+    animation: highlight-in 800ms var(--ease-out) 300ms both;
   }
 
-  /* Green-ruled ledger paper with a red margin line. */
+  /* Ruled ledger paper with a red margin line. */
   .ledger-paper {
     background-color: var(--panel);
     background-image:
-      linear-gradient(90deg, transparent 2.6rem, var(--margin) 2.6rem, var(--margin) calc(2.6rem + 2px), transparent calc(2.6rem + 2px)),
+      linear-gradient(90deg, transparent 2.6rem, var(--margin) 2.6rem, var(--margin) calc(2.6rem + 1px), transparent calc(2.6rem + 1px)),
       repeating-linear-gradient(180deg, transparent 0 31px, var(--rule) 31px 32px);
   }
 
-  /* The rubber stamp: the signature moment. */
+  /* The rubber stamp. */
   .stamp {
     --stamp: var(--good);
     position: absolute;
@@ -375,7 +471,7 @@ h2,
     align-items: center;
     padding: 0.35rem 0.8rem;
     border: 3px solid var(--stamp);
-    border-radius: 10px;
+    border-radius: 8px;
     color: var(--stamp);
     font-family: var(--font-mono);
     font-weight: 800;
@@ -410,8 +506,8 @@ h2,
 
   /* Badges as stickers. */
   .sticker {
-    border: 3px solid var(--panel);
-    box-shadow: 0 0 0 1px var(--line), 0 8px 18px -8px rgba(18, 32, 26, 0.35);
+    border: 2px solid var(--frame);
+    box-shadow: 3px 3px 0 var(--league);
     transform: rotate(var(--tilt, -2deg));
     transition: transform var(--dur-std) var(--ease-pop);
   }
@@ -422,8 +518,22 @@ h2,
   /* Hatched track (unfilled progress). */
   .hatch {
     background-color: var(--panel-2);
-    background-image: repeating-linear-gradient(-45deg, transparent 0 5px, color-mix(in srgb, var(--ink) 7%, transparent) 5px 6px);
+    background-image: repeating-linear-gradient(-45deg, transparent 0 5px, color-mix(in srgb, var(--ink) 9%, transparent) 5px 6px);
   }
+}
+
+/* Structural ink rules that frame full-bleed sections. Utilities, so they take variants (lg:rule-r). */
+@utility rule-t {
+  border-top: 2px solid var(--frame);
+}
+@utility rule-b {
+  border-bottom: 2px solid var(--frame);
+}
+@utility rule-l {
+  border-left: 2px solid var(--frame);
+}
+@utility rule-r {
+  border-right: 2px solid var(--frame);
 }
 
 /* ---------- Keyframes ---------- */
@@ -570,10 +680,10 @@ h2,
 @keyframes breathe {
   0%,
   100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--league) 55%, transparent);
   }
   50% {
-    box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--league) 0%, transparent);
   }
 }
 .breathe {
@@ -690,8 +800,8 @@ h2,
   height: 26px;
   border-radius: 999px;
   background: var(--panel);
-  border: 3px solid var(--ink);
-  box-shadow: 0 3px 0 var(--ink);
+  border: 3px solid var(--frame);
+  box-shadow: 2px 2px 0 var(--frame);
   transition: transform 160ms var(--ease-pop);
 }
 .lab-range::-moz-range-thumb {
@@ -704,4 +814,736 @@ h2,
 }
 .lab-range:active::-webkit-slider-thumb {
   transform: scale(1.15);
+}
+
+/* =====================================================================
+   League of Ledger motion kit
+   Primary: reveals, flips, presses. Secondary: squiggles, strokes, shadows.
+   Ambient: ledger field, blinking coins, ticker. See docs/designlanguage.md.
+   ===================================================================== */
+
+/* Page entrance on every route change. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-in {
+  animation: page-in 520ms var(--ease-out) both;
+}
+
+/* Hero cascade: words and blocks rise from below a clip line, 60ms apart. */
+@keyframes word-rise {
+  from {
+    transform: translateY(105%) rotate(4deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+.split-word > span {
+  display: inline-block;
+  transform-origin: left bottom;
+  animation: word-rise 760ms var(--ease-pop) both;
+  animation-delay: calc(var(--w, 0) * 60ms + 80ms);
+}
+.hero-in {
+  animation: pop-in 640ms var(--ease-pop) both;
+  animation-delay: calc(var(--w, 0) * 60ms + 80ms);
+}
+
+/* Scroll reveals (RevealWatcher). Hidden only when JS is running. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 760ms var(--ease-pop);
+  transition-delay: calc(min(var(--d, 0), 6) * 70ms);
+}
+html.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The page rule under a PageHead draws across from the left. */
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.rule-draw {
+  transform-origin: left center;
+  animation: rule-draw 900ms var(--ease-drift) 260ms both;
+}
+
+/* Line drawings: every stroke draws itself in once its block is revealed. */
+.draw :is(path, ellipse, circle, line, rect) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.js [data-reveal] .draw :is(path, ellipse, circle, line, rect) {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1100ms var(--ease-drift);
+  transition-delay: calc(min(var(--s, 0), 9) * 90ms + 200ms);
+}
+html.js [data-reveal][data-shown] .draw :is(path, ellipse, circle, line, rect) {
+  stroke-dashoffset: 0;
+}
+.art-hover svg {
+  transition: transform 520ms var(--ease-pop);
+}
+.group:hover .art-hover svg {
+  transform: translateY(-6px) rotate(-1.5deg);
+}
+
+/* SquiggleLink: the rule becomes a flowing wave and the dot hops. */
+.sq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+.sq-link .sq {
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  fill: none;
+}
+.sq-link .sq-dot {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms var(--ease-pop);
+}
+.sq-link .sq-straight {
+  transition: opacity 120ms linear;
+}
+.sq-link .sq-wave {
+  opacity: 0;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  transition: opacity 120ms linear;
+}
+.sq-link:hover .sq-straight,
+.sq-link:focus-visible .sq-straight {
+  opacity: 0;
+}
+.sq-link:hover .sq-wave,
+.sq-link:focus-visible .sq-wave {
+  opacity: 1;
+  animation: sq-flow 700ms linear infinite;
+}
+.sq-link:hover .sq-dot,
+.sq-link:focus-visible .sq-dot {
+  transform: translateX(5px) scale(1.5);
+  fill: var(--accent);
+}
+@keyframes sq-flow {
+  to {
+    transform: translateX(16px);
+  }
+}
+
+/* Magnetic wrapper: follows --mgx/--mgy, springs home on the pop curve. */
+.magnetic {
+  transform: translate(var(--mgx, 0px), var(--mgy, 0px));
+  transition: transform 420ms var(--ease-pop);
+}
+
+/* League coins: stamped symbols that tilt toward the pointer, glint, spin on hover and flip when picked. */
+.league-coins {
+  border: 2px solid var(--frame);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+  background: var(--panel);
+}
+.coin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size, 46px);
+  height: var(--size, 46px);
+  border-radius: 999px;
+  cursor: pointer;
+  perspective: 300px;
+  transition: transform 240ms var(--ease-pop);
+}
+.coin:active {
+  transform: scale(0.9);
+}
+.coin-tilt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--ease-out);
+}
+.coin-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, #fff 35%, var(--coin)), var(--coin) 60%);
+  border: 2px solid var(--frame);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, #16130f 14%, transparent);
+  overflow: hidden;
+  transition: transform 520ms var(--ease-pop);
+}
+.coin:hover .coin-face {
+  transform: rotateY(360deg);
+}
+.coin.is-on {
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2px var(--panel),
+    0 0 0 4px var(--frame);
+}
+.coin-symbol {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: calc(var(--size, 46px) * 0.42);
+  line-height: 1;
+  color: #16130f;
+  text-shadow: 0 1px 0 color-mix(in srgb, #fff 45%, transparent);
+  transform: translateY(1px);
+}
+.coin-glint {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: glint 7s var(--ease-drift) infinite;
+  animation-delay: var(--glint-delay, 0s);
+}
+@keyframes glint {
+  0%,
+  86% {
+    transform: translateX(-120%);
+  }
+  96%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes coin-flip {
+  0% {
+    transform: translateY(0) rotateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-14px) rotateY(200deg) scale(1.08);
+  }
+  70% {
+    transform: translateY(0) rotateY(360deg) scale(0.94, 1.06);
+  }
+  100% {
+    transform: translateY(0) rotateY(360deg) scale(1);
+  }
+}
+.coin-flip {
+  animation: coin-flip 640ms var(--ease-out);
+}
+.coin-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.coin-burst > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+  animation: burst 700ms var(--ease-out) forwards;
+}
+@keyframes burst {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(-44px) rotate(calc(-1 * var(--a))) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes name-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.league-name {
+  animation: name-in 360ms var(--ease-pop) both;
+}
+
+/* The Σ mark. */
+.sigma-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+.sigma-svg {
+  display: block;
+  overflow: visible;
+  transition: transform 420ms var(--ease-pop);
+  animation: sigma-rock 6s ease-in-out infinite 2s;
+}
+.sigma-tile {
+  fill: var(--league);
+  stroke: var(--frame);
+  stroke-width: 2;
+}
+.sigma-stroke {
+  fill: none;
+  stroke: #16130f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.group:hover .sigma-svg {
+  transform: rotate(-10deg) scale(1.08);
+  animation: none;
+}
+.group:hover .sigma-stroke {
+  animation: sigma-draw 560ms var(--ease-drift) both;
+}
+@keyframes sigma-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sigma-rock {
+  0%,
+  88%,
+  100% {
+    transform: rotate(0deg);
+  }
+  92% {
+    transform: rotate(-8deg);
+  }
+  96% {
+    transform: rotate(5deg);
+  }
+}
+.sigma-digits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sigma-digits > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0;
+}
+.group:hover .sigma-digits > span {
+  animation: sum-in 560ms var(--ease-in) both;
+  animation-delay: calc(var(--k) * 90ms);
+}
+@keyframes sum-in {
+  0% {
+    opacity: 0;
+    transform: translate(calc(16px + var(--k) * 8px), calc(-22px + var(--k) * 12px)) scale(1);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+/* Hero market desk. */
+.formula-chip {
+  position: absolute;
+  z-index: 2;
+  white-space: nowrap;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid var(--frame);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  will-change: transform;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .formula-chip {
+    font-size: 1.12rem;
+  }
+}
+.market-change[data-up="1"] {
+  color: var(--good);
+}
+.market-change[data-up="0"] {
+  color: var(--bad);
+}
+.market-pop {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  padding: 0.1rem 0.55rem;
+  border: 2px solid var(--frame);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  animation: market-pop 1100ms var(--ease-out) forwards;
+}
+.market-pop.is-up {
+  background: var(--league);
+  color: #16130f;
+}
+.market-pop.is-down {
+  background: var(--frame);
+  color: var(--bg);
+}
+@keyframes market-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -90%) scale(1.15) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -260%) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* Balance scale drag and drop. */
+.bs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  border: 1.5px solid var(--frame);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem 0.3rem 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 2px 2px 0 var(--frame);
+  transition:
+    transform 160ms var(--ease-pop),
+    box-shadow 160ms var(--ease-out),
+    opacity 120ms linear;
+}
+.bs-chip:hover {
+  transform: translate(-1px, -2px) rotate(-2deg);
+  box-shadow: 3px 4px 0 var(--league);
+}
+.bs-chip:active {
+  cursor: grabbing;
+}
+.bs-grip {
+  font-size: 0.7rem;
+  letter-spacing: -0.2em;
+  color: var(--muted);
+}
+.bs-on-assets {
+  background: var(--accent-soft);
+}
+.bs-on-claims {
+  background: var(--blue-soft);
+}
+.bs-ghosted {
+  opacity: 0.25;
+}
+.bs-floating {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  cursor: grabbing;
+  transform: rotate(-4deg) scale(1.08);
+  box-shadow: 6px 8px 0 var(--league);
+}
+@keyframes bs-land {
+  0% {
+    transform: scale(1.2, 0.8);
+  }
+  55% {
+    transform: scale(0.94, 1.06) translateY(-3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+.bs-landed {
+  animation: bs-land 420ms var(--ease-pop);
+}
+.bs-pan {
+  display: flex;
+  height: 128px;
+  width: 100%;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.35rem 0.5rem;
+  border: 2px solid;
+  border-top: 0;
+  border-radius: 0 0 28px 28px;
+  transition:
+    background 160ms linear,
+    transform 260ms var(--ease-pop),
+    box-shadow 160ms linear;
+}
+.bs-pan-assets {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+.bs-pan-claims {
+  border-color: color-mix(in srgb, var(--blue) 55%, transparent);
+  background: color-mix(in srgb, var(--blue-soft) 45%, transparent);
+}
+.bs-pan.is-armed {
+  border-style: dashed;
+}
+.bs-pan.is-over {
+  border-style: solid;
+  transform: scale(1.05);
+  box-shadow: 0 6px 0 -2px var(--league);
+}
+.bs-pan-assets.is-over {
+  background: var(--accent-soft);
+}
+.bs-pan-claims.is-over {
+  background: var(--blue-soft);
+}
+.bs-tray {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  transition:
+    background 160ms linear,
+    border-color 160ms linear;
+}
+.bs-tray.is-over {
+  border-color: var(--frame);
+  background: var(--panel-2);
+}
+
+/* Footer wordmark: letters lift near the pointer. */
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 17.4vw, 21rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  padding: 0.1em 0 0.2em;
+}
+.wordmark-l {
+  display: inline-block;
+  transform: translateY(var(--lift, 0)) rotate(var(--tilt, 0deg));
+  transition:
+    transform 420ms var(--ease-pop),
+    color 200ms linear;
+}
+.wordmark-l:hover {
+  color: var(--accent);
+}
+.foot-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 320ms var(--ease-out),
+    color 120ms linear;
+}
+.foot-link:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Who's at the desk: flip cards with coloured hard shadows. */
+.path-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 15rem;
+  padding: 1.4rem 1.5rem;
+  background: var(--panel);
+  border: 2px solid var(--frame);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--card, var(--league));
+}
+.path-dark {
+  background: var(--frame);
+  color: var(--bg);
+  box-shadow: 6px 6px 0 var(--league);
+  transition:
+    transform 260ms var(--ease-pop),
+    box-shadow 260ms var(--ease-pop);
+}
+.path-dark:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--league);
+}
+.path-rule {
+  position: relative;
+  display: block;
+  flex: 1;
+  max-width: 9rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: max-width 420ms var(--ease-pop);
+}
+.path-rule::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.path-card:hover .path-rule {
+  max-width: 13rem;
+}
+.flip {
+  perspective: 1400px;
+}
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 680ms var(--ease-pop);
+}
+.flip.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-front {
+  cursor: pointer;
+  transition:
+    transform 260ms var(--ease-pop),
+    box-shadow 260ms var(--ease-pop);
+}
+.flip-front:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--card);
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+.path-option {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 360ms var(--ease-pop);
+}
+.is-flipped .path-option {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--o, 0) * 60ms + 320ms);
+}
+
+/* Company board rows. */
+.board-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.4rem;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--frame) 35%, transparent);
+  isolation: isolate;
+}
+.board-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-soft);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-out);
+}
+.board-row:hover .board-fill,
+.board-row:focus-visible .board-fill {
+  transform: scaleX(1);
+}
+.board-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--frame);
+}
+.board-arrow {
+  width: 1rem;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 160ms linear,
+    transform 320ms var(--ease-pop);
+}
+.board-row:hover .board-arrow,
+.board-row:focus-visible .board-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js [data-reveal] .draw :is(path, ellipse, circle, line, rect) {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .coin-glint,
+  .sigma-svg {
+    animation: none !important;
+  }
+  .sq-link:hover .sq-wave {
+    animation: none !important;
+  }
 }
