@@ -40,6 +40,15 @@ import hedgeFundFees from "./alternatives/hedge-fund-fees";
 import whyTrustMatters from "./ethics/why-trust-matters";
 import clientsFirst from "./ethics/clients-first";
 import conflictsOfInterest from "./ethics/conflicts-of-interest";
+import yieldCurve from "./bonds/yield-curve";
+import governmentBonds from "./bonds/government-bonds";
+import pooledLoans from "./bonds/pooled-loans";
+import fairMarkets from "./ethics/fair-markets";
+import putCallParity from "./managing-risk/put-call-parity";
+import npvIrr from "./financial-manager/npv-irr";
+import debtAndEquity from "./financial-manager/debt-and-equity";
+import valuingMultiples from "./stocks/valuing-multiples";
+import requiredReturn from "./stocks/required-return";
 
 const ALL: MapNode[] = [
   incomeStatement,
@@ -79,6 +88,15 @@ const ALL: MapNode[] = [
   whyTrustMatters,
   clientsFirst,
   conflictsOfInterest,
+  yieldCurve,
+  governmentBonds,
+  pooledLoans,
+  fairMarkets,
+  putCallParity,
+  npvIrr,
+  debtAndEquity,
+  valuingMultiples,
+  requiredReturn,
 ];
 
 export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));

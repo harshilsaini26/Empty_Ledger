@@ -62,3 +62,20 @@ describe("inputUnit", () => {
     expect(formatValue(-27.25, "usd")).toBe("-$27.25");
   });
 });
+
+describe("sandbox passthrough", () => {
+  const pub = (id: string) => toPublic(nodeById(id)!, (x) => nodeById(x)?.title);
+  it("passes a star's sandbox to the browser", () => {
+    expect(pub("compounding").work.sandbox).toBe("compounding");
+  });
+  it("leaves the key off for a star with no sandbox", () => {
+    expect("sandbox" in pub("income-statement").work).toBe(false);
+  });
+});
+
+describe("multiples display", () => {
+  it("shows peer multiples as plain numbers, not dollars", () => {
+    expect(inputUnit("Peer P/E", "usd")).toBe("plain");
+    expect(inputUnit("Peer EV/EBITDA", "usd")).toBe("plain");
+  });
+});

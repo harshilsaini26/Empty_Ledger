@@ -27,6 +27,7 @@ export default {
       { label: "Rule of 72", formula: "72 ÷ (Rate × 100)", inputs: { Rate: 0.07 }, unit: "years", evaluate: (i) => 72 / (i.Rate * 100), result: 10.29, note: "The exact answer is about 10.2 years." },
     ],
     drills: [],
+    sandbox: "compounding",
   },
   prove: [
     {

@@ -28,6 +28,7 @@ export default {
       { label: "Price when buyers want 4%", formula: "C ÷ (1 + Yield) + C ÷ (1 + Yield)² + (C + Face) ÷ (1 + Yield)³", inputs: { Coupon: 50, Face: 1000, Yield: 0.04 }, unit: "usd", evaluate: price, result: 1027.75, note: "Above $1,000: a premium, because the coupon beats what new bonds pay." },
     ],
     drills: [],
+    sandbox: "bond-price-yield",
   },
   prove: [
     {

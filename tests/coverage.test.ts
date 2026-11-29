@@ -17,4 +17,9 @@ describe("coverage", () => {
     const fsa = rows.find((r) => r.topic === "FSA")!;
     expect(fsa.meets).toBe(true);
   });
+  it("meets the one-third target in every topic", () => {
+    const rows = coverage(NODES);
+    expect(rows.filter((r) => !r.meets).map((r) => r.topic)).toEqual([]);
+    expect(rows.reduce((s, r) => s + r.modulesCovered, 0)).toBeGreaterThanOrEqual(44);
+  });
 });

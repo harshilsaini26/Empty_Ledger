@@ -26,6 +26,8 @@ export type Visual =
   | { kind: "bars"; caption: string; items: { label: string; value: number }[] }
   | { kind: "growth"; caption: string; rate: number; years: number };
 
+export type SandboxId = "compounding" | "bond-price-yield" | "dcf-sensitivity";
+
 export type ActivityId =
   | `game:${string}`
   | `research:${string}`
@@ -87,7 +89,7 @@ export interface MapNode {
   /** Star ids; soft, never a lock. */
   easierAfter: string[];
   get: { body: string[]; analogy: string; visual: Visual };
-  work: { intro: string; steps: WorkStep[]; drills: string[]; explore?: Explore };
+  work: { intro: string; steps: WorkStep[]; drills: string[]; explore?: Explore; sandbox?: SandboxId };
   /** 3 to 6 questions. */
   prove: ProveQ[];
   activities: ActivityId[];
