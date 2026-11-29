@@ -9,6 +9,7 @@ import { IconCompanies, IconFlame, IconHome, IconLearn, IconPlay, IconUpload } f
 import { RevealWatcher } from "./motion";
 import { LeagueCoins } from "./LeagueCoins";
 import { Wordmark } from "./Wordmark";
+import { SigmaMark } from "./SigmaMark";
 
 const NAV = [
   { href: "/", label: "Home", short: "Home", Icon: IconHome },
@@ -157,17 +158,13 @@ function TabBar() {
   );
 }
 
-/** The mark: a league coin with an eye that blinks and glances at the pointer when you hover the logo. */
+/** The mark: a Σ tile in the league colour. Hover it and it sums a few digits. */
 function Logo() {
   return (
     <Link href="/" className="group flex items-center gap-2.5" aria-label={`${APP_NAME} home`}>
-      <span aria-hidden className="logo-coin">
-        <span className="logo-eye">
-          <span className="logo-pupil" />
-        </span>
-      </span>
-      <span className="text-[1.02rem] font-semibold tracking-tight whitespace-nowrap">
-        League <span className="font-display text-[1.2rem] italic">of</span> Ledger
+      <SigmaMark />
+      <span className="text-[1.05rem] font-semibold tracking-tight whitespace-nowrap">
+        League <span className="font-display text-[1.25rem] italic">of</span> Ledger
       </span>
     </Link>
   );
@@ -221,8 +218,7 @@ function Footer() {
         <Wordmark />
       </div>
       <div className="rule-t px-4 py-4 text-xs text-muted md:px-8">
-        Data: SEC EDGAR XBRL company facts (public domain). Training companies are fictional. For learning only, not investment advice. CFA® is a trademark of CFA Institute, which does not
-        endorse this project.
+        Data: SEC EDGAR XBRL company facts (public domain). Training companies are fictional. For learning only, not investment advice.
       </div>
     </footer>
   );
@@ -243,7 +239,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <XpBar />
         </div>
       </header>
-      <main id="main" className={home ? "" : "mx-auto max-w-6xl px-4 pt-10 pb-16 md:px-6"}>
+      <main id="main" className={home ? "" : "mx-auto max-w-[1600px] px-5 pt-10 pb-16 md:px-10"}>
         <div key={path} className="page-in">
           {children}
         </div>

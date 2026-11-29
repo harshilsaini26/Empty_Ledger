@@ -17,7 +17,7 @@
 
   /* Content */
   --ink: #221e1a; /* 14.7:1 on --bg */
-  --muted: #625a50; /* 6.0:1 on --bg */
+  --muted: #514a41; /* 8.0:1 on --bg */
 
   /* League colour (the default league, "Auditors"). [data-league] swaps these. */
   --league: #4e9a72; /* bright swatch: coins, hard shadows, decoration only */
@@ -98,7 +98,7 @@
     --margin: #5a2c25;
     --frame: #f2ece2;
     --ink: #f2ece2;
-    --muted: #ada496;
+    --muted: #c3bbad;
     --league: #6fcf9f;
     --accent: #6fcf9f;
     --accent-deep: #3a8a63;
@@ -172,7 +172,7 @@
   --color-good: var(--good);
   --color-blue: var(--blue);
   --color-blue-soft: var(--blue-soft);
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-instrument-serif), ui-serif, Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
@@ -180,10 +180,23 @@
 html {
   background: var(--bg);
   color: var(--ink);
+  font-size: 100%;
+}
+/* Larger type on bigger screens: every rem-based size scales with it. */
+@media (min-width: 768px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+@media (min-width: 1536px) {
+  html {
+    font-size: 112.5%;
+  }
 }
 body {
   background: var(--bg);
   color: var(--ink);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -957,7 +970,7 @@ html.js [data-reveal][data-shown] .draw :is(path, ellipse, circle, line, rect) {
   transition: transform 420ms var(--ease-pop);
 }
 
-/* League coins with eyes. */
+/* League coins: stamped symbols that tilt toward the pointer, glint, spin on hover and flip when picked. */
 .league-coins {
   border: 2px solid var(--frame);
   border-radius: 999px;
@@ -972,99 +985,109 @@ html.js [data-reveal][data-shown] .draw :is(path, ellipse, circle, line, rect) {
   width: var(--size, 46px);
   height: var(--size, 46px);
   border-radius: 999px;
-  background: var(--coin);
-  border: 2px solid var(--frame);
   cursor: pointer;
-  transition:
-    transform 240ms var(--ease-pop),
-    box-shadow 240ms var(--ease-pop);
-}
-.coin:hover {
-  transform: translateY(-3px) rotate(-6deg);
+  perspective: 300px;
+  transition: transform 240ms var(--ease-pop);
 }
 .coin:active {
-  transform: scale(0.92);
+  transform: scale(0.9);
 }
-.coin.is-on {
-  box-shadow:
-    0 0 0 2px var(--panel),
-    0 0 0 4px var(--frame);
+.coin-tilt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 220ms var(--ease-out);
 }
 .coin-face {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, #fff 35%, var(--coin)), var(--coin) 60%);
+  border: 2px solid var(--frame);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, #16130f 14%, transparent);
+  overflow: hidden;
+  transition: transform 520ms var(--ease-pop);
 }
-@keyframes coin-hop {
+.coin:hover .coin-face {
+  transform: rotateY(360deg);
+}
+.coin.is-on {
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2px var(--panel),
+    0 0 0 4px var(--frame);
+}
+.coin-symbol {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: calc(var(--size, 46px) * 0.42);
+  line-height: 1;
+  color: #16130f;
+  text-shadow: 0 1px 0 color-mix(in srgb, #fff 45%, transparent);
+  transform: translateY(1px);
+}
+.coin-glint {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: glint 7s var(--ease-drift) infinite;
+  animation-delay: var(--glint-delay, 0s);
+}
+@keyframes glint {
+  0%,
+  86% {
+    transform: translateX(-120%);
+  }
+  96%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes coin-flip {
   0% {
-    transform: scale(1, 1);
+    transform: translateY(0) rotateY(0) scale(1);
   }
-  25% {
-    transform: scale(1.18, 0.82);
+  35% {
+    transform: translateY(-14px) rotateY(200deg) scale(1.08);
   }
-  55% {
-    transform: translateY(-9px) scale(0.92, 1.1);
-  }
-  80% {
-    transform: translateY(0) scale(1.06, 0.95);
+  70% {
+    transform: translateY(0) rotateY(360deg) scale(0.94, 1.06);
   }
   100% {
-    transform: none;
+    transform: translateY(0) rotateY(360deg) scale(1);
   }
 }
-.coin-hop {
-  animation: coin-hop 560ms var(--ease-out);
+.coin-flip {
+  animation: coin-flip 640ms var(--ease-out);
 }
-.coin-eye {
-  position: relative;
-  display: block;
-  width: 48%;
-  height: 48%;
-  border-radius: 999px;
-  background: #fffcf6;
-  border: 1.5px solid #16130f;
-  overflow: hidden;
+.coin-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
-.coin-pupil {
+.coin-burst > span {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 46%;
-  height: 46%;
-  margin: -23% 0 0 -23%;
-  border-radius: 999px;
-  background: #16130f;
-  transform: translate(var(--ex, 0px), var(--ey, 0px));
-  transition: transform 140ms var(--ease-out);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+  animation: burst 700ms var(--ease-out) forwards;
 }
-.coin-pupil::after {
-  content: "";
-  position: absolute;
-  top: 18%;
-  left: 22%;
-  width: 30%;
-  height: 30%;
-  border-radius: 999px;
-  background: #fffcf6;
-}
-.coin-lid {
-  position: absolute;
-  inset: 0;
-  background: var(--coin);
-  transform: scaleY(0);
-  transform-origin: top;
-  animation: blink 6.5s infinite;
-  animation-delay: var(--blink-delay, 0s);
-}
-@keyframes blink {
-  0%,
-  93%,
-  100% {
-    transform: scaleY(0);
+@keyframes burst {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))) scale(0.4);
+    opacity: 1;
   }
-  95.5% {
-    transform: scaleY(1);
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--a)) translateY(-44px) rotate(calc(-1 * var(--a))) scale(1.1);
+    opacity: 0;
   }
 }
 @keyframes name-in {
@@ -1081,52 +1104,267 @@ html.js [data-reveal][data-shown] .draw :is(path, ellipse, circle, line, rect) {
   animation: name-in 360ms var(--ease-pop) both;
 }
 
-/* The logo: a league coin with one eye. */
-.logo-coin {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  background: var(--league);
-  border: 2px solid var(--frame);
-  transition: transform 420ms var(--ease-pop);
-}
-.group:hover .logo-coin {
-  transform: rotate(-18deg) scale(1.06);
-}
-.logo-eye {
+/* The Σ mark. */
+.sigma-mark {
   position: relative;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #fffcf6;
-  border: 1.5px solid #16130f;
-  overflow: hidden;
-  animation: logo-blink 5.2s infinite 1.2s;
+  display: inline-block;
+  flex: none;
 }
-.logo-pupil {
-  position: absolute;
-  left: 3px;
-  top: 3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #16130f;
-  transition: transform 300ms var(--ease-pop);
+.sigma-svg {
+  display: block;
+  overflow: visible;
+  transition: transform 420ms var(--ease-pop);
+  animation: sigma-rock 6s ease-in-out infinite 2s;
 }
-.group:hover .logo-pupil {
-  transform: translate(2px, -1px);
+.sigma-tile {
+  fill: var(--league);
+  stroke: var(--frame);
+  stroke-width: 2;
 }
-@keyframes logo-blink {
+.sigma-stroke {
+  fill: none;
+  stroke: #16130f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.group:hover .sigma-svg {
+  transform: rotate(-10deg) scale(1.08);
+  animation: none;
+}
+.group:hover .sigma-stroke {
+  animation: sigma-draw 560ms var(--ease-drift) both;
+}
+@keyframes sigma-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sigma-rock {
   0%,
-  92%,
+  88%,
   100% {
-    transform: scaleY(1);
+    transform: rotate(0deg);
   }
-  95% {
-    transform: scaleY(0.1);
+  92% {
+    transform: rotate(-8deg);
   }
+  96% {
+    transform: rotate(5deg);
+  }
+}
+.sigma-digits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sigma-digits > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0;
+}
+.group:hover .sigma-digits > span {
+  animation: sum-in 560ms var(--ease-in) both;
+  animation-delay: calc(var(--k) * 90ms);
+}
+@keyframes sum-in {
+  0% {
+    opacity: 0;
+    transform: translate(calc(16px + var(--k) * 8px), calc(-22px + var(--k) * 12px)) scale(1);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+/* Hero market desk. */
+.formula-chip {
+  position: absolute;
+  z-index: 2;
+  white-space: nowrap;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid var(--frame);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  will-change: transform;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .formula-chip {
+    font-size: 1.12rem;
+  }
+}
+.market-change[data-up="1"] {
+  color: var(--good);
+}
+.market-change[data-up="0"] {
+  color: var(--bad);
+}
+.market-pop {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  padding: 0.1rem 0.55rem;
+  border: 2px solid var(--frame);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  animation: market-pop 1100ms var(--ease-out) forwards;
+}
+.market-pop.is-up {
+  background: var(--league);
+  color: #16130f;
+}
+.market-pop.is-down {
+  background: var(--frame);
+  color: var(--bg);
+}
+@keyframes market-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -90%) scale(1.15) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -260%) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* Balance scale drag and drop. */
+.bs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  border: 1.5px solid var(--frame);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem 0.3rem 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 2px 2px 0 var(--frame);
+  transition:
+    transform 160ms var(--ease-pop),
+    box-shadow 160ms var(--ease-out),
+    opacity 120ms linear;
+}
+.bs-chip:hover {
+  transform: translate(-1px, -2px) rotate(-2deg);
+  box-shadow: 3px 4px 0 var(--league);
+}
+.bs-chip:active {
+  cursor: grabbing;
+}
+.bs-grip {
+  font-size: 0.7rem;
+  letter-spacing: -0.2em;
+  color: var(--muted);
+}
+.bs-on-assets {
+  background: var(--accent-soft);
+}
+.bs-on-claims {
+  background: var(--blue-soft);
+}
+.bs-ghosted {
+  opacity: 0.25;
+}
+.bs-floating {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  cursor: grabbing;
+  transform: rotate(-4deg) scale(1.08);
+  box-shadow: 6px 8px 0 var(--league);
+}
+@keyframes bs-land {
+  0% {
+    transform: scale(1.2, 0.8);
+  }
+  55% {
+    transform: scale(0.94, 1.06) translateY(-3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+.bs-landed {
+  animation: bs-land 420ms var(--ease-pop);
+}
+.bs-pan {
+  display: flex;
+  height: 128px;
+  width: 100%;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.35rem 0.5rem;
+  border: 2px solid;
+  border-top: 0;
+  border-radius: 0 0 28px 28px;
+  transition:
+    background 160ms linear,
+    transform 260ms var(--ease-pop),
+    box-shadow 160ms linear;
+}
+.bs-pan-assets {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+.bs-pan-claims {
+  border-color: color-mix(in srgb, var(--blue) 55%, transparent);
+  background: color-mix(in srgb, var(--blue-soft) 45%, transparent);
+}
+.bs-pan.is-armed {
+  border-style: dashed;
+}
+.bs-pan.is-over {
+  border-style: solid;
+  transform: scale(1.05);
+  box-shadow: 0 6px 0 -2px var(--league);
+}
+.bs-pan-assets.is-over {
+  background: var(--accent-soft);
+}
+.bs-pan-claims.is-over {
+  background: var(--blue-soft);
+}
+.bs-tray {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  transition:
+    background 160ms linear,
+    border-color 160ms linear;
+}
+.bs-tray.is-over {
+  border-color: var(--frame);
+  background: var(--panel-2);
 }
 
 /* Footer wordmark: letters lift near the pointer. */
@@ -1301,8 +1539,8 @@ html.js [data-reveal][data-shown] .draw :is(path, ellipse, circle, line, rect) {
     transform: none !important;
     stroke-dashoffset: 0 !important;
   }
-  .coin-lid,
-  .logo-eye {
+  .coin-glint,
+  .sigma-svg {
     animation: none !important;
   }
   .sq-link:hover .sq-wave {

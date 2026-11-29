@@ -20,21 +20,25 @@ The layout spirit (full-bleed sections divided by ink rules, a pinned question o
 
 ### Leagues
 
-The reader picks a league with the eye coins on the home page or in the footer. It is stored in `localStorage` (`lol-league`) and applied as `<html data-league>` by an inline script before first paint (`lib/league.ts`).
+The reader picks a league with the symbol coins on the home page or in the footer. It is stored in `localStorage` (`lol-league`) and applied as `<html data-league>` by an inline script before first paint (`lib/league.ts`).
 
-| League | Swatch | Accent (light) |
-|---|---|---|
-| The Auditors (default) | `#4e9a72` | `#2e6b4e` |
-| The Bulls | `#e0a23a` | `#8f5a10` |
-| The Cash Cows | `#4db3a3` | `#1c7368` |
-| The Blue Chips | `#5b85d0` | `#3b62ae` |
-| The Dividend Club | `#a06bc0` | `#7a4796` |
-| The Red Pens | `#d8645a` | `#b23b35` |
+| League | Coin | Swatch | Accent (light) |
+|---|---|---|---|
+| The Auditors (default) | $ | `#4e9a72` | `#2e6b4e` |
+| The Bulls | ₹ | `#e0a23a` | `#8f5a10` |
+| The Cash Cows | € | `#4db3a3` | `#1c7368` |
+| The Blue Chips | £ | `#5b85d0` | `#3b62ae` |
+| The Dividend Club | ¥ | `#a06bc0` | `#7a4796` |
+| The Red Pens | % | `#d8645a` | `#b23b35` |
+
+### The mark
+
+The logo is a Σ on a tile in the league colour (`components/SigmaMark.tsx`, favicon `app/icon.svg`): analysis is mostly adding things up. Hover it and three digits fly into the sigma while its stroke redraws, as if it were summing them. At rest it rocks now and then.
 
 ### Type
 
 - Headlines (`h1`, `h2`, `.font-display`): Instrument Serif, a single light weight. `font-synthesis: none` keeps old `font-extrabold` classes from faking a bold.
-- Body and controls: Instrument Sans.
+- Body and controls: Inter, chosen for legibility. The root size steps up to 17px from 768px and 18px from 1536px, so every rem-based size scales with it.
 - Numbers, tickers and stamps: JetBrains Mono.
 - Section labels (`.eyebrow`): small bold sans, sentence case.
 
@@ -56,19 +60,20 @@ Built with the motion-design skill. The personality is **Playful**, held back by
 
 | Layer | What moves |
 |---|---|
-| **Primary** | Scroll reveals, the hero headline, flip cards in "Who's at the desk?", button presses, the balance scale |
+| **Primary** | Scroll reveals, the hero headline, flip cards in "Who's at the desk?", button presses, dragging line items onto the balance scale |
 | **Secondary** | Line drawings stroke themselves in; link rules turn into a flowing wave and their dot hops (`SquiggleLink`); company rows fill from the left; hard shadows slide out under cards; buttons are slightly magnetic |
-| **Ambient** | The ledger field; coins that blink and watch the pointer; the logo's blinking eye; the formula ticker; footer letters that lift near the pointer |
+| **Ambient** | The live market desk; coins that tilt toward the pointer and glint; the rocking Σ; the formula ticker; footer letters that lift near the pointer |
 
 ### Signature moments
 
-- **The ledger field** (`components/LedgerField.tsx`). About seventy ruled lines that crowd together along a drifting price line, so a chart appears out of the paper without being drawn. The pointer is a reading lens that bends the lines and tints them in the league colour; a click sends a ripple across the page.
-- **Pick your league** (`components/LeagueCoins.tsx`). Six coins with eyes. They follow the pointer, blink on staggered timers, and all turn to look at the coin you pick while it squashes and hops. The whole site re-colours.
+- **The market desk** (`components/MarketDesk.tsx`). A hand-printed candlestick chart that prints a new candle every 0.8s, with an 8-period moving average in the league colour. The pointer steers it: above the middle the bulls take over, below it the bears, and a crosshair reads out the candle underneath. A click rings the bell, jolting the price and floating a % tag. Formula chips drift over the chart, dodge the pointer and spring back.
+- **Pick your league** (`components/LeagueCoins.tsx`). Six coins stamped $, ₹, €, £, ¥ and %. They tilt in 3D toward the pointer, a glint sweeps across them, they spin when hovered, and the one you pick flips, hops and throws out a burst of symbols. The whole site re-colours.
+- **Make the books balance** (`components/BalanceScale.tsx`). Drag a line item and it lifts off with a league-coloured shadow; the pans turn dashed while you drag and the one under the pointer swells to catch it. The chip squashes as it lands. Tap or Enter still moves an item one step, for keyboards and screen readers.
 - **The stamp** (carried over). Slams in from 2.2× with a tilt on every answer.
 
 ### Reduced motion
 
-Under `prefers-reduced-motion`, every animation and transition collapses to its end state, reveals show at once, drawings are fully drawn, the ledger field draws a single still frame, and the ticker, blinking and confetti stop. State still reads through colour, borders and text.
+Under `prefers-reduced-motion`, every animation and transition collapses to its end state, reveals show at once, drawings are fully drawn, the market desk draws a single still frame, and the ticker, glints and confetti stop. State still reads through colour, borders and text.
 
 ## Platform conventions
 

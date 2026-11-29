@@ -4,7 +4,7 @@ import { toBank } from "@/lib/game/bank";
 import { HomeDashboard } from "@/components/HomeDashboard";
 import { Ticker } from "@/components/fx";
 import { BalanceScale } from "@/components/BalanceScale";
-import { LedgerField } from "@/components/LedgerField";
+import { MarketDesk } from "@/components/MarketDesk";
 import { LeagueCoins } from "@/components/LeagueCoins";
 import { Magnetic, SquiggleLink } from "@/components/motion";
 import { ArtArcade, ArtBook, ArtBuildings, ArtJournal, ArtPie, ArtSheet } from "@/components/LineArt";
@@ -48,7 +48,7 @@ export default function Home() {
         <div className="flex flex-col lg:rule-r">
           <div className="flex flex-1 flex-col justify-center px-4 pt-12 pb-12 md:px-8 md:pt-16">
             <div className="eyebrow hero-in" style={{ ["--w" as string]: 0 }}>
-              CFA Level I · Financial Statement Analysis
+              Financial statement analysis, made playable
             </div>
             <h1 className="mt-6 text-[3.4rem] leading-[0.94] sm:text-7xl xl:text-[6.2rem]">
               <span className="sr-only">Read any 10-K like an analyst.</span>
@@ -93,7 +93,7 @@ export default function Home() {
             <LeagueCoins />
           </div>
         </div>
-        <LedgerField className="rule-t h-[340px] cursor-crosshair sm:h-[420px] lg:h-auto lg:border-t-0" />
+        <MarketDesk className="rule-t h-[420px] cursor-crosshair sm:h-[480px] lg:h-auto lg:border-t-0" />
       </section>
 
       {/* Manifesto */}
@@ -106,7 +106,7 @@ export default function Home() {
         <div className="grid max-w-xl gap-5 text-[1.05rem] leading-relaxed">
           <p data-reveal style={{ ["--d" as string]: 1 }}>
             Five years of income statements, balance sheets and cash flows for the 50 largest S&amp;P 500 companies, straight from SEC filings. Seventy-plus ratios, DuPont, Altman,
-            Beneish and Piotroski, all computed the way the CFA curriculum teaches them.
+            Beneish and Piotroski, all computed the way analysts are taught to read them.
           </p>
           <p data-reveal style={{ ["--d" as string]: 2 }}>
             Every lesson ends in a quiz, every game pays XP, and every company report is one click from the next. You won&apos;t notice you&apos;re studying until you can read a 10-K
@@ -123,7 +123,7 @@ export default function Home() {
       <Ticker items={TAPE} />
 
       {/* Playbook: a pinned question on the left, six line drawings on the right. */}
-      <section className="rule-b grid gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_2.2fr]">
+      <section className="rule-b grid gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="eyebrow" data-reveal>
             The playbook
@@ -132,7 +132,7 @@ export default function Home() {
             What can you do in the league?
           </h2>
         </div>
-        <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 xl:grid-cols-3">
           {PLAYBOOK.map(({ Art, title, href, link, body }, i) => (
             <article key={href} data-reveal style={{ ["--d" as string]: i % 2 }} className="group">
               <Link href={href} tabIndex={-1} aria-hidden className="art-hover block px-6 text-ink sm:px-4">
@@ -140,7 +140,7 @@ export default function Home() {
               </Link>
               <div className="rule-t mt-4 pt-4">
                 <h3 className="font-display text-3xl">{title}</h3>
-                <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted">{body}</p>
+                <p className="mt-3 max-w-md text-[1.02rem] leading-relaxed text-muted">{body}</p>
                 <SquiggleLink href={href} className="mt-6">
                   {link}
                 </SquiggleLink>
@@ -151,7 +151,7 @@ export default function Home() {
       </section>
 
       {/* Warm-up and today's desk */}
-      <section id="warmup" className="rule-b grid scroll-mt-16 gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_1.15fr]">
+      <section id="warmup" className="rule-b grid scroll-mt-16 gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="eyebrow" data-reveal>
             Warm-up · 30 seconds
@@ -159,7 +159,7 @@ export default function Home() {
           <h2 data-reveal style={{ ["--d" as string]: 1 }} className="mt-4 text-4xl md:text-5xl">
             Every balance sheet has to <span className="italic">balance</span>.
           </h2>
-          <p data-reveal style={{ ["--d" as string]: 2 }} className="mt-5 max-w-md leading-relaxed text-muted">
+          <p data-reveal style={{ ["--d" as string]: 2 }} className="mt-5 max-w-md text-[1.05rem] leading-relaxed text-muted">
             Put each line item on the side it belongs to. Assets go on the left; what funds them, debt and equity, goes on the right. Get it right and the scale levels out.
           </p>
         </div>
@@ -168,7 +168,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="rule-b grid gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_2.2fr]">
+      <section className="rule-b grid gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="eyebrow" data-reveal>
             Your desk
@@ -181,7 +181,7 @@ export default function Home() {
       </section>
 
       {/* Companies */}
-      <section className="rule-b grid gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[1fr_2.2fr]">
+      <section className="rule-b grid gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="eyebrow" data-reveal>
             The roster
@@ -189,7 +189,7 @@ export default function Home() {
           <h2 data-reveal style={{ ["--d" as string]: 1 }} className="mt-4 text-4xl md:text-5xl">
             Who&apos;s in the league?
           </h2>
-          <p data-reveal style={{ ["--d" as string]: 2 }} className="mt-5 max-w-sm leading-relaxed text-muted">
+          <p data-reveal style={{ ["--d" as string]: 2 }} className="mt-5 max-w-sm text-[1.05rem] leading-relaxed text-muted">
             The ten biggest by revenue. Every one opens a full five-year report.
           </p>
         </div>

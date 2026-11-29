@@ -8,8 +8,8 @@ import { useState } from "react";
 const PATHS = [
   {
     id: "cfa",
-    title: "I'm studying for CFA Level I.",
-    body: "I want the financial statement analysis readings to finally click.",
+    title: "I'm studying finance.",
+    body: "I want financial statements to finally click before the exam.",
     ask: "What do you need?",
     color: "#4e9a72",
     span: "lg:col-span-2",
