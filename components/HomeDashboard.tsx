@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import type { BankCompany } from "@/lib/game/bank";
 import { randomDrill, rng, type Question } from "@/lib/game/questions";
 import { levelFor, streakOf, useProgress } from "@/lib/game/progress";
-import { LESSONS, PASS_MARK } from "@/lib/learn/lessons";
+import { CATALOG } from "@/content/map/catalog";
+import { continueTarget, stateOf } from "@/lib/map/progress-model";
+import { TRAILS } from "@/lib/map/trails";
 import { QuizCard } from "./QuizCard";
 import { CountUp, Ring } from "./fx";
 import { IconFlame } from "./icons";
@@ -27,8 +29,9 @@ export function HomeDashboard({ bank }: { bank: BankCompany[] }) {
   const key = `daily-${seed}`;
   const [answered, setAnswered] = useState(false);
   const lv = levelFor(p.xp);
-  const passed = LESSONS.filter((l) => (p.lessons[l.id] ?? 0) >= PASS_MARK).length;
-  const next = LESSONS.find((l) => (p.lessons[l.id] ?? 0) < PASS_MARK);
+  const proven = CATALOG.filter((c) => stateOf(p, c.id) === "proven").length;
+  const nextId = ready ? continueTarget(p, TRAILS, (id) => CATALOG.some((c) => c.id === id)) : null;
+  const next = nextId ? CATALOG.find((c) => c.id === nextId) : undefined;
   const doneToday = ready && key in p.games;
   const streak = ready ? streakOf(p.days) : 0;
 
@@ -70,15 +73,19 @@ export function HomeDashboard({ bank }: { bank: BankCompany[] }) {
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t-[1.5px] border-frame/70 bg-panel-2/60 px-5 py-3 text-sm">
           <div className="flex items-center gap-2">
             <div className="hatch flex h-2.5 w-20 overflow-hidden rounded-full" aria-hidden>
-              <div className="h-full rounded-full bg-accent" style={{ width: `${(passed / LESSONS.length) * 100}%`, transition: "width 600ms var(--ease-pop)" }} />
+              <div className="h-full rounded-full bg-accent" style={{ width: `${(proven / CATALOG.length) * 100}%`, transition: "width 600ms var(--ease-pop)" }} />
             </div>
             <span className="text-muted">
-              <span className="num font-bold text-ink">{passed}</span>/{LESSONS.length} lessons
+              <span className="num font-bold text-ink">{proven}</span>/{CATALOG.length} stars proven
             </span>
           </div>
-          {next && (
-            <Link href={`/learn/${next.id}`} className="group truncate font-extrabold text-accent">
+          {next ? (
+            <Link href={`/learn/${next.id}?from=continue`} className="group truncate font-extrabold text-accent">
               Next: {next.title} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          ) : (
+            <Link href="/learn" className="group truncate font-extrabold text-accent">
+              Open the map <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
             </Link>
           )}
         </div>

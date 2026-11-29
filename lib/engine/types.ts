@@ -17,7 +17,6 @@ export interface RatioMeta {
   templates: Template[];
   explain: string;
   unit: "pct" | "x" | "days" | "usd";
-  cfa_reading: string;
 }
 
 export interface RedFlag {

@@ -38,6 +38,12 @@
   --blue: #3b62ae; /* blue pencil */
   --blue-soft: #dfe6f5;
 
+  /* The learning map's night sky: the same in both themes. */
+  --sky: #1b1813;
+  --sky-star: #f2ece2;
+  --sky-dim: #8f877a;
+  --sky-line: #4a443b;
+
   --chart-1: var(--accent);
   --chart-2: #3b62ae;
   --chart-3: #c58a00;

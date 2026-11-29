@@ -1,0 +1,62 @@
+// Server-side content index. Client components must not import this file:
+// use ./catalog instead, which carries no hidden tags or functions.
+import type { CatalogEntry, MapNode, RegionId } from "@/lib/map/types";
+import { REGION_IDS } from "@/lib/map/types";
+
+import incomeStatement from "./financial-statements/income-statement";
+import balanceSheet from "./financial-statements/balance-sheet";
+import cashFlow from "./financial-statements/cash-flow";
+import profitability from "./financial-statements/profitability";
+import liquiditySolvency from "./financial-statements/liquidity-solvency";
+import efficiency from "./financial-statements/efficiency";
+import returnsDupont from "./financial-statements/returns-dupont";
+import earningsQuality from "./financial-statements/earnings-quality";
+import distressScores from "./financial-statements/distress-scores";
+import banks from "./financial-statements/banks";
+import forecasting from "./financial-statements/forecasting";
+import cashVsAccrual from "./financial-statements/cash-vs-accrual";
+import capitalizeOrExpense from "./financial-statements/capitalize-or-expense";
+import commonSize from "./financial-statements/common-size";
+import compounding from "./time-value/compounding";
+import diversification from "./investing/diversification";
+import indexFunds from "./investing/index-funds";
+import retirementSpending from "./investing/retirement-spending";
+import companyWorth from "./stocks/company-worth";
+import budgetVsActual from "./financial-manager/budget-vs-actual";
+
+const ALL: MapNode[] = [
+  incomeStatement,
+  balanceSheet,
+  cashFlow,
+  profitability,
+  liquiditySolvency,
+  efficiency,
+  returnsDupont,
+  earningsQuality,
+  distressScores,
+  banks,
+  forecasting,
+  cashVsAccrual,
+  capitalizeOrExpense,
+  commonSize,
+  compounding,
+  diversification,
+  indexFunds,
+  retirementSpending,
+  companyWorth,
+  budgetVsActual,
+];
+
+export const NODES: MapNode[] = REGION_IDS.flatMap((r) => ALL.filter((n) => n.region === r));
+
+const BY_ID = new Map(NODES.map((n) => [n.id, n]));
+
+export const nodeById = (id: string): MapNode | undefined => BY_ID.get(id);
+
+export const nodesIn = (region: RegionId): MapNode[] => NODES.filter((n) => n.region === region);
+
+export function toCatalogEntry(n: MapNode): CatalogEntry {
+  const e: CatalogEntry = { id: n.id, region: n.region, title: n.title, competency: n.competency, easierAfter: n.easierAfter };
+  if (n.badge) e.badge = n.badge;
+  return e;
+}

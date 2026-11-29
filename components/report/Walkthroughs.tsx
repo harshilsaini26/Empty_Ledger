@@ -6,6 +6,8 @@ import { useMemo, useState } from "react";
 import { dcf, dcfValue, type DcfAssumptions, type Step } from "@/lib/engine/dcf";
 import { money, pct } from "@/lib/format";
 import { Readout, Slider } from "../research/Slider";
+import { StepList } from "../walkthrough/StepList";
+import type { PublicStep } from "@/lib/map/public";
 import type { ReportProps } from "./CompanyReport";
 
 const PCT_INPUTS = new Set(["t", "r_f", "ERP", "k_d", "w_d", "k_d(1 − t)", "k_e", "WACC", "g", "margin_prior", "Δmargin"]);
@@ -27,36 +29,15 @@ function inputUnit(name: string, step: Step) {
   return name === "shares" ? "shares" : "usd";
 }
 
-function StepCard({ step, n }: { step: Step; n: number }) {
-  return (
-    <li className="rounded-2xl border border-line bg-panel-2/60 p-3">
-      <div className="flex items-baseline justify-between gap-3">
-        <div className="text-sm font-bold">
-          <span className="mr-2 font-mono text-xs text-muted">{n}.</span>
-          {step.label}
-        </div>
-        <div className="num shrink-0 font-mono text-sm font-extrabold text-gold">{fmt(step.value, step.unit)}</div>
-      </div>
-      <div className="mt-1 font-mono text-xs">{step.formula}</div>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {Object.entries(step.inputs).map(([k, v]) => (
-          <span key={k} className="chip font-mono text-[11px]">
-            {k} = {fmt(v, inputUnit(k, step))}
-          </span>
-        ))}
-      </div>
-    </li>
-  );
-}
+const toPublicStep = (step: Step): PublicStep => ({
+  label: step.label,
+  formula: step.formula,
+  inputs: Object.entries(step.inputs).map(([k, v]): [string, string] => [k, fmt(v, inputUnit(k, step))]),
+  result: fmt(step.value, step.unit),
+});
 
 function Steps({ steps, start = 1 }: { steps: Step[]; start?: number }) {
-  return (
-    <ol className="grid gap-2">
-      {steps.map((s, i) => (
-        <StepCard key={s.id} step={s} n={start + i} />
-      ))}
-    </ol>
-  );
+  return <StepList steps={steps.map(toPublicStep)} start={start} />;
 }
 
 const notFor = (what: string) => <div className="card p-4 text-sm">{what}</div>;

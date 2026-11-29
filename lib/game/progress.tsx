@@ -3,6 +3,10 @@
 // localStorage (no accounts, no server), so it works on a static Vercel deploy.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { CATALOG } from "@/content/map/catalog";
+import { EMPTY, badgesEarned, migrate, raise, type Progress } from "@/lib/map/progress-model";
+
+export type { Progress };
 
 export const LEVELS = [
   { xp: 0, title: "Intern" },
@@ -18,8 +22,8 @@ export const LEVELS = [
 
 export const BADGES: Record<string, { name: string; desc: string; icon: string }> = {
   first_step: { name: "First Entry", desc: "Answer your first question correctly", icon: "✏️" },
-  three_statements: { name: "Three-Statement Thinker", desc: "Finish the income statement, balance sheet and cash flow lessons", icon: "📚" },
-  dupont: { name: "DuPont Decoder", desc: "Finish the returns and DuPont lesson", icon: "🧩" },
+  three_statements: { name: "Three-Statement Thinker", desc: "Prove the income statement, balance sheet and cash flow stars", icon: "📚" },
+  dupont: { name: "DuPont Decoder", desc: "Prove the DuPont star", icon: "🧩" },
   detective: { name: "Forensic Accountant", desc: "Score 5 or more in Red Flag Hunt", icon: "🔎" },
   speed: { name: "Speed Reader", desc: "Get 10 right in one Ratio Rush", icon: "⚡" },
   mystery: { name: "Ledger Detective", desc: "Identify 5 mystery companies in a row", icon: "🕵️" },
@@ -31,22 +35,9 @@ export const BADGES: Record<string, { name: string; desc: string; icon: string }
   streak7: { name: "Habit Formed", desc: "Practice 7 days in a row", icon: "🏆" },
   scholar: { name: "Scholar", desc: "Master all three research papers", icon: "📜" },
   boglehead: { name: "Boglehead", desc: "Master all six Bogleheads chapters", icon: "⛵" },
-  graduate: { name: "Path Complete", desc: "Pass every lesson on the learning path", icon: "🎓" },
+  graduate: { name: "Statements Lit", desc: "Prove every star in Financial Statements", icon: "🎓" },
 };
 
-export interface Progress {
-  xp: number;
-  answered: number;
-  correct: number;
-  days: string[]; // ISO dates with activity
-  badges: string[];
-  lessons: Record<string, number>; // lesson id -> best score (0..1)
-  games: Record<string, number>; // game id -> best score
-  viewed: string[];
-  calls: Record<string, boolean>; // "TICKER:challenge" -> answered correctly
-}
-
-const EMPTY: Progress = { xp: 0, answered: 0, correct: 0, days: [], badges: [], lessons: {}, games: {}, viewed: [], calls: {} };
 const KEY = "ledger-progress-v1";
 
 export function levelFor(xp: number) {
@@ -79,6 +70,8 @@ function iso(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+const REASON = { visited: "star visited", practised: "worked through", proven: "star proven" } as const;
+
 interface Toast {
   id: number;
   text: string;
@@ -92,7 +85,17 @@ interface Ctx {
   answer: (correct: boolean, xp?: number) => number;
   addXp: (xp: number, why?: string) => void;
   badge: (id: string) => void;
-  setLesson: (id: string, score: number) => void;
+  /** Move a star up (never down). Awards XP and any badges now due. */
+  markStar: (id: string, to: "visited" | "practised" | "proven", best?: number) => { firstProven: boolean };
+  /** Make a trail the active one. */
+  startTrail: (trailId: string) => void;
+  /** Remember the last star opened in a trail. */
+  noteTrailStep: (trailId: string, starId: string) => void;
+  /** Remember that a one-time note was dismissed. */
+  dismissNote: (key: string) => void;
+  /** Record the first map visit. Returns true the first time. */
+  seeMap: () => boolean;
+  markFirstStarSent: () => void;
   setGame: (id: string, score: number) => void;
   view: (ticker: string) => void;
   call: (key: string, correct: boolean) => void;
@@ -111,7 +114,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setP({ ...EMPTY, ...JSON.parse(raw) });
+      if (raw) setP(migrate(JSON.parse(raw)));
     } catch {
       /* private mode or blocked storage: play without saving */
     }
@@ -188,7 +191,32 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           setTimeout(() => toast(`Badge unlocked: ${BADGES[id].icon} ${BADGES[id].name}`, "badge"), 0);
           return { ...p, badges: [...p.badges, id] };
         }),
-      setLesson: (id, score) => update((p) => ({ ...p, lessons: { ...p.lessons, [id]: Math.max(score, p.lessons[id] ?? 0) } })),
+      markStar: (id, to, best) => {
+        const r = raise(p, id, to, best);
+        update((prev) => {
+          const step = raise(prev, id, to, best);
+          let next = { ...step.p, xp: step.p.xp + step.xp };
+          for (const b of badgesEarned(next, CATALOG)) {
+            if (next.badges.includes(b) || !BADGES[b]) continue;
+            next = { ...next, badges: [...next.badges, b] };
+            setTimeout(() => toast(`Badge unlocked: ${BADGES[b].icon} ${BADGES[b].name}`, "badge"), 0);
+          }
+          return next;
+        });
+        if (r.xp > 0) toast(`+${r.xp} XP · ${REASON[to]}`, "xp");
+        return { firstProven: r.firstProven };
+      },
+      startTrail: (trailId) => update((p) => ({ ...p, activeTrail: trailId })),
+      noteTrailStep: (trailId, starId) =>
+        update((p) => (p.trailLast[trailId] === starId ? p : { ...p, trailLast: { ...p.trailLast, [trailId]: starId } })),
+      dismissNote: (key) => update((p) => (p.notes[key] ? p : { ...p, notes: { ...p.notes, [key]: true } })),
+      seeMap: () => {
+        if (p.firstSeen !== null) return false;
+        const now = Date.now();
+        update((prev) => (prev.firstSeen === null ? { ...prev, firstSeen: now } : prev));
+        return true;
+      },
+      markFirstStarSent: () => update((p) => (p.firstStarSent ? p : { ...p, firstStarSent: true })),
       setGame: (id, score) => update((p) => ({ ...p, games: { ...p.games, [id]: Math.max(score, p.games[id] ?? 0) } })),
       view: (t) => update((p) => (p.viewed.includes(t) ? p : { ...p, viewed: [...p.viewed, t] })),
       call: (key, correct) => update((p) => (key in p.calls ? p : { ...p, calls: { ...p.calls, [key]: correct } })),

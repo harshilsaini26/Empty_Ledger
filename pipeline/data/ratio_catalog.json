@@ -472,7 +472,7 @@
   "templates": [
    "standard"
   ],
-  "explain": "How many times per year suppliers are paid (CFA uses purchases; COGS is the usual proxy).",
+  "explain": "How many times per year suppliers are paid (the textbook formula uses purchases; COGS is the usual proxy).",
   "unit": "x",
   "category_label": "Efficiency / activity",
   "cfa_reading": "CFA L1 FSA: Financial Analysis Techniques"
@@ -747,7 +747,7 @@
    "bank",
    "insurer"
   ],
-  "explain": "Growth the firm can fund without new equity or more leverage (CFA: g = b x ROE).",
+  "explain": "Growth the firm can fund without new equity or more leverage (g = b x ROE).",
   "unit": "pct",
   "category_label": "Per-share & shareholder returns",
   "cfa_reading": "CFA L1 FSA: Financial Analysis Techniques"

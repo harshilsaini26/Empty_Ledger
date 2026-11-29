@@ -68,7 +68,6 @@ export function RatiosTab({ rec, catalog, peer }: ReportProps & { meta: Record<s
                         <td colSpan={ys.length + (peer ? 4 : 2)} className="px-3 py-3 text-sm">
                           <div className="font-mono text-xs">{m.formula}</div>
                           <p className="mt-1">{m.explain}</p>
-                          <p className="mt-1 text-xs text-muted">{m.cfa_reading}</p>
                         </td>
                       </tr>
                     )}

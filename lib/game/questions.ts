@@ -73,7 +73,7 @@ export const DRILLS: Drill[] = [
     givens: ["net_income", "total_assets", "prev:total_assets"], banks: "any",
     calc: (g, p) => d(g("net_income"), avg(g("total_assets"), p("total_assets"))),
     mistakes: (g) => [d(g("net_income"), g("total_assets"))],
-    why: "The CFA curriculum averages opening and closing balances when a flow (net income) is divided by a stock (assets)." },
+    why: "Analysts average opening and closing balances when a flow (net income) is divided by a stock (assets)." },
   { id: "roe", name: "return on equity (average equity)", unit: "pct", formula: "Net income / Average equity",
     givens: ["net_income", "equity", "prev:equity"], banks: "any",
     calc: (g, p) => {

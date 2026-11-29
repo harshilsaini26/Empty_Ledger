@@ -1,0 +1,119 @@
+// The sources register: where we fact-check what we write. Every star cites at least two,
+// one of them a government or university source. `aiReadable` is false when a source's terms
+// bar automated reading or don't mention it; those are for humans to check by hand.
+
+export type SourceKind = "government" | "university" | "open-text" | "reference";
+
+export interface Source {
+  id: string;
+  title: string;
+  url: string;
+  kind: SourceKind;
+  license: string;
+  aiReadable: boolean;
+}
+
+const PD = "US government work, public domain";
+
+export const SOURCES: Source[] = [
+  {
+    id: "sec-fs-guide",
+    title: "SEC, Beginners' Guide to Financial Statements",
+    url: "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-fs",
+    title: "Investor.gov, How do I look at a company's financial statements?",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/how-do-i-look-companys-financial-statements",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-intro",
+    title: "Investor.gov, Introduction to Investing",
+    url: "https://www.investor.gov/introduction-investing",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "investor-gov-compound",
+    title: "Investor.gov, Compound Interest Calculator",
+    url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "sec-edgar",
+    title: "SEC EDGAR company filings",
+    url: "https://www.sec.gov/edgar/search/",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "mit-15401",
+    title: "MIT OpenCourseWare, 15.401 Finance Theory I",
+    url: "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/",
+    kind: "university",
+    license: "CC BY-NC-SA 4.0; OCW terms allow non-commercial AI use with attribution",
+    aiReadable: true,
+  },
+  {
+    id: "saylor-bus202",
+    title: "Saylor Academy, BUS202 Principles of Finance",
+    url: "https://learn.saylor.org/course/BUS202",
+    kind: "university",
+    license: "CC BY 3.0 for Saylor-authored material",
+    aiReadable: true,
+  },
+  {
+    id: "fdic-qbp",
+    title: "FDIC, Quarterly Banking Profile",
+    url: "https://www.fdic.gov/quarterly-banking-profile",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "nist-handbook",
+    title: "NIST/SEMATECH e-Handbook of Statistical Methods",
+    url: "https://www.itl.nist.gov/div898/handbook/",
+    kind: "government",
+    license: PD,
+    aiReadable: true,
+  },
+  {
+    id: "openintro-stats",
+    title: "OpenIntro Statistics",
+    url: "https://www.openintro.org/book/os/",
+    kind: "open-text",
+    license: "CC BY-SA 3.0",
+    aiReadable: true,
+  },
+  {
+    id: "ifrs-framework",
+    title: "IFRS Foundation, Conceptual Framework for Financial Reporting",
+    url: "https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework.html",
+    kind: "reference",
+    license: "© IFRS Foundation; free to read, terms bar automated collection",
+    aiReadable: false,
+  },
+  {
+    id: "bogleheads-wiki",
+    title: "Bogleheads wiki",
+    url: "https://www.bogleheads.org/wiki/Main_Page",
+    kind: "reference",
+    license: "Terms not yet read",
+    aiReadable: false,
+  },
+];
+
+const BY_ID = new Map(SOURCES.map((s) => [s.id, s]));
+
+export const sourceById = (id: string): Source | undefined => BY_ID.get(id);

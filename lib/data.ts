@@ -4,6 +4,7 @@
 import "server-only";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { publicCatalog } from "./engine/catalog";
 import type { CompanyRecord, IndexRow, PeersFile, RatioMeta } from "./engine/types";
 
 // LEDGER_DATA_DIR lets you point a local build at another dataset (used for testing).
@@ -41,6 +42,6 @@ export const getIndex = () => load().index;
 export const getGeneratedAt = () => load().generatedAt;
 export const getCompany = (ticker: string) => load().records.get(ticker) ?? null;
 export const getAllCompanies = () => [...load().records.values()];
-export const getCatalog = () => readJson<RatioMeta[]>("ratio_catalog.json") ?? [];
+export const getCatalog = () => publicCatalog(readJson<RatioMeta[]>("ratio_catalog.json") ?? []);
 export const getPeers = () => readJson<PeersFile>("peers.json");
 export const hasSecData = () => load().index.some((r) => !r.practice);

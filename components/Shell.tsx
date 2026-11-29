@@ -174,7 +174,7 @@ const FOOT = [
   {
     head: "Learn",
     links: [
-      { href: "/learn", label: "Learning path" },
+      { href: "/learn", label: "The map" },
       { href: "/research", label: "Research papers" },
       { href: "/bogleheads", label: "Bogleheads" },
       { href: "/progress", label: "Your progress" },
@@ -187,6 +187,7 @@ const FOOT = [
       { href: "/companies", label: "Company reports" },
       { href: "/upload", label: "Analyze a file" },
       { href: "/about", label: "Method & sources" },
+      { href: "/credits", label: "Credits" },
     ],
   },
 ];
