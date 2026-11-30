@@ -1632,16 +1632,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.895,
-  "missing_items": [
-   "equity",
-   "shares_outstanding",
-   "dividends_paid",
-   "operating_income"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000200406",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2737,5 +2727,15 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.895,
+  "missing_items": [
+   "equity",
+   "shares_outstanding",
+   "dividends_paid",
+   "operating_income"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000200406"
 }

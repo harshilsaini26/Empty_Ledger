@@ -1781,14 +1781,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.947,
-  "missing_items": [
-   "equity_incl_nci",
-   "dividends_paid"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000002488",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2914,5 +2906,13 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.947,
+  "missing_items": [
+   "equity_incl_nci",
+   "dividends_paid"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000002488"
 }

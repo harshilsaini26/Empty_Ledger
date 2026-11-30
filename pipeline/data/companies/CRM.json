@@ -1717,15 +1717,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.916,
-  "missing_items": [
-   "equity_incl_nci",
-   "inventory",
-   "accounts_payable"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001108524",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2841,5 +2832,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.916,
+  "missing_items": [
+   "equity_incl_nci",
+   "inventory",
+   "accounts_payable"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001108524"
 }

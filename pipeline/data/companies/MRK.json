@@ -1769,14 +1769,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.947,
-  "missing_items": [
-   "shares_outstanding",
-   "operating_income"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000310158",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2912,5 +2904,13 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.947,
+  "missing_items": [
+   "shares_outstanding",
+   "operating_income"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000310158"
 }

@@ -1662,14 +1662,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.947,
-  "missing_items": [
-   "equity",
-   "rnd"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000731766",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2770,5 +2762,13 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.947,
+  "missing_items": [
+   "equity",
+   "rnd"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000731766"
 }

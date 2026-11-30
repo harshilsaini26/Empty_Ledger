@@ -1215,14 +1215,6 @@
    "disclaimer": "Mechanical extrapolation for learning only; not a forecast or advice."
   }
  },
- "coverage": {
-  "filled_share": 0.915,
-  "missing_items": [
-   "buybacks",
-   "short_term_debt"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000895421",
  "walkthroughs": {
   "variance": {
    "prior_year": 2024,
@@ -1543,5 +1535,13 @@
    "bridge": null,
    "splits": []
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.915,
+  "missing_items": [
+   "buybacks",
+   "short_term_debt"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000895421"
 }

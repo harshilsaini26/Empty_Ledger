@@ -1684,15 +1684,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.868,
-  "missing_items": [
-   "dividends_paid",
-   "inventory",
-   "short_term_debt"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001321655",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2738,5 +2729,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.868,
+  "missing_items": [
+   "dividends_paid",
+   "inventory",
+   "short_term_debt"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001321655"
 }

@@ -1224,14 +1224,6 @@
    "disclaimer": "Mechanical extrapolation for learning only; not a forecast or advice."
   }
  },
- "coverage": {
-  "filled_share": 0.933,
-  "missing_items": [
-   "equity_incl_nci",
-   "long_term_debt"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000886982",
  "walkthroughs": {
   "variance": {
    "prior_year": 2024,
@@ -1522,5 +1514,13 @@
    "bridge": null,
    "splits": []
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.933,
+  "missing_items": [
+   "equity_incl_nci",
+   "long_term_debt"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000886982"
 }

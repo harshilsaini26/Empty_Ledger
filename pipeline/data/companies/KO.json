@@ -1737,15 +1737,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.911,
-  "missing_items": [
-   "shares_outstanding",
-   "rnd",
-   "short_term_investments"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000021344",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2856,5 +2847,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.911,
+  "missing_items": [
+   "shares_outstanding",
+   "rnd",
+   "short_term_investments"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000021344"
 }

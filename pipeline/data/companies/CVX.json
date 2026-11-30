@@ -1718,16 +1718,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.895,
-  "missing_items": [
-   "intangibles",
-   "shares_outstanding",
-   "sbc",
-   "operating_income"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000093410",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2843,5 +2833,15 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.895,
+  "missing_items": [
+   "intangibles",
+   "shares_outstanding",
+   "sbc",
+   "operating_income"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000093410"
 }

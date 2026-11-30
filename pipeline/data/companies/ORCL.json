@@ -1711,15 +1711,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.916,
-  "missing_items": [
-   "cost_of_revenue",
-   "gross_profit",
-   "long_term_debt"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001341439",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2791,5 +2782,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.916,
+  "missing_items": [
+   "cost_of_revenue",
+   "gross_profit",
+   "long_term_debt"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001341439"
 }

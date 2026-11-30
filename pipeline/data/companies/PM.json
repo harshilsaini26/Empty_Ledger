@@ -1715,16 +1715,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.889,
-  "missing_items": [
-   "shares_outstanding",
-   "sbc",
-   "sga",
-   "short_term_investments"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001413329",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2825,5 +2815,15 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.889,
+  "missing_items": [
+   "shares_outstanding",
+   "sbc",
+   "sga",
+   "short_term_investments"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001413329"
 }

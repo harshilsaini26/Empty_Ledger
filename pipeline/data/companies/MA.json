@@ -1644,18 +1644,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.842,
-  "missing_items": [
-   "shares_outstanding",
-   "cost_of_revenue",
-   "gross_profit",
-   "rnd",
-   "short_term_investments",
-   "inventory"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001141391",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2712,5 +2700,17 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.842,
+  "missing_items": [
+   "shares_outstanding",
+   "cost_of_revenue",
+   "gross_profit",
+   "rnd",
+   "short_term_investments",
+   "inventory"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001141391"
 }

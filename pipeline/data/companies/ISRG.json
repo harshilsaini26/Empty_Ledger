@@ -1636,16 +1636,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.895,
-  "missing_items": [
-   "dividends_paid",
-   "interest_expense",
-   "short_term_debt",
-   "long_term_debt"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001035267",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2721,5 +2711,15 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.895,
+  "missing_items": [
+   "dividends_paid",
+   "interest_expense",
+   "short_term_debt",
+   "long_term_debt"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001035267"
 }

@@ -1692,16 +1692,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.895,
-  "missing_items": [
-   "intangibles",
-   "shares_outstanding",
-   "rnd",
-   "short_term_investments"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000104169",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2812,5 +2802,15 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.895,
+  "missing_items": [
+   "intangibles",
+   "shares_outstanding",
+   "rnd",
+   "short_term_investments"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000104169"
 }

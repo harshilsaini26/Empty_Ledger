@@ -1730,15 +1730,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.911,
-  "missing_items": [
-   "shares_outstanding",
-   "operating_income",
-   "capex"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000059478",
  "walkthroughs": {
   "dcf": null,
   "projection": {
@@ -2578,5 +2569,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.911,
+  "missing_items": [
+   "shares_outstanding",
+   "operating_income",
+   "capex"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000059478"
 }

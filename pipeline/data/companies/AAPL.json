@@ -1768,14 +1768,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.916,
-  "missing_items": [
-   "goodwill",
-   "equity_incl_nci"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000320193",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2891,5 +2883,13 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.916,
+  "missing_items": [
+   "goodwill",
+   "equity_incl_nci"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000320193"
 }

@@ -1727,15 +1727,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.916,
-  "missing_items": [
-   "shares_outstanding",
-   "cost_of_revenue",
-   "gross_profit"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000101829",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2817,5 +2808,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.916,
+  "missing_items": [
+   "shares_outstanding",
+   "cost_of_revenue",
+   "gross_profit"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000101829"
 }

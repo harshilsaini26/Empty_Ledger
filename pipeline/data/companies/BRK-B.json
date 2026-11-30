@@ -951,34 +951,6 @@
   "altman_z2": {},
   "beneish": {}
  },
- "coverage": {
-  "filled_share": 0.471,
-  "missing_items": [
-   "eps_diluted",
-   "shares_diluted",
-   "intangibles",
-   "shares_outstanding",
-   "dividends_paid",
-   "sbc",
-   "cost_of_revenue",
-   "gross_profit",
-   "rnd",
-   "sga",
-   "operating_income",
-   "short_term_investments",
-   "receivables",
-   "current_assets",
-   "ppe",
-   "accounts_payable",
-   "current_liabilities",
-   "short_term_debt",
-   "long_term_debt",
-   "premiums_earned",
-   "claims_incurred",
-   "underwriting_expense"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001067983",
  "walkthroughs": {
   "variance": {
    "prior_year": 2024,
@@ -1269,5 +1241,33 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.471,
+  "missing_items": [
+   "eps_diluted",
+   "shares_diluted",
+   "intangibles",
+   "shares_outstanding",
+   "dividends_paid",
+   "sbc",
+   "cost_of_revenue",
+   "gross_profit",
+   "rnd",
+   "sga",
+   "operating_income",
+   "short_term_investments",
+   "receivables",
+   "current_assets",
+   "ppe",
+   "accounts_payable",
+   "current_liabilities",
+   "short_term_debt",
+   "long_term_debt",
+   "premiums_earned",
+   "claims_incurred",
+   "underwriting_expense"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001067983"
 }

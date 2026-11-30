@@ -1599,19 +1599,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.811,
-  "missing_items": [
-   "intangibles",
-   "equity_incl_nci",
-   "shares_outstanding",
-   "cost_of_revenue",
-   "gross_profit",
-   "rnd",
-   "short_term_investments"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000063908",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2658,5 +2645,18 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.811,
+  "missing_items": [
+   "intangibles",
+   "equity_incl_nci",
+   "shares_outstanding",
+   "cost_of_revenue",
+   "gross_profit",
+   "rnd",
+   "short_term_investments"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000063908"
 }

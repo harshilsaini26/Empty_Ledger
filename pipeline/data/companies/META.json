@@ -1649,17 +1649,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.863,
-  "missing_items": [
-   "equity_incl_nci",
-   "shares_outstanding",
-   "inventory",
-   "accounts_payable",
-   "short_term_debt"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001326801",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2765,5 +2754,16 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.863,
+  "missing_items": [
+   "equity_incl_nci",
+   "shares_outstanding",
+   "inventory",
+   "accounts_payable",
+   "short_term_debt"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001326801"
 }

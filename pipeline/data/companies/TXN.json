@@ -1786,15 +1786,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.921,
-  "missing_items": [
-   "intangibles",
-   "equity_incl_nci",
-   "shares_outstanding"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000097476",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2920,5 +2911,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.921,
+  "missing_items": [
+   "intangibles",
+   "equity_incl_nci",
+   "shares_outstanding"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000097476"
 }

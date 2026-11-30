@@ -1210,11 +1210,6 @@
    "disclaimer": "Mechanical extrapolation for learning only; not a forecast or advice."
   }
  },
- "coverage": {
-  "filled_share": 0.927,
-  "missing_items": []
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000072971",
  "walkthroughs": {
   "variance": {
    "prior_year": 2024,
@@ -1535,5 +1530,10 @@
    "bridge": null,
    "splits": []
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.927,
+  "missing_items": []
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000072971"
 }

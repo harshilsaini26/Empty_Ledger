@@ -1825,13 +1825,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.968,
-  "missing_items": [
-   "equity_incl_nci"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000723125",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2957,5 +2950,12 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.968,
+  "missing_items": [
+   "equity_incl_nci"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000723125"
 }

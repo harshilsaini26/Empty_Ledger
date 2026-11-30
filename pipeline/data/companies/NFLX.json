@@ -1655,17 +1655,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.853,
-  "missing_items": [
-   "goodwill",
-   "equity_incl_nci",
-   "dividends_paid",
-   "receivables",
-   "inventory"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001065280",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2761,5 +2750,16 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.853,
+  "missing_items": [
+   "goodwill",
+   "equity_incl_nci",
+   "dividends_paid",
+   "receivables",
+   "inventory"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001065280"
 }

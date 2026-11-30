@@ -1749,15 +1749,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.921,
-  "missing_items": [
-   "equity_incl_nci",
-   "rnd",
-   "short_term_investments"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000354950",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2868,5 +2859,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.921,
+  "missing_items": [
+   "equity_incl_nci",
+   "rnd",
+   "short_term_investments"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000354950"
 }

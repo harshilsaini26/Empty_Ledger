@@ -1638,19 +1638,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.805,
-  "missing_items": [
-   "dividends_paid",
-   "cost_of_revenue",
-   "gross_profit",
-   "operating_income",
-   "interest_expense",
-   "short_term_investments",
-   "ppe"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000040545",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2692,5 +2679,18 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.805,
+  "missing_items": [
+   "dividends_paid",
+   "cost_of_revenue",
+   "gross_profit",
+   "operating_income",
+   "interest_expense",
+   "short_term_investments",
+   "ppe"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000040545"
 }

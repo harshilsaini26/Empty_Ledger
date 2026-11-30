@@ -1758,15 +1758,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.921,
-  "missing_items": [
-   "buybacks",
-   "operating_income",
-   "short_term_investments"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000051143",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2882,5 +2873,14 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.921,
+  "missing_items": [
+   "buybacks",
+   "operating_income",
+   "short_term_investments"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000051143"
 }

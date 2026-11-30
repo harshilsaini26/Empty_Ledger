@@ -1812,13 +1812,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.974,
-  "missing_items": [
-   "equity_incl_nci"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0000858877",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2954,5 +2947,12 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.974,
+  "missing_items": [
+   "equity_incl_nci"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0000858877"
 }

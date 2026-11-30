@@ -1784,13 +1784,6 @@
    }
   }
  },
- "coverage": {
-  "filled_share": 0.974,
-  "missing_items": [
-   "shares_outstanding"
-  ]
- },
- "source": "SEC EDGAR XBRL companyfacts, CIK 0001551152",
  "walkthroughs": {
   "dcf": {
    "assumptions": {
@@ -2936,5 +2929,12 @@
     }
    ]
   }
- }
+ },
+ "coverage": {
+  "filled_share": 0.974,
+  "missing_items": [
+   "shares_outstanding"
+  ]
+ },
+ "source": "SEC EDGAR XBRL companyfacts, CIK 0001551152"
 }
