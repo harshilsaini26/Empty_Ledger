@@ -739,6 +739,480 @@
    "summary": "A stricter current ratio that counts only cash, short-term investments and receivables.",
    "status": "approved",
    "body": "Quick ratio = (cash + short-term marketable investments + receivables) / current liabilities.\nInventory and prepaid expenses are left out because they can't be turned into cash quickly or reliably."
+  },
+  {
+   "id": "L1.QM.01.holding-period-return",
+   "title": "Holding period return",
+   "module": "L1.QM.01",
+   "stage": 1,
+   "prereqs": [],
+   "star": "compounding",
+   "aliases": [
+    "HPR",
+    "total return"
+   ],
+   "summary": "The total return over one period: price change plus income, divided by the starting price.",
+   "status": "draft",
+   "body": "HPR = (P1 − P0 + I1) / P0. It splits into a capital gain yield (P1 − P0)/P0 and an income yield I1/P0.\nSeveral periods link by multiplying: (1 + R1)(1 + R2)…(1 + RT) − 1."
+  },
+  {
+   "id": "L1.QM.01.interest-rate-components",
+   "title": "What an interest rate is made of",
+   "module": "L1.QM.01",
+   "stage": 1,
+   "prereqs": [],
+   "star": "required-return",
+   "aliases": [
+    "required return components",
+    "risk premiums"
+   ],
+   "summary": "A nominal rate is the real risk-free rate plus premiums for inflation, default, liquidity and maturity.",
+   "status": "draft",
+   "body": "Nominal rate ≈ real risk-free rate + inflation premium + default risk premium + liquidity premium + maturity premium.\nEach premium pays the lender for one kind of risk. Comparing two securities that differ in only one feature isolates that feature's premium."
+  },
+  {
+   "id": "L1.QM.02.annualized-and-continuous-returns",
+   "title": "Annualized and continuously compounded returns",
+   "module": "L1.QM.02",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.01.holding-period-return"
+   ],
+   "star": "compounding",
+   "aliases": [
+    "log return",
+    "annualizing"
+   ],
+   "summary": "Put returns over different horizons on a yearly basis, and use log returns when compounding is continuous.",
+   "status": "draft",
+   "body": "Annualized return = (1 + R_period)^(1/t) − 1, with t in years (so a 3-month return uses t = 0.25).\nContinuously compounded return r = ln(1 + R) = ln(P1/P0), and P1 = P0·e^(r·t). Log returns add across periods, which is why models such as option pricing and simulation use them."
+  },
+  {
+   "id": "L1.QM.02.gross-net-and-after-tax-returns",
+   "title": "Gross, net and after-tax returns",
+   "module": "L1.QM.02",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.01.holding-period-return"
+   ],
+   "aliases": [
+    "fees and returns",
+    "after-tax return"
+   ],
+   "summary": "Gross return is before management and admin fees (but after trading costs); net return is after them; after-tax return also takes off tax.",
+   "status": "draft",
+   "body": "Gross return: after the trading costs needed to earn it, before management and administrative fees. Good for comparing managers.\nNet return: gross return minus management and administrative fees. What the investor actually keeps, so it is used for client reporting.\nAfter-tax return: also deducts tax on income and realized gains."
+  },
+  {
+   "id": "L1.QM.02.leveraged-returns",
+   "title": "Leveraged returns",
+   "module": "L1.QM.02",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.02.gross-net-and-after-tax-returns"
+   ],
+   "star": "debt-and-equity",
+   "aliases": [
+    "borrowing to invest",
+    "leverage"
+   ],
+   "summary": "Borrowing magnifies the owner's return in both directions.",
+   "status": "draft",
+   "body": "With equity E and borrowing B at cost rD, the owner earns r_L = [r(E + B) − rD·B] / E = r + (B/E)(r − rD).\nIf the portfolio beats the borrowing cost, leverage adds to the equity return; if it falls short or turns negative, losses are magnified."
+  },
+  {
+   "id": "L1.QM.02.mean-returns",
+   "title": "Arithmetic, geometric and harmonic mean returns",
+   "module": "L1.QM.02",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.01.holding-period-return"
+   ],
+   "star": "describing-returns",
+   "aliases": [
+    "average return",
+    "compound annual growth rate",
+    "CAGR"
+   ],
+   "summary": "Which average to use: arithmetic for one future period, geometric for past compound growth, harmonic for ratios and cost averaging.",
+   "status": "draft",
+   "body": "Arithmetic mean = simple average; best guess for a single coming period.\nGeometric mean = [(1 + R1)…(1 + RT)]^(1/T) − 1; the steady rate that reproduces the actual ending wealth.\nHarmonic mean = N / Σ(1/xi); averages ratios such as P/E, and gives the average cost per share under cost averaging.\nThe arithmetic mean is never below the geometric; the gap grows with volatility (roughly s²/2)."
+  },
+  {
+   "id": "L1.QM.02.money-and-time-weighted-returns",
+   "title": "Money-weighted versus time-weighted return",
+   "module": "L1.QM.02",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.02.mean-returns"
+   ],
+   "star": "npv-irr",
+   "aliases": [
+    "MWR",
+    "TWR",
+    "MWRR",
+    "TWRR",
+    "IRR of a portfolio"
+   ],
+   "summary": "Money-weighted return is the account's IRR; time-weighted return strips out the effect of deposits and withdrawals.",
+   "status": "draft",
+   "body": "MWR: the rate r that makes the present value of all cash flows (deposits negative, withdrawals and ending value positive) sum to zero. It rewards or punishes the timing of flows.\nTWR: split the horizon at every external flow, compute each sub-period HPR, and link them geometrically. It measures the manager, who doesn't control client flows, and is the industry standard for judging managers."
+  },
+  {
+   "id": "L1.QM.02.real-returns",
+   "title": "Real returns and the Fisher relation",
+   "module": "L1.QM.02",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.01.interest-rate-components"
+   ],
+   "aliases": [
+    "inflation-adjusted return",
+    "Fisher equation"
+   ],
+   "summary": "The return in purchasing power: (1 + nominal) / (1 + inflation) − 1.",
+   "status": "draft",
+   "body": "Exact: 1 + real = (1 + nominal) / (1 + inflation). Equivalently, (1 + real risk-free)(1 + inflation) − 1 gives the nominal risk-free rate.\nThe shortcut real ≈ nominal − inflation is close when rates are low, but drifts over long horizons and high inflation."
+  },
+  {
+   "id": "L1.QM.04.annuity-and-loan-payments",
+   "title": "Annuity and loan payments",
+   "module": "L1.QM.04",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.02.annualized-and-continuous-returns"
+   ],
+   "star": "compounding",
+   "aliases": [
+    "mortgage payment",
+    "amortizing loan"
+   ],
+   "summary": "The level payment that pays off a loan: A = PV·r / [1 − (1 + r)^−N] using the periodic rate and number of periods.",
+   "status": "draft",
+   "body": "Use the rate and count for the payment period: a 4.8% annual rate paid monthly is 0.4% a month over 12 × years periods.\nPayment = PV × r / [1 − (1 + r)^−N]."
+  },
+  {
+   "id": "L1.QM.04.forward-rates-no-arbitrage",
+   "title": "Forward rates and no-arbitrage",
+   "module": "L1.QM.04",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.02.annualized-and-continuous-returns"
+   ],
+   "star": "forwards-futures",
+   "aliases": [
+    "implied forward rate",
+    "FX forward",
+    "interest rate parity"
+   ],
+   "summary": "Two routes to the same future date must earn the same, which pins down forward interest rates and forward exchange rates.",
+   "status": "draft",
+   "body": "Interest rates: (1 + r2)² = (1 + r1)(1 + F1,1), so F1,1 = (1 + r2)²/(1 + r1) − 1.\nCurrencies (continuous rates): F = S × e^((r_price − r_base)·T), where S is quoted as price currency per unit of base currency."
+  },
+  {
+   "id": "L1.QM.04.implied-growth",
+   "title": "Implied growth from a price multiple",
+   "module": "L1.QM.04",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.02.mean-returns"
+   ],
+   "star": "valuing-multiples",
+   "aliases": [
+    "implied growth rate",
+    "Gordon growth"
+   ],
+   "summary": "With constant growth, forward P/E = payout ratio / (r − g), so a market multiple implies a growth rate.",
+   "status": "draft",
+   "body": "Rearrange: g = r − payout / (forward P/E). A higher multiple at the same required return means the market expects faster growth."
+  },
+  {
+   "id": "L1.QM.04.option-replication",
+   "title": "Replicating an option with shares",
+   "module": "L1.QM.04",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.04.forward-rates-no-arbitrage"
+   ],
+   "star": "calls-and-puts",
+   "aliases": [
+    "binomial option model",
+    "hedge ratio"
+   ],
+   "summary": "Hold h shares per call sold so the position is worth the same whether the price rises or falls.",
+   "status": "draft",
+   "body": "Hedge ratio h = (call payoff up − call payoff down) / (share price up − share price down).\nThe hedged position is risk-free, so it must earn the risk-free rate, which prices the option."
+  },
+  {
+   "id": "L1.QM.05.central-tendency-and-outliers",
+   "title": "Mean, median, mode and outlier-resistant means",
+   "module": "L1.QM.05",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.02.mean-returns"
+   ],
+   "star": "describing-returns",
+   "aliases": [
+    "trimmed mean",
+    "winsorized mean",
+    "skew and the mean"
+   ],
+   "summary": "How skew moves the mean away from the median and mode, and how trimming or winsorizing tames outliers.",
+   "status": "draft",
+   "body": "Negative skew (long left tail): mean < median < mode. Positive skew: mode < median < mean.\nTrimmed mean: drop a set share of the highest and lowest values, then average.\nWinsorized mean: replace the extremes with the cut-off percentile values, then average, so the sample size is kept."
+  },
+  {
+   "id": "L1.QM.05.correlation",
+   "title": "Covariance and correlation",
+   "module": "L1.QM.05",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.05.dispersion"
+   ],
+   "star": "describing-returns",
+   "aliases": [
+    "correlation coefficient",
+    "covariance"
+   ],
+   "summary": "Correlation = covariance / (σX·σY): a unit-free measure of linear co-movement between −1 and +1.",
+   "status": "draft",
+   "body": "Zero correlation means no linear relationship (there may still be a non-linear one). Correlation never proves causation, and outliers or a hidden third variable can create spurious correlation."
+  },
+  {
+   "id": "L1.QM.05.dispersion",
+   "title": "Measures of dispersion",
+   "module": "L1.QM.05",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.05.central-tendency-and-outliers"
+   ],
+   "star": "describing-returns",
+   "aliases": [
+    "coefficient of variation",
+    "interquartile range",
+    "target semideviation",
+    "downside deviation"
+   ],
+   "summary": "Range, interquartile range, standard deviation, coefficient of variation and target semideviation.",
+   "status": "draft",
+   "body": "IQR = Q3 − Q1.\nCoefficient of variation = standard deviation / mean: risk per unit of return, so it compares assets on different scales (lower is better).\nTarget semideviation = √[Σ(below-target deviations)² / (n − 1)], counting only returns below the target."
+  },
+  {
+   "id": "L1.QM.05.skewness-and-kurtosis",
+   "title": "Skewness and kurtosis",
+   "module": "L1.QM.05",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.05.central-tendency-and-outliers"
+   ],
+   "star": "describing-returns",
+   "aliases": [
+    "fat tails",
+    "skew"
+   ],
+   "summary": "Skew says which way the long tail points; kurtosis says how fat the tails are.",
+   "status": "draft",
+   "body": "Positive skew: long right tail, frequent small losses and a few big gains, mean above median.\nNegative skew: long left tail, mean below median.\nExcess kurtosis > 0 (fat tails): extreme outcomes are more likely than a normal distribution predicts."
+  },
+  {
+   "id": "L1.QM.06.conditional-probability-and-bayes",
+   "title": "Conditional probability and Bayes' formula",
+   "module": "L1.QM.06",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.05.correlation"
+   ],
+   "aliases": [
+    "posterior probability",
+    "total probability rule",
+    "updating beliefs"
+   ],
+   "summary": "Update a prior probability with new information, and build expected values scenario by scenario.",
+   "status": "draft",
+   "body": "Total probability: P(X) = Σ P(X | Si)·P(Si); likewise E(X) = Σ E(X | Si)·P(Si).\nBayes: P(E | X) = P(X | E)·P(E) / P(X). The prior P(E) becomes the posterior P(E | X) after seeing X."
+  },
+  {
+   "id": "L1.QM.06.lognormal-distribution",
+   "title": "The lognormal distribution",
+   "module": "L1.QM.06",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.02.annualized-and-continuous-returns",
+    "L1.QM.05.skewness-and-kurtosis"
+   ],
+   "aliases": [
+    "lognormal prices"
+   ],
+   "summary": "If log returns are normal, prices are lognormal: never below zero and skewed to the right.",
+   "status": "draft",
+   "body": "Because P1 = P0·e^r, a normally distributed continuously compounded return r gives a price that can't go negative and has a long right tail, which matches how share prices behave."
+  },
+  {
+   "id": "L1.QM.07.hypothesis-testing-errors",
+   "title": "Type I and Type II errors",
+   "module": "L1.QM.07",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.07.sampling-and-the-central-limit-theorem"
+   ],
+   "aliases": [
+    "significance level",
+    "power of a test"
+   ],
+   "summary": "Rejecting a true null is a Type I error (probability = significance level); keeping a false null is a Type II error (probability = 1 − power).",
+   "status": "draft",
+   "body": "Type I: false positive, probability α.\nType II: false negative, probability β; power = 1 − β."
+  },
+  {
+   "id": "L1.QM.07.nonparametric-tests",
+   "title": "Non-parametric tests and tests of independence",
+   "module": "L1.QM.07",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.07.hypothesis-testing-errors",
+    "L1.QM.05.correlation"
+   ],
+   "aliases": [
+    "Spearman rank correlation",
+    "contingency table",
+    "chi-square independence"
+   ],
+   "summary": "When normality fails, data are ranks, or outliers dominate, use rank-based tests; contingency tables test independence.",
+   "status": "draft",
+   "body": "Use non-parametric tests when assumptions are badly violated, the data are ranks, there are extreme outliers, or the hypothesis isn't about a parameter.\nSpearman rank correlation works on ranks and resists outliers.\nChi-square test of independence on an r × c table uses (r − 1)(c − 1) degrees of freedom."
+  },
+  {
+   "id": "L1.QM.07.sampling-and-the-central-limit-theorem",
+   "title": "Sampling and the central limit theorem",
+   "module": "L1.QM.07",
+   "stage": 2,
+   "prereqs": [
+    "L1.QM.05.dispersion"
+   ],
+   "aliases": [
+    "standard error",
+    "CLT",
+    "probability sampling"
+   ],
+   "summary": "How samples are drawn, and why sample means are roughly normal with standard error σ/√n.",
+   "status": "draft",
+   "body": "Probability sampling (simple random, stratified, cluster) gives every member a known chance of selection; judgmental and convenience sampling don't.\nCentral limit theorem: for large n, the sample mean is approximately normal with mean μ and variance σ²/n, whatever the population's shape.\nStandard error of the mean = σ/√n."
+  },
+  {
+   "id": "L1.QM.07.tests-of-variance",
+   "title": "Tests of a variance and of two variances",
+   "module": "L1.QM.07",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.07.hypothesis-testing-errors"
+   ],
+   "aliases": [
+    "chi-square test",
+    "F-test"
+   ],
+   "summary": "Chi-square tests one variance against a value; F tests whether two variances are equal.",
+   "status": "draft",
+   "body": "One variance: χ² = (n − 1)s² / σ0², with n − 1 degrees of freedom.\nTwo variances: F = s1² / s2² (larger on top), with n1 − 1 and n2 − 1 degrees of freedom."
+  },
+  {
+   "id": "L1.QM.08.portfolio-risk",
+   "title": "Portfolio variance and diversification",
+   "module": "L1.QM.08",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.05.correlation"
+   ],
+   "star": "diversification",
+   "aliases": [
+    "two-asset portfolio",
+    "portfolio standard deviation"
+   ],
+   "summary": "Portfolio risk depends on weights, each asset's risk, and how the assets move together.",
+   "status": "draft",
+   "body": "Two assets: σp² = w1²σ1² + w2²σ2² + 2w1w2ρσ1σ2.\nWith N assets there are N(N − 1)/2 distinct covariance pairs.\nThe lower the correlation, the bigger the diversification benefit; at ρ = +1 there is none."
+  },
+  {
+   "id": "L1.QM.08.safety-first",
+   "title": "Roy's safety-first ratio",
+   "module": "L1.QM.08",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.08.portfolio-risk"
+   ],
+   "aliases": [
+    "shortfall risk",
+    "SFRatio"
+   ],
+   "summary": "Pick the portfolio with the highest [E(R) − threshold] / σ: it has the smallest chance of falling below the threshold.",
+   "status": "draft",
+   "body": "SFRatio = [E(Rp) − RL] / σp, where RL is the minimum acceptable return. Under normality the highest ratio means the lowest probability of a shortfall."
+  },
+  {
+   "id": "L1.QM.09.monte-carlo-and-bootstrap",
+   "title": "Monte Carlo simulation and bootstrapping",
+   "module": "L1.QM.09",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.07.sampling-and-the-central-limit-theorem",
+    "L1.QM.06.lognormal-distribution"
+   ],
+   "aliases": [
+    "simulation",
+    "resampling"
+   ],
+   "summary": "Monte Carlo draws from an assumed distribution; bootstrapping resamples the actual data with replacement.",
+   "status": "draft",
+   "body": "Monte Carlo is valuable when there's no closed-form answer, such as path-dependent options.\nBootstrapping repeatedly draws samples of the same size, with replacement, from the observed sample to build up a sampling distribution."
+  },
+  {
+   "id": "L1.QM.10.regression-functional-forms",
+   "title": "Dummy variables and log forms in regression",
+   "module": "L1.QM.10",
+   "stage": 4,
+   "prereqs": [
+    "L1.QM.10.simple-linear-regression"
+   ],
+   "aliases": [
+    "dummy variable",
+    "log-lin",
+    "lin-log",
+    "log-log"
+   ],
+   "summary": "How to read the slope when X is a 0/1 dummy or when X or Y is in logs.",
+   "status": "draft",
+   "body": "Dummy X: b0 = mean of the 0 group; b1 = difference between the 1 group's mean and the 0 group's.\nLog-lin (ln Y on X): relative change in Y per unit change in X.\nLin-log (Y on ln X): absolute change in Y per relative change in X.\nLog-log: relative change in Y per relative change in X (an elasticity)."
+  },
+  {
+   "id": "L1.QM.10.simple-linear-regression",
+   "title": "Simple linear regression",
+   "module": "L1.QM.10",
+   "stage": 3,
+   "prereqs": [
+    "L1.QM.05.correlation"
+   ],
+   "star": "estimating-beta",
+   "aliases": [
+    "least squares",
+    "R squared",
+    "coefficient of determination"
+   ],
+   "summary": "Fit Y = b0 + b1X: the slope is cov(X, Y)/var(X), and the line passes through the means.",
+   "status": "draft",
+   "body": "b1 = Σ(X − X̄)(Y − Ȳ) / Σ(X − X̄)²; b0 = Ȳ − b1X̄.\nWith one X, R² = r², and r takes the sign of the slope."
+  },
+  {
+   "id": "L1.QM.11.big-data-and-machine-learning",
+   "title": "Big data and machine learning",
+   "module": "L1.QM.11",
+   "stage": 2,
+   "prereqs": [],
+   "aliases": [
+    "overfitting",
+    "data science"
+   ],
+   "summary": "The data science workflow (capture, curation, storage, search, transfer) and the overfitting trap.",
+   "status": "draft",
+   "body": "Data management: capture, curation, storage, search and transfer.\nOverfitting: the model learns the noise in its training data, so it looks near-perfect in sample and fails out of sample. Underfitting is the opposite: too simple to capture the pattern."
   }
  ],
  "content": [
@@ -771,6 +1245,120 @@
    "source": "own words, written as a starter example",
    "status": "approved",
    "body": "A retailer reports (in $ millions): cash 40, receivables 60, inventory 200, prepaid expenses 10,\ncurrent liabilities 250.\n\n1. Current assets = 40 + 60 + 200 + 10 = 310\n2. Current ratio = 310 / 250 = **1.24**\n3. Quick assets = 40 + 60 = 100\n4. Quick ratio = 100 / 250 = **0.40**\n\nThe gap between 1.24 and 0.40 says the retailer's liquidity rests on selling its inventory."
+  },
+  {
+   "id": "L1.QM.01.holding-period-return.lesson",
+   "title": "Holding period return, piece by piece",
+   "type": "concept",
+   "topics": [
+    "L1.QM.01.holding-period-return"
+   ],
+   "skills": [
+    "calculate",
+    "interpret"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, rewritten in our own words",
+   "status": "draft",
+   "body": "Holding period return (HPR) is the total return over one period, whether a day, a month or a year:\n\n$$R = \\frac{(P_1 - P_0) + I_1}{P_0}$$\n\nwhere $P_0$ is the starting price, $P_1$ the ending price and $I_1$ the income received (dividends or coupons).\n\nIt splits into two parts:\n\n- **Capital gain yield:** $(P_1 - P_0)/P_0$, the change in price.\n- **Income yield:** $I_1/P_0$, the cash paid out.\n\n**When the income arrives matters.** The basic formula assumes income lands at the end of the period. If it arrives earlier, at time $\\tau$, it can be reinvested for the rest of the period, so the investor ends up with $I_\\tau(1 + r)^{1-\\tau}$ instead of $I_\\tau$, a slightly higher return.\n\n**Linking periods.** Returns over consecutive periods multiply rather than add, because each period starts from a different amount of money:\n\n$$R = (1 + R_1)(1 + R_2)\\cdots(1 + R_T) - 1$$\n\n*Example:* +10% then −10% is not 0%: $1.10 \\times 0.90 - 1 = -1\\%$."
+  },
+  {
+   "id": "L1.QM.02.annualized-and-continuous-returns.lesson",
+   "title": "Annualizing and continuous compounding",
+   "type": "concept",
+   "topics": [
+    "L1.QM.02.annualized-and-continuous-returns"
+   ],
+   "skills": [
+    "calculate"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, rewritten in our own words",
+   "status": "draft",
+   "body": "**Annualizing** puts returns over different horizons on the same yearly footing. For a return earned over $t$ years:\n\n$$R_{annual} = (1 + R_{period})^{1/t} - 1$$\n\nA 6-month return of 3% annualizes to $1.03^{2} - 1 = 6.09\\%$. A 3-year return of 20% annualizes to $1.20^{1/3} - 1 = 6.27\\%$.\n\n**Continuous compounding.** As compounding gets more frequent (yearly, quarterly, daily...), the limit is continuous compounding. The continuously compounded (log) return is\n\n$$r = \\ln(1 + R) = \\ln\\left(\\frac{P_1}{P_0}\\right), \\qquad P_1 = P_0 e^{rt}$$\n\nLog returns **add** across periods, which makes them convenient in models. If log returns are normally distributed, prices are **lognormal**: they can't fall below zero and have a long right tail, much like real share prices."
+  },
+  {
+   "id": "L1.QM.02.gross-net-and-after-tax-returns.lesson",
+   "title": "From headline return to what you keep",
+   "type": "concept",
+   "topics": [
+    "L1.QM.02.gross-net-and-after-tax-returns",
+    "L1.QM.02.real-returns",
+    "L1.QM.02.leveraged-returns"
+   ],
+   "skills": [
+    "calculate",
+    "interpret"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, rewritten in our own words",
+   "status": "draft",
+   "body": "A headline return goes through several adjustments before it shows what the investor really gained.\n\n**Fees: gross vs net.** Gross return is after the trading costs needed to earn it but before management and administrative fees, so it is good for comparing managers' skill. Net return deducts those fees too; it is what the investor actually receives and what client reports should show.\n\n**Taxes.** After-tax return subtracts the tax due on income (dividends, interest) and on realized gains. Tax rules differ by account and country, so the same pre-tax return can leave very different amounts.\n\n**Inflation: real return.** The exact relation is\n\n$$1 + R_{real} = \\frac{1 + R_{nominal}}{1 + i}$$\n\nThe shortcut $R_{real} \\approx R_{nominal} - i$ is fine when rates are low, but it drifts over long horizons and in high inflation.\n\n**Leverage.** Borrowing to invest magnifies the owner's return. With equity $E$, borrowing $B$ at cost $r_D$ and a portfolio return $r$:\n\n$$r_L = \\frac{r(E + B) - r_D B}{E} = r + \\frac{B}{E}(r - r_D)$$\n\nIf the portfolio beats the borrowing cost, the owner gains extra; if it falls short or loses money, losses grow just as fast."
+  },
+  {
+   "id": "L1.QM.02.mean-returns.lesson",
+   "title": "Choosing the right average",
+   "type": "concept",
+   "topics": [
+    "L1.QM.02.mean-returns",
+    "L1.QM.05.central-tendency-and-outliers"
+   ],
+   "skills": [
+    "calculate",
+    "judge"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, rewritten in our own words",
+   "status": "draft",
+   "body": "Different questions need different averages.\n\n| Mean | Formula | Use it for | Watch out |\n|---|---|---|---|\n| Arithmetic | $\\frac{1}{T}\\sum R_t$ | Best single guess for **next** period's return | Overstates growth over many periods |\n| Geometric | $\\left[\\prod (1 + R_t)\\right]^{1/T} - 1$ | The **compound** growth rate actually achieved | Not a forecast for one period |\n| Harmonic | $\\frac{N}{\\sum 1/x_i}$ | Averaging ratios (P/E) and the cost per share under cost averaging | Values must be positive; for returns, use $1 + R$ |\n\n**Arithmetic vs geometric.** The arithmetic mean is always at least the geometric mean, and the gap grows with volatility, roughly $s^2/2$. With identical returns every year they are equal.\n\n**Harmonic and cost averaging.** Investing a fixed sum each month buys more shares when prices are low, so the average cost per share is the harmonic mean of the prices, which is below their arithmetic mean.\n\n**Outliers.** Real return series have fat tails and skew, which can distort a plain mean:\n\n- A **trimmed mean** drops a set share of the extremes (a 5% trimmed mean drops the lowest 2.5% and highest 2.5%) and averages the rest.\n- A **winsorized mean** replaces those extremes with the cut-off values instead, so no observations are lost."
+  },
+  {
+   "id": "L1.QM.02.money-and-time-weighted-returns.lesson",
+   "title": "Judging the manager, not the client's timing",
+   "type": "concept",
+   "topics": [
+    "L1.QM.02.money-and-time-weighted-returns"
+   ],
+   "skills": [
+    "calculate",
+    "judge"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, rewritten in our own words",
+   "status": "draft",
+   "body": "When clients add or withdraw money, a portfolio's growth mixes the manager's skill with the client's timing. Two measures separate them.\n\n**Money-weighted return (MWR)** is the account's internal rate of return: the rate $r$ that makes the present value of every cash flow sum to zero.\n\n$$\\sum_{t=0}^{T} \\frac{CF_t}{(1 + r)^t} = 0$$\n\nDeposits count as outflows (negative), and withdrawals and the ending value as inflows (positive). A big deposit just before a strong period lifts the MWR; one just before a slump drags it down. It answers: *how did my money do?*\n\n**Time-weighted return (TWR)** removes the timing effect:\n\n1. Split the horizon at every external cash flow.\n2. Work out the holding period return for each piece.\n3. Link the pieces: $(1 + R_1)(1 + R_2)\\cdots(1 + R_n) - 1$, then annualize if needed.\n\nIt answers: *how well did the manager invest?* Because managers don't control client flows, TWR is the industry standard for judging them.\n\n| | MWR | TWR |\n|---|---|---|\n| Built from | IRR of all flows | Linked sub-period returns |\n| Affected by timing of flows | Yes, strongly | No |\n| Best for | The investor's own result | Judging the manager |"
+  },
+  {
+   "id": "L1.QM.02.return-measures.essays",
+   "title": "Return measures: essay prompts",
+   "type": "case",
+   "topics": [
+    "L1.QM.02.money-and-time-weighted-returns",
+    "L1.QM.02.mean-returns",
+    "L1.QM.02.gross-net-and-after-tax-returns",
+    "L1.QM.02.leveraged-returns"
+   ],
+   "skills": [
+    "judge"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, rewritten in our own words",
+   "status": "draft",
+   "body": "Longer prompts for writing practice. There is no single right answer: each asks you to build a case with numbers.\n\n1. **TWR vs MWR.** Build a two-year example in which a manager earns a time-weighted return of +18% but the client's money-weighted return is −4%. What sequence and size of cash flows cause the gap? Which measure should decide the manager's fee, and why?\n\n2. **Which mean to report.** Use $\\bar R - R_G \\approx s^2/2$ to show how volatility separates the arithmetic and geometric means. Then write a short policy saying when to report the arithmetic, geometric, trimmed or winsorized mean, depending on the horizon, the volatility and how skewed or fat-tailed the returns are.\n\n3. **The cost of frictions.** Over 20 years, how much do management fees, trading costs, tax on income and gains, and inflation together take out of a headline gross return? Argue whether client statements should lead with gross returns.\n\n4. **Cost averaging and the harmonic mean.** Explain why the harmonic mean gives the average cost per share when a fixed amount is invested regularly, and why it dampens very high P/E ratios when averaging valuations.\n\n5. **Leverage in a downturn.** How does a leveraged portfolio's real return behave when prices fall sharply and inflation jumps at the same time? Set out how you would measure and limit that risk."
+  },
+  {
+   "id": "L1.QM.02.return-measures.review",
+   "title": "Return measures: review questions",
+   "type": "drill",
+   "topics": [
+    "L1.QM.01.holding-period-return",
+    "L1.QM.02.mean-returns",
+    "L1.QM.02.money-and-time-weighted-returns",
+    "L1.QM.02.gross-net-and-after-tax-returns",
+    "L1.QM.02.real-returns",
+    "L1.QM.02.leveraged-returns"
+   ],
+   "skills": [
+    "recall",
+    "interpret"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, rewritten in our own words",
+   "status": "draft",
+   "body": "Short-answer questions. Try each one before reading the answer.\n\n1. **What are the two parts of a holding period return, and how does receiving income early change it?**\n   Capital gain yield $(P_1 - P_0)/P_0$ and income yield $I_1/P_0$. Income received before the end of the period can be reinvested, which lifts the realized return above the basic formula's.\n\n2. **How do you combine three annual returns into one cumulative return?**\n   Multiply the growth factors: $(1 + R_1)(1 + R_2)(1 + R_3) - 1$.\n\n3. **Why is the arithmetic mean a poor summary of past compound growth?**\n   It treats every period as starting from the same amount, but gains and losses change the base. So it overstates multi-period growth.\n\n4. **Why is the geometric mean the true compound growth rate, and how far is it from the arithmetic mean?**\n   It is the steady rate that turns the starting value into the actual ending value. The gap to the arithmetic mean is roughly $s^2/2$, so it widens with volatility.\n\n5. **When is the harmonic mean the right average, and how do you use it with returns?**\n   For averaging ratios such as P/E and for the cost per share under cost averaging. With returns, average the growth factors $1 + R_t$ harmonically and subtract 1.\n\n6. **Why judge a manager on time-weighted rather than money-weighted return?**\n   TWR links returns between cash flows, so client deposits and withdrawals, which the manager doesn't control, don't affect it.\n\n7. **What defines the money-weighted return, and how is it found?**\n   It is the IRR: the rate that makes the present value of all the account's cash flows zero. It is solved by trial and error, for example with a spreadsheet's IRR function.\n\n8. **When do you use gross returns and when net returns?**\n   Gross (after trading costs, before management fees) to compare managers' skill; net (after fees) to report what the client actually earned.\n\n9. **What is the exact real-return formula, and why beat the shortcut?**\n   $1 + R_{real} = (1 + R_{nominal}) / (1 + i)$. Subtracting inflation drifts from the truth over long horizons and in high inflation.\n\n10. **How does leverage change returns in good and bad markets?**\n    $r_L = r + (B/E)(r - r_D)$. When the portfolio beats the borrowing cost, leverage adds to the owner's gain; in a drawdown it magnifies the loss."
   }
  ],
  "questions": [
@@ -891,16 +1479,1927 @@
     }
    ],
    "explanation": "Cash already is cash. Receivables become cash when customers pay. Inventory must first be sold, and\nthen often becomes a receivable. Prepaid expenses never turn back into cash, which is why the quick\nratio leaves both inventory and prepaids out."
+  },
+  {
+   "id": "L1.QM.01.interest-rate-components.q01",
+   "topic": "L1.QM.01.interest-rate-components",
+   "format": "multi",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": [
+    "A",
+    "C",
+    "D"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q5, reworded",
+   "status": "draft",
+   "stem": "Which of these are premiums added to the real risk-free rate to get a bond's nominal required return? Select all that apply.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Default risk premium"
+    },
+    {
+     "key": "B",
+     "text": "Real interest premium"
+    },
+    {
+     "key": "C",
+     "text": "Liquidity premium"
+    },
+    {
+     "key": "D",
+     "text": "Inflation premium"
+    }
+   ],
+   "hint": "Pick the items that pay the lender for a specific risk.",
+   "explanation": "Nominal rate = real risk-free rate + inflation premium + default risk premium + liquidity premium + maturity premium. A \"real interest premium\" isn't a premium: the real risk-free rate is the base the premiums are added to."
+  },
+  {
+   "id": "L1.QM.01.interest-rate-components.q02",
+   "topic": "L1.QM.01.interest-rate-components",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate",
+    "interpret"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q1, reworded",
+   "status": "draft",
+   "stem": "Five zero-coupon securities share the same inflation premium, and each premium is the same at every maturity.\n\n| Security | Maturity | Liquidity | Default risk | Rate |\n|---|---|---|---|---|\n| 1 | 2 years | high | low | 2.0% |\n| 2 | 2 years | low | low | 2.5% |\n| 4 | 8 years | high | low | 4.0% |\n| 5 | 8 years | low | high | 6.5% |\n\nWhat is the default risk premium on Security 5?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.5%"
+    },
+    {
+     "key": "B",
+     "text": "2.0%"
+    },
+    {
+     "key": "C",
+     "text": "2.5%"
+    },
+    {
+     "key": "D",
+     "text": "1.5%"
+    }
+   ],
+   "hint": "Find the liquidity premium from two securities that differ only in liquidity, then compare the two 8-year securities.",
+   "explanation": "Securities 1 and 2 differ only in liquidity, so the liquidity premium is 2.5% − 2.0% = 0.5%. Security 5 differs from Security 4 in liquidity and default risk: 6.5% − 4.0% = 2.5%, of which 0.5% is liquidity, leaving a default risk premium of 2.0%."
+  },
+  {
+   "id": "L1.QM.01.interest-rate-components.q03",
+   "topic": "L1.QM.01.interest-rate-components",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate",
+    "judge"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q2, reworded",
+   "status": "draft",
+   "stem": "Using the same securities, Security 2 (2 years, low liquidity, low default risk) yields 2.5% and Security 4 (8 years, high liquidity, low default risk) yields 4.0%. The liquidity premium is 0.5%. Security 3 matures in 7 years and has low liquidity and low default risk. Within what range should its rate r3 fall?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Between 2.5% and 4.5%"
+    },
+    {
+     "key": "B",
+     "text": "Between 2.5% and 4.0%"
+    },
+    {
+     "key": "C",
+     "text": "Between 3.0% and 5.0%"
+    },
+    {
+     "key": "D",
+     "text": "Between 2.0% and 4.0%"
+    }
+   ],
+   "hint": "Adjust the 8-year high-liquidity yield for low liquidity to get the upper bound.",
+   "explanation": "Lower bound: Security 2 has the same liquidity and default risk but a shorter maturity, so r3 > 2.5%. Upper bound: an 8-year low-liquidity, low-default security would yield 4.0% + 0.5% = 4.5%, and Security 3 is a year shorter, so r3 < 4.5%."
+  },
+  {
+   "id": "L1.QM.02.annualized-and-continuous-returns.q01",
+   "topic": "L1.QM.02.annualized-and-continuous-returns",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q7, reworded",
+   "status": "draft",
+   "stem": "A share falls from $208.25 to $186.75 over one period. What is its continuously compounded return?",
+   "options": [
+    {
+     "key": "A",
+     "text": "10.90%"
+    },
+    {
+     "key": "B",
+     "text": "−11.51%"
+    },
+    {
+     "key": "C",
+     "text": "−10.32%"
+    },
+    {
+     "key": "D",
+     "text": "−10.90%"
+    }
+   ],
+   "hint": "Take the natural log of the ending price divided by the starting price.",
+   "explanation": "ln(186.75 / 208.25) = ln(0.8968) = −10.90%. The simple return is −10.32%, and the log return is always lower than the simple return."
+  },
+  {
+   "id": "L1.QM.02.annualized-and-continuous-returns.q02",
+   "topic": "L1.QM.02.annualized-and-continuous-returns",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q9, reworded",
+   "status": "draft",
+   "stem": "A 10-year zero-coupon government bond is bought at issue for €100.50 per €100 of face value (a yield of −0.05%). Six years later, after inflation expectations rise, it is sold for €95.72. What annualized return did the investor earn?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.10%"
+    },
+    {
+     "key": "B",
+     "text": "−0.05%"
+    },
+    {
+     "key": "C",
+     "text": "−0.81%"
+    },
+    {
+     "key": "D",
+     "text": "−4.76%"
+    }
+   ],
+   "hint": "Annualize the change from €100.50 to €95.72 over 6 years.",
+   "explanation": "(95.72 / 100.50)^(1/6) − 1 = −0.81% a year. The −4.76% is the total six-year return, and −0.05% was the yield the investor would have earned by holding to maturity."
+  },
+  {
+   "id": "L1.QM.02.gross-net-and-after-tax-returns.q01",
+   "topic": "L1.QM.02.gross-net-and-after-tax-returns",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q4, reworded",
+   "status": "draft",
+   "stem": "Which deduction turns a gross return into a net return?",
+   "options": [
+    {
+     "key": "A",
+     "text": "An adjustment for inflation"
+    },
+    {
+     "key": "B",
+     "text": "Management and administrative expenses"
+    },
+    {
+     "key": "C",
+     "text": "Trading commissions and fees needed to earn the return"
+    },
+    {
+     "key": "D",
+     "text": "Tax on dividends"
+    }
+   ],
+   "hint": "Which costs does gross return leave in, but net return takes out?",
+   "explanation": "Gross return is already after the trading costs needed to earn it. Net return goes further and subtracts management and administrative fees. Inflation and taxes lead to real and after-tax returns, which are separate adjustments."
+  },
+  {
+   "id": "L1.QM.02.leveraged-returns.q01",
+   "topic": "L1.QM.02.leveraged-returns",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q6, reworded",
+   "status": "draft",
+   "stem": "An investor holds a €10,000 hedge fund stake for a year, financed with €2,500 borrowed at 6.00% and €7,500 of their own money. The fund's gross return is 8.46% (already after its 1.10% trading costs), and its management and administrative fees are 1.60%. The investor pays 30% tax on net investment returns. What is the investor's leveraged after-tax return?",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.98%"
+    },
+    {
+     "key": "B",
+     "text": "3.60%"
+    },
+    {
+     "key": "C",
+     "text": "5.43%"
+    },
+    {
+     "key": "D",
+     "text": "5.00%"
+    }
+   ],
+   "hint": "Take the fees off the gross return, apply leverage to the investor's own money, then deduct tax.",
+   "explanation": "Net fund return = 8.46% − 1.60% = 6.86%, or €686. Less interest of €2,500 × 6% = €150 leaves €536 on €7,500 of equity = 7.15%. After 30% tax: 7.15% × 0.70 = 5.00%."
+  },
+  {
+   "id": "L1.QM.02.mean-returns.q01",
+   "topic": "L1.QM.02.mean-returns",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q2, reworded",
+   "status": "draft",
+   "stem": "A portfolio returned +20%, −15% and +10% in three successive years. Which measure gives its compound annual growth rate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Arithmetic mean return"
+    },
+    {
+     "key": "B",
+     "text": "Holding period return"
+    },
+    {
+     "key": "C",
+     "text": "Geometric mean return"
+    },
+    {
+     "key": "D",
+     "text": "Harmonic mean return"
+    }
+   ],
+   "hint": "Which average links returns one after another through time?",
+   "explanation": "The geometric mean, [(1.20)(0.85)(1.10)]^(1/3) − 1 ≈ 3.9%, is the steady yearly rate that produces the same ending wealth. The arithmetic mean (5%) overstates it, and the holding period return is the three-year total, not a yearly rate."
+  },
+  {
+   "id": "L1.QM.02.mean-returns.q02",
+   "topic": "L1.QM.02.mean-returns",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q3, reworded",
+   "status": "draft",
+   "stem": "An investor puts the same dollar amount into a fund at regular intervals, whatever the share price. Which mean gives the average cost per share they paid?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Harmonic mean"
+    },
+    {
+     "key": "B",
+     "text": "Arithmetic mean"
+    },
+    {
+     "key": "C",
+     "text": "Geometric mean"
+    },
+    {
+     "key": "D",
+     "text": "Winsorized mean"
+    }
+   ],
+   "hint": "Which mean averages a per-unit price when the money spent each time is fixed?",
+   "explanation": "With a fixed amount each time, more shares are bought when the price is low. Total spent divided by total shares equals the harmonic mean of the prices, which is below their arithmetic mean."
+  },
+  {
+   "id": "L1.QM.02.mean-returns.q03",
+   "topic": "L1.QM.02.mean-returns",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q4, reworded",
+   "status": "draft",
+   "stem": "A fund returned 19.5%, −1.9%, 19.7%, 35.0% and 5.7% in five successive years. What is its geometric mean annual return?",
+   "options": [
+    {
+     "key": "A",
+     "text": "15.6%"
+    },
+    {
+     "key": "B",
+     "text": "19.5%"
+    },
+    {
+     "key": "C",
+     "text": "14.9%"
+    },
+    {
+     "key": "D",
+     "text": "13.2%"
+    }
+   ],
+   "hint": "Turn each return into a growth factor, multiply them, and take the fifth root.",
+   "explanation": "(1.195 × 0.981 × 1.197 × 1.350 × 1.057)^(1/5) − 1 ≈ 14.9%. The arithmetic mean is 15.6%, higher because of the volatility."
+  },
+  {
+   "id": "L1.QM.02.money-and-time-weighted-returns.q01",
+   "topic": "L1.QM.02.money-and-time-weighted-returns",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "judge"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q1, reworded",
+   "status": "draft",
+   "stem": "A manager picks the investments, but the clients decide when money is added or taken out. Which return measure is fairest for judging the manager?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Harmonic mean return"
+    },
+    {
+     "key": "B",
+     "text": "Money-weighted rate of return"
+    },
+    {
+     "key": "C",
+     "text": "Time-weighted rate of return"
+    },
+    {
+     "key": "D",
+     "text": "Arithmetic mean return"
+    }
+   ],
+   "hint": "Which measure removes the effect of cash coming in and going out?",
+   "explanation": "Time-weighted return links sub-period returns between cash flows, so the size and timing of client deposits and withdrawals don't affect it. Money-weighted return would credit or blame the manager for flows they don't control."
+  },
+  {
+   "id": "L1.QM.02.money-and-time-weighted-returns.q02",
+   "topic": "L1.QM.02.money-and-time-weighted-returns",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "interpret"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q5, reworded",
+   "status": "draft",
+   "stem": "An investor buys one share at $200. A year later it pays a $5 dividend and trades at $225, and the investor buys a second share at $225. A year after that, the two shares pay $10 in dividends in total and are both sold at $240. Why does the money-weighted return differ from the time-weighted return?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Money-weighted return tracks the growth of one dollar invested at the start"
+    },
+    {
+     "key": "B",
+     "text": "Time-weighted return needs continuous cash-flow records, while money-weighted needs only the final value"
+    },
+    {
+     "key": "C",
+     "text": "Time-weighted return is distorted by the timing of deposits, while money-weighted return removes it"
+    },
+    {
+     "key": "D",
+     "text": "Money-weighted return gives more weight to the second year, when more money was invested"
+    }
+   ],
+   "hint": "How does adding money before a period change that period's weight in an IRR?",
+   "explanation": "The money-weighted return is an IRR, so a period counts for more when more money is at work. Twice as much was invested in year 2 (return 8.9%) as in year 1 (15%), pulling the money-weighted return toward year 2's. The time-weighted return weights both years equally, as if one dollar were invested throughout."
+  },
+  {
+   "id": "L1.QM.02.real-returns.q01",
+   "topic": "L1.QM.02.real-returns",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q3, reworded",
+   "status": "draft",
+   "stem": "The real risk-free rate is 2.20% and the inflation premium is 3.50%. How much higher is the nominal risk-free rate from the exact (compounding) formula than from simply adding the two?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.154%"
+    },
+    {
+     "key": "B",
+     "text": "0.077%"
+    },
+    {
+     "key": "C",
+     "text": "0.000%"
+    },
+    {
+     "key": "D",
+     "text": "0.770%"
+    }
+   ],
+   "hint": "Compare (1 + real)(1 + inflation) − 1 with real + inflation.",
+   "explanation": "Exact: 1.022 × 1.035 − 1 = 5.777%. Additive: 2.20% + 3.50% = 5.70%. The difference is the cross term 0.022 × 0.035 = 0.077%."
+  },
+  {
+   "id": "L1.QM.02.real-returns.q02",
+   "topic": "L1.QM.02.real-returns",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q8, reworded",
+   "status": "draft",
+   "stem": "A bond portfolio earned a geometric nominal return of 6.50% while inflation averaged 2.10% a year. What is the exact real return?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.50%"
+    },
+    {
+     "key": "B",
+     "text": "4.40%"
+    },
+    {
+     "key": "C",
+     "text": "8.74%"
+    },
+    {
+     "key": "D",
+     "text": "4.31%"
+    }
+   ],
+   "hint": "Divide (1 + nominal) by (1 + inflation) and subtract 1.",
+   "explanation": "1.065 / 1.021 − 1 = 4.31%. The shortcut 6.50% − 2.10% = 4.40% slightly overstates it."
+  },
+  {
+   "id": "L1.QM.04.annuity-and-loan-payments.q01",
+   "topic": "L1.QM.04.annuity-and-loan-payments",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q10, reworded",
+   "status": "draft",
+   "stem": "A buyer borrows 75% of a NZD 5.0 million purchase price on a 5-year, fully amortizing, fixed-rate mortgage at 4.80% a year, compounded monthly. What is the monthly payment, approximately?",
+   "options": [
+    {
+     "key": "A",
+     "text": "NZD 70,424"
+    },
+    {
+     "key": "B",
+     "text": "NZD 71,781"
+    },
+    {
+     "key": "C",
+     "text": "NZD 93,899"
+    },
+    {
+     "key": "D",
+     "text": "NZD 62,500"
+    }
+   ],
+   "hint": "Use the NZD 3.75 million loan, a 0.40% monthly rate and 60 payments.",
+   "explanation": "PV = 3,750,000, r = 4.80% / 12 = 0.40%, N = 60. Payment = 3,750,000 × 0.004 / [1 − 1.004^−60] ≈ NZD 70,424. NZD 62,500 ignores interest, and NZD 93,899 is the payment on the full NZD 5 million."
+  },
+  {
+   "id": "L1.QM.04.forward-rates-no-arbitrage.q01",
+   "topic": "L1.QM.04.forward-rates-no-arbitrage",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q12, reworded",
+   "status": "draft",
+   "stem": "The 1-year spot rate is 2.50% and the 2-year spot rate is 3.50%. With no arbitrage, what is the 1-year rate one year from now, F(1,1)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.25%"
+    },
+    {
+     "key": "B",
+     "text": "4.51%"
+    },
+    {
+     "key": "C",
+     "text": "3.50%"
+    },
+    {
+     "key": "D",
+     "text": "4.50%"
+    }
+   ],
+   "hint": "Investing for two years must equal investing for one year and then rolling over.",
+   "explanation": "(1.035)² = 1.025 × (1 + F), so F = 1.071225 / 1.025 − 1 = 4.51%. Simply averaging gives 4.50%, which misses compounding."
+  },
+  {
+   "id": "L1.QM.04.forward-rates-no-arbitrage.q02",
+   "topic": "L1.QM.04.forward-rates-no-arbitrage",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q13, reworded",
+   "status": "draft",
+   "stem": "The spot rate is USD/EUR 1.0250 (dollars per euro). One-year continuously compounded risk-free rates are 0.75% for the euro and 3.25% for the dollar. With no arbitrage, what is the one-year forward rate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "USD/EUR 0.9996"
+    },
+    {
+     "key": "B",
+     "text": "USD/EUR 1.0780"
+    },
+    {
+     "key": "C",
+     "text": "USD/EUR 1.0250"
+    },
+    {
+     "key": "D",
+     "text": "USD/EUR 1.0510"
+    }
+   ],
+   "hint": "Multiply the spot rate by e raised to (dollar rate − euro rate).",
+   "explanation": "F = 1.0250 × e^(0.0325 − 0.0075) = 1.0250 × e^0.025 ≈ 1.0510. The currency with the higher interest rate (the dollar) trades at a forward discount, so it takes more dollars to buy a euro forward."
+  },
+  {
+   "id": "L1.QM.04.implied-growth.q01",
+   "topic": "L1.QM.04.implied-growth",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q11, reworded",
+   "status": "draft",
+   "stem": "A stock index trades at 19 times forward earnings. Analysts expect a 60% payout ratio and require an 8.00% return. Assuming constant dividend growth, what growth rate is the market implying?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.84%"
+    },
+    {
+     "key": "B",
+     "text": "5.16%"
+    },
+    {
+     "key": "C",
+     "text": "3.16%"
+    },
+    {
+     "key": "D",
+     "text": "4.50%"
+    }
+   ],
+   "hint": "Forward P/E = payout ratio / (r − g).",
+   "explanation": "19 = 0.60 / (0.08 − g), so 0.08 − g = 0.0316 and g = 4.84%."
+  },
+  {
+   "id": "L1.QM.04.option-replication.q01",
+   "topic": "L1.QM.04.option-replication",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q14, reworded",
+   "status": "draft",
+   "stem": "A share at $25 will be worth either $35 or $15 in a year. An investor sells a one-year call struck at $25 and buys h shares so the position is risk-free. What is h, and what is the position worth in a year?",
+   "options": [
+    {
+     "key": "A",
+     "text": "h = 1.00; $10.00"
+    },
+    {
+     "key": "B",
+     "text": "h = 0.50; $25.00"
+    },
+    {
+     "key": "C",
+     "text": "h = 0.50; $7.50"
+    },
+    {
+     "key": "D",
+     "text": "h = 0.25; $3.75"
+    }
+   ],
+   "hint": "h = range of the option's payoffs / range of the share's prices.",
+   "explanation": "The call pays $10 if the share rises and $0 if it falls, so h = (10 − 0) / (35 − 15) = 0.5. Up: 0.5 × 35 − 10 = $7.50. Down: 0.5 × 15 − 0 = $7.50. The same value in both states makes the position risk-free."
+  },
+  {
+   "id": "L1.QM.05.central-tendency-and-outliers.q01",
+   "topic": "L1.QM.05.central-tendency-and-outliers",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "interpret"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q6, reworded",
+   "status": "draft",
+   "stem": "A return distribution is continuous, has one peak and is negatively skewed. How do its mean, median and mode compare?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mode < Median < Mean"
+    },
+    {
+     "key": "B",
+     "text": "Mean < Median < Mode"
+    },
+    {
+     "key": "C",
+     "text": "Mean = Median = Mode"
+    },
+    {
+     "key": "D",
+     "text": "Median < Mean < Mode"
+    }
+   ],
+   "hint": "Which way do the extreme values in the long left tail pull the average?",
+   "explanation": "The long left tail drags the mean down the most, the median less, and the mode sits at the peak. So mean < median < mode. Positive skew reverses the order."
+  },
+  {
+   "id": "L1.QM.05.central-tendency-and-outliers.q02",
+   "topic": "L1.QM.05.central-tendency-and-outliers",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q7, reworded",
+   "status": "draft",
+   "stem": "To limit extreme values without dropping any, an analyst sets every value below the 2.5th percentile to that percentile, and every value above the 97.5th percentile to that one, then averages. What has been calculated?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Median"
+    },
+    {
+     "key": "B",
+     "text": "Winsorized mean"
+    },
+    {
+     "key": "C",
+     "text": "Harmonic mean"
+    },
+    {
+     "key": "D",
+     "text": "Trimmed mean"
+    }
+   ],
+   "hint": "Are the extremes replaced or removed?",
+   "explanation": "Replacing extremes with the cut-off values and keeping the sample size is winsorizing. A trimmed mean would delete those values instead."
+  },
+  {
+   "id": "L1.QM.05.correlation.q01",
+   "topic": "L1.QM.05.correlation",
+   "format": "multi",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": [
+    "A",
+    "C",
+    "D"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q14, reworded",
+   "status": "draft",
+   "stem": "Which statements about the correlation between X and Y are correct? Select all that apply.",
+   "options": [
+    {
+     "key": "A",
+     "text": "A correlation of zero means there is no linear relationship"
+    },
+    {
+     "key": "B",
+     "text": "A high correlation proves that X causes Y"
+    },
+    {
+     "key": "C",
+     "text": "Correlation lies between −1 and +1 inclusive"
+    },
+    {
+     "key": "D",
+     "text": "Correlation has no units"
+    }
+   ],
+   "hint": "Think about its bounds, its units and what it can and can't tell you.",
+   "explanation": "Correlation is covariance scaled by both standard deviations, so it is unit-free and bounded by ±1. Zero means no linear relationship (a non-linear one may still exist). Correlation never proves causation."
+  },
+  {
+   "id": "L1.QM.05.dispersion.q01",
+   "topic": "L1.QM.05.dispersion",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "judge"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q8, reworded",
+   "status": "draft",
+   "stem": "An analyst wants to compare the dispersion of two asset classes whose returns are on very different scales. Which measure fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Interquartile range"
+    },
+    {
+     "key": "B",
+     "text": "Mean absolute deviation"
+    },
+    {
+     "key": "C",
+     "text": "Coefficient of variation"
+    },
+    {
+     "key": "D",
+     "text": "Sample standard deviation"
+    }
+   ],
+   "hint": "Look for a measure with no units: standard deviation divided by the mean.",
+   "explanation": "The coefficient of variation (σ / mean) measures risk per unit of return, so it compares series on different scales. The other measures are in the data's own units."
+  },
+  {
+   "id": "L1.QM.05.dispersion.q02",
+   "topic": "L1.QM.05.dispersion",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q15, reworded",
+   "status": "draft",
+   "stem": "For a sorted set of observations, the first quartile is 79.74 and the third quartile is 114.25. What is the interquartile range?",
+   "options": [
+    {
+     "key": "A",
+     "text": "97.00"
+    },
+    {
+     "key": "B",
+     "text": "34.51"
+    },
+    {
+     "key": "C",
+     "text": "17.26"
+    },
+    {
+     "key": "D",
+     "text": "193.99"
+    }
+   ],
+   "hint": "Subtract Q1 from Q3.",
+   "explanation": "IQR = 114.25 − 79.74 = 34.51. It is the spread of the middle half of the data."
+  },
+  {
+   "id": "L1.QM.05.dispersion.q03",
+   "topic": "L1.QM.05.dispersion",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate",
+    "judge"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q16, reworded",
+   "status": "draft",
+   "stem": "Three sectors have these returns: Utilities (mean 2.10%, standard deviation 1.23%), Materials (mean 1.25%, standard deviation 1.35%) and Industrials (mean 3.01%, standard deviation 1.52%). Which sector has the lowest risk per unit of return?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Utilities"
+    },
+    {
+     "key": "B",
+     "text": "Utilities and Industrials tie"
+    },
+    {
+     "key": "C",
+     "text": "Industrials"
+    },
+    {
+     "key": "D",
+     "text": "Materials"
+    }
+   ],
+   "hint": "Work out the coefficient of variation (standard deviation / mean) for each sector.",
+   "explanation": "CV: Utilities 1.23 / 2.10 = 0.59; Materials 1.35 / 1.25 = 1.08; Industrials 1.52 / 3.01 = 0.50. Industrials has the lowest CV, even though its standard deviation is the highest."
+  },
+  {
+   "id": "L1.QM.05.dispersion.q04",
+   "topic": "L1.QM.05.dispersion",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q17, reworded",
+   "status": "draft",
+   "stem": "Over 10 years, the squared shortfalls of a fund's annual returns below a 2.00% target add up to 0.002025. What is the target semideviation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.01%"
+    },
+    {
+     "key": "B",
+     "text": "1.42%"
+    },
+    {
+     "key": "C",
+     "text": "1.50%"
+    },
+    {
+     "key": "D",
+     "text": "2.53%"
+    }
+   ],
+   "hint": "Divide by n − 1, then take the square root.",
+   "explanation": "√(0.002025 / 9) = √0.000225 = 0.015 = 1.50%. Dividing by n instead would give 1.42%."
+  },
+  {
+   "id": "L1.QM.05.skewness-and-kurtosis.q01",
+   "topic": "L1.QM.05.skewness-and-kurtosis",
+   "format": "multi",
+   "difficulty": 2,
+   "skills": [
+    "interpret"
+   ],
+   "answer": [
+    "A",
+    "C",
+    "D"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q9, reworded",
+   "status": "draft",
+   "stem": "Which of these describe a positively skewed return distribution? Select all that apply.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Many small losses alongside a few very large gains"
+    },
+    {
+     "key": "B",
+     "text": "Sample skewness below zero"
+    },
+    {
+     "key": "C",
+     "text": "A long right tail of large positive returns"
+    },
+    {
+     "key": "D",
+     "text": "Mean above the median"
+    }
+   ],
+   "hint": "Which way does the long tail point, and where does it pull the mean?",
+   "explanation": "Positive skew means a long right tail: mostly small losses with occasional big gains, and those gains pull the mean above the median. Skewness below zero would be negative skew."
+  },
+  {
+   "id": "L1.QM.06.conditional-probability-and-bayes.q01",
+   "topic": "L1.QM.06.conditional-probability-and-bayes",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q10, reworded",
+   "status": "draft",
+   "stem": "An analyst learns that a firm is about to win regulatory approval and revises her probability that it hits its earnings target. What is the revised probability called?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Prior probability"
+    },
+    {
+     "key": "B",
+     "text": "Unconditional probability"
+    },
+    {
+     "key": "C",
+     "text": "Posterior probability"
+    },
+    {
+     "key": "D",
+     "text": "Joint probability"
+    }
+   ],
+   "hint": "What does Bayesian statistics call a belief after new data has arrived?",
+   "explanation": "Before the news, the estimate is the prior. After updating with Bayes' formula on the new information, it is the posterior probability."
+  },
+  {
+   "id": "L1.QM.06.conditional-probability-and-bayes.q02",
+   "topic": "L1.QM.06.conditional-probability-and-bayes",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q11, reworded",
+   "status": "draft",
+   "stem": "An analyst finds an expected value by adding up the expected value under each scenario, each weighted by that scenario's probability. Which rule is this?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Total probability rule for expected value"
+    },
+    {
+     "key": "B",
+     "text": "Multiplication rule for independent events"
+    },
+    {
+     "key": "C",
+     "text": "Central limit theorem"
+    },
+    {
+     "key": "D",
+     "text": "Bayes' formula"
+    }
+   ],
+   "hint": "Which rule builds an overall expectation from scenario-by-scenario expectations?",
+   "explanation": "E(X) = Σ E(X | Si)·P(Si) over mutually exclusive, exhaustive scenarios is the total probability rule for expected value."
+  },
+  {
+   "id": "L1.QM.06.conditional-probability-and-bayes.q03",
+   "topic": "L1.QM.06.conditional-probability-and-bayes",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q18, reworded",
+   "status": "draft",
+   "stem": "Before results come out, an analyst puts a 45% probability on a medical-device maker beating consensus EPS, 30% on meeting it and 25% on missing it. History shows the firm announces an expansion with probability 0.75 after a beat, 0.20 after a meet and 0.05 after a miss. The firm announces an expansion. What is the updated probability that EPS beat consensus?",
+   "options": [
+    {
+     "key": "A",
+     "text": "75.0%"
+    },
+    {
+     "key": "B",
+     "text": "45.0%"
+    },
+    {
+     "key": "C",
+     "text": "82.3%"
+    },
+    {
+     "key": "D",
+     "text": "14.6%"
+    }
+   ],
+   "hint": "Find the overall probability of an expansion first, then apply Bayes' formula.",
+   "explanation": "P(expansion) = 0.45 × 0.75 + 0.30 × 0.20 + 0.25 × 0.05 = 0.41. P(beat | expansion) = 0.3375 / 0.41 = 82.3%. The news raises the prior of 45% a long way."
+  },
+  {
+   "id": "L1.QM.06.lognormal-distribution.q01",
+   "topic": "L1.QM.06.lognormal-distribution",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "interpret"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q15, reworded",
+   "status": "draft",
+   "stem": "Why is the lognormal distribution usually preferred to the normal for modelling asset prices?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Prices can't fall below zero and are skewed to the right, like a lognormal distribution"
+    },
+    {
+     "key": "B",
+     "text": "It allows prices to be negative"
+    },
+    {
+     "key": "C",
+     "text": "It has thinner tails than the normal"
+    },
+    {
+     "key": "D",
+     "text": "It makes returns perfectly symmetric"
+    }
+   ],
+   "hint": "What is the lowest a share price can go?",
+   "explanation": "A lognormal variable is bounded below by zero and right-skewed, which matches prices under limited liability. A normal distribution would allow negative prices."
+  },
+  {
+   "id": "L1.QM.06.lognormal-distribution.q02",
+   "topic": "L1.QM.06.lognormal-distribution",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "interpret"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q22, reworded",
+   "status": "draft",
+   "stem": "Why is the lognormal distribution widely preferred to the normal for modelling asset prices?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Its standard deviation grows in line with time rather than with the square root of time"
+    },
+    {
+     "key": "B",
+     "text": "It is symmetric, so long-run prices have no skew"
+    },
+    {
+     "key": "C",
+     "text": "Prices can't go below zero and are skewed to the right, while a normal distribution allows negative prices"
+    },
+    {
+     "key": "D",
+     "text": "Continuously compounded returns are lognormal, which makes prices normal"
+    }
+   ],
+   "hint": "Think about the floor on prices and the shape of their outcomes.",
+   "explanation": "Prices are bounded below by zero and right-skewed, which is lognormal. The causation runs the other way from option D: normally distributed log returns make prices lognormal."
+  },
+  {
+   "id": "L1.QM.07.hypothesis-testing-errors.q01",
+   "topic": "L1.QM.07.hypothesis-testing-errors",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q21, reworded",
+   "status": "draft",
+   "stem": "Testing at the 5% significance level, an analyst fails to reject a null hypothesis that is actually false. What kind of error is this, and how does it relate to the test's power?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Type II; its probability equals the 95% confidence level"
+    },
+    {
+     "key": "B",
+     "text": "Type I; its probability equals the 5% significance level"
+    },
+    {
+     "key": "C",
+     "text": "Type I; its probability equals 1 minus power"
+    },
+    {
+     "key": "D",
+     "text": "Type II; its probability equals 1 minus power"
+    }
+   ],
+   "hint": "Not rejecting a false null is a false negative.",
+   "explanation": "Failing to reject a false null is a Type II error. Power is the probability of correctly rejecting a false null, so P(Type II) = 1 − power. The 5% significance level is the probability of a Type I error."
+  },
+  {
+   "id": "L1.QM.07.nonparametric-tests.q01",
+   "topic": "L1.QM.07.nonparametric-tests",
+   "format": "multi",
+   "difficulty": 2,
+   "skills": [
+    "judge"
+   ],
+   "answer": [
+    "A",
+    "C",
+    "D"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q24, reworded",
+   "status": "draft",
+   "stem": "Which conditions justify a non-parametric test instead of a parametric one? Select all that apply.",
+   "options": [
+    {
+     "key": "A",
+     "text": "The parametric test's assumptions, such as normality, are badly violated"
+    },
+    {
+     "key": "B",
+     "text": "The hypothesis is that a parameter equals a set value, and the data are strictly normal"
+    },
+    {
+     "key": "C",
+     "text": "The data are given as ranks"
+    },
+    {
+     "key": "D",
+     "text": "Extreme outliers distort the parametric statistics"
+    }
+   ],
+   "hint": "Think about data type, broken assumptions and robustness to outliers.",
+   "explanation": "Non-parametric tests suit broken distributional assumptions, ranked data and heavy outliers. A test of a parameter with normal data is exactly where a parametric test belongs."
+  },
+  {
+   "id": "L1.QM.07.nonparametric-tests.q02",
+   "topic": "L1.QM.07.nonparametric-tests",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q25, reworded",
+   "status": "draft",
+   "stem": "A table sorts 1,000 funds by 3 size groups and 4 strategy styles. How many degrees of freedom does a chi-square test of independence use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "999"
+    },
+    {
+     "key": "B",
+     "text": "6"
+    },
+    {
+     "key": "C",
+     "text": "7"
+    },
+    {
+     "key": "D",
+     "text": "12"
+    }
+   ],
+   "hint": "Use (rows − 1) × (columns − 1).",
+   "explanation": "(3 − 1) × (4 − 1) = 2 × 3 = 6. The number of funds doesn't enter."
+  },
+  {
+   "id": "L1.QM.07.nonparametric-tests.q03",
+   "topic": "L1.QM.07.nonparametric-tests",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "judge"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q26, reworded",
+   "status": "draft",
+   "stem": "An analyst wants the correlation between two rating agencies' rankings of the same managers. Which statistic fits best?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Pearson correlation"
+    },
+    {
+     "key": "B",
+     "text": "Chi-square statistic for independence"
+    },
+    {
+     "key": "C",
+     "text": "Coefficient of determination"
+    },
+    {
+     "key": "D",
+     "text": "Spearman rank correlation"
+    }
+   ],
+   "hint": "Which correlation is built for ranked data?",
+   "explanation": "Spearman rank correlation works directly on ranks. Pearson assumes interval data and is sensitive to outliers, and a chi-square test or R² don't measure how two rankings agree."
+  },
+  {
+   "id": "L1.QM.07.nonparametric-tests.q04",
+   "topic": "L1.QM.07.nonparametric-tests",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q25, reworded",
+   "status": "draft",
+   "stem": "500 companies are sorted into a 3 × 3 table of environmental rating (low, medium, high) by governance rating (low, medium, high). How many degrees of freedom does a chi-square test of independence use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4"
+    },
+    {
+     "key": "B",
+     "text": "499"
+    },
+    {
+     "key": "C",
+     "text": "8"
+    },
+    {
+     "key": "D",
+     "text": "9"
+    }
+   ],
+   "hint": "(rows − 1) × (columns − 1).",
+   "explanation": "(3 − 1) × (3 − 1) = 4."
+  },
+  {
+   "id": "L1.QM.07.nonparametric-tests.q05",
+   "topic": "L1.QM.07.nonparametric-tests",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "judge"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q26, reworded",
+   "status": "draft",
+   "stem": "When should an analyst use Spearman rank correlation rather than Pearson correlation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "To test whether two populations have the same variance"
+    },
+    {
+     "key": "B",
+     "text": "When the sample is large and fits a bivariate normal distribution exactly"
+    },
+    {
+     "key": "C",
+     "text": "When the data have big outliers or are ranks"
+    },
+    {
+     "key": "D",
+     "text": "When the variables have an exact linear relationship"
+    }
+   ],
+   "hint": "Which measure is robust to outliers and suits ranked data?",
+   "explanation": "Spearman works on ranks, so it handles ordinal data and isn't thrown off by outliers. With well-behaved normal data, Pearson is the right choice. Testing variances calls for an F-test."
+  },
+  {
+   "id": "L1.QM.07.sampling-and-the-central-limit-theorem.q01",
+   "topic": "L1.QM.07.sampling-and-the-central-limit-theorem",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q18, reworded",
+   "status": "draft",
+   "stem": "By the central limit theorem, if large samples of size n are drawn from any population with mean μ and finite variance σ², how is the sample mean distributed?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Uniform, with mean μ and variance σ²"
+    },
+    {
+     "key": "B",
+     "text": "The same as the population, with variance σ²"
+    },
+    {
+     "key": "C",
+     "text": "Student's t, with variance σ²/n"
+    },
+    {
+     "key": "D",
+     "text": "Approximately normal, with mean μ and variance σ²/n"
+    }
+   ],
+   "hint": "What shape does it take, and how does n change its variance?",
+   "explanation": "For large n the sample mean is approximately normal whatever the population's shape, centred on μ, with variance σ²/n (standard error σ/√n)."
+  },
+  {
+   "id": "L1.QM.07.sampling-and-the-central-limit-theorem.q02",
+   "topic": "L1.QM.07.sampling-and-the-central-limit-theorem",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q19, reworded",
+   "status": "draft",
+   "stem": "A sample of 49 is drawn from a population whose standard deviation is known to be 14. What is the standard error of the sample mean?",
+   "options": [
+    {
+     "key": "A",
+     "text": "14.0"
+    },
+    {
+     "key": "B",
+     "text": "2.0"
+    },
+    {
+     "key": "C",
+     "text": "4.0"
+    },
+    {
+     "key": "D",
+     "text": "0.286"
+    }
+   ],
+   "hint": "Standard error = σ / √n.",
+   "explanation": "14 / √49 = 14 / 7 = 2.0."
+  },
+  {
+   "id": "L1.QM.07.sampling-and-the-central-limit-theorem.q03",
+   "topic": "L1.QM.07.sampling-and-the-central-limit-theorem",
+   "format": "multi",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": [
+    "A",
+    "D"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q20, reworded",
+   "status": "draft",
+   "stem": "Which of these are probability sampling methods? Select all that apply.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Stratified random sampling"
+    },
+    {
+     "key": "B",
+     "text": "Judgmental sampling"
+    },
+    {
+     "key": "C",
+     "text": "Convenience sampling"
+    },
+    {
+     "key": "D",
+     "text": "Simple random sampling"
+    }
+   ],
+   "hint": "In which methods does every member have a known, non-zero chance of being picked?",
+   "explanation": "Simple random and stratified random sampling give every member a known chance of selection. Judgmental and convenience sampling depend on the researcher's choice or ease of access, so they are non-probability methods."
+  },
+  {
+   "id": "L1.QM.07.tests-of-variance.q01",
+   "topic": "L1.QM.07.tests-of-variance",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q22, reworded",
+   "status": "draft",
+   "stem": "An analyst tests whether one normally distributed fund's return variance equals a target of 4.0%. Which test statistic applies?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Student's t"
+    },
+    {
+     "key": "B",
+     "text": "z"
+    },
+    {
+     "key": "C",
+     "text": "F"
+    },
+    {
+     "key": "D",
+     "text": "Chi-square"
+    }
+   ],
+   "hint": "Which distribution is used for one sample variance against a hypothesized value?",
+   "explanation": "χ² = (n − 1)s² / σ0² with n − 1 degrees of freedom tests a single variance. F compares two variances, while t and z test means."
+  },
+  {
+   "id": "L1.QM.07.tests-of-variance.q02",
+   "topic": "L1.QM.07.tests-of-variance",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q23, reworded",
+   "status": "draft",
+   "stem": "An analyst tests whether Portfolio A's return variance is greater than Portfolio B's, using independent samples of 25 and 16 from normal populations. Which test and degrees of freedom apply?",
+   "options": [
+    {
+     "key": "A",
+     "text": "F, with 25 and 16 df"
+    },
+    {
+     "key": "B",
+     "text": "F, with 24 and 15 df"
+    },
+    {
+     "key": "C",
+     "text": "Paired t, with 24 df"
+    },
+    {
+     "key": "D",
+     "text": "Chi-square, with 39 df"
+    }
+   ],
+   "hint": "A ratio of two variances, with one degree of freedom lost from each sample.",
+   "explanation": "F = sA² / sB², with nA − 1 = 24 numerator and nB − 1 = 15 denominator degrees of freedom."
+  },
+  {
+   "id": "L1.QM.08.portfolio-risk.q01",
+   "topic": "L1.QM.08.portfolio-risk",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q12, reworded",
+   "status": "draft",
+   "stem": "How many distinct covariance terms (not counting variances) go into the variance of a six-asset portfolio?",
+   "options": [
+    {
+     "key": "A",
+     "text": "6"
+    },
+    {
+     "key": "B",
+     "text": "30"
+    },
+    {
+     "key": "C",
+     "text": "36"
+    },
+    {
+     "key": "D",
+     "text": "15"
+    }
+   ],
+   "hint": "Count the unique pairs: N(N − 1)/2.",
+   "explanation": "6 × 5 / 2 = 15 distinct pairs. The full 6 × 6 matrix has 36 cells: 6 variances and 30 off-diagonal cells, which are the 15 pairs counted twice."
+  },
+  {
+   "id": "L1.QM.08.portfolio-risk.q02",
+   "topic": "L1.QM.08.portfolio-risk",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "interpret"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q13, reworded",
+   "status": "draft",
+   "stem": "In a two-asset portfolio, what happens to the diversification benefit as the correlation between the assets rises toward +1?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It shrinks toward zero"
+    },
+    {
+     "key": "B",
+     "text": "Expected return falls to zero"
+    },
+    {
+     "key": "C",
+     "text": "It doesn't change"
+    },
+    {
+     "key": "D",
+     "text": "It reaches its maximum"
+    }
+   ],
+   "hint": "Does combining two assets that move in lockstep reduce volatility?",
+   "explanation": "At ρ = +1 the portfolio's standard deviation is just the weighted average of the two, so there's no diversification benefit. The benefit is largest as correlation falls toward −1. Expected return doesn't depend on correlation."
+  },
+  {
+   "id": "L1.QM.08.portfolio-risk.q03",
+   "topic": "L1.QM.08.portfolio-risk",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q20, reworded",
+   "status": "draft",
+   "stem": "A portfolio holds 30% in Stock 1 (standard deviation 12%) and 70% in Stock 2 (standard deviation 25%). Their correlation is 0.20. What is the portfolio's standard deviation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "18.56%"
+    },
+    {
+     "key": "B",
+     "text": "14.91%"
+    },
+    {
+     "key": "C",
+     "text": "21.10%"
+    },
+    {
+     "key": "D",
+     "text": "17.88%"
+    }
+   ],
+   "hint": "Turn the correlation into a covariance, add the weighted variances and covariance, then take the square root.",
+   "explanation": "Variance = 0.3² × 12² + 0.7² × 25² + 2 × 0.3 × 0.7 × 0.20 × 12 × 25 = 12.96 + 306.25 + 25.20 = 344.41 (in %²). √344.41 = 18.56%, below the weighted average of 21.1% thanks to diversification."
+  },
+  {
+   "id": "L1.QM.08.safety-first.q01",
+   "topic": "L1.QM.08.safety-first",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate",
+    "judge"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q19, reworded",
+   "status": "draft",
+   "stem": "An investor's minimum acceptable return is 4.50%. Allocation A has an expected return of 6.50% and a standard deviation of 8.35%, B 7.50% and 10.21%, and C 8.50% and 14.34%. Which allocation does Roy's safety-first criterion prefer?",
+   "options": [
+    {
+     "key": "A",
+     "text": "B and C equally"
+    },
+    {
+     "key": "B",
+     "text": "B"
+    },
+    {
+     "key": "C",
+     "text": "A"
+    },
+    {
+     "key": "D",
+     "text": "C"
+    }
+   ],
+   "hint": "Compute [E(R) − 4.50%] / σ for each allocation and pick the highest.",
+   "explanation": "A: 2.00 / 8.35 = 0.240. B: 3.00 / 10.21 = 0.294. C: 4.00 / 14.34 = 0.279. B has the highest ratio, so it has the lowest chance of returning less than 4.50%."
+  },
+  {
+   "id": "L1.QM.09.monte-carlo-and-bootstrap.q01",
+   "topic": "L1.QM.09.monte-carlo-and-bootstrap",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "judge"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q16, reworded",
+   "status": "draft",
+   "stem": "When does Monte Carlo simulation add the most over an analytical formula?",
+   "options": [
+    {
+     "key": "A",
+     "text": "To remove sampling error from an estimate of the mean"
+    },
+    {
+     "key": "B",
+     "text": "To value a complex path-dependent claim that has no closed-form formula"
+    },
+    {
+     "key": "C",
+     "text": "To find exact cause-and-effect relationships for standard European calls"
+    },
+    {
+     "key": "D",
+     "text": "To compute the expected return of a two-stock portfolio exactly"
+    }
+   ],
+   "hint": "Where does path dependency rule out a standard formula?",
+   "explanation": "Simulation shines when payoffs depend on the path of prices and no formula exists. It still has sampling error and shows no cause and effect, and simple cases like a two-asset expected return have exact formulas."
+  },
+  {
+   "id": "L1.QM.09.monte-carlo-and-bootstrap.q02",
+   "topic": "L1.QM.09.monte-carlo-and-bootstrap",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q17, reworded",
+   "status": "draft",
+   "stem": "How does bootstrapping build a sampling distribution for a complicated statistic?",
+   "options": [
+    {
+     "key": "A",
+     "text": "By repeatedly drawing same-size samples, with replacement, from the observed data"
+    },
+    {
+     "key": "B",
+     "text": "By splitting the population into strata in proportion to size"
+    },
+    {
+     "key": "C",
+     "text": "By leaving out one observation at a time, without replacement"
+    },
+    {
+     "key": "D",
+     "text": "By drawing from an assumed normal distribution"
+    }
+   ],
+   "hint": "Bootstrapping uses only the data you already have.",
+   "explanation": "Bootstrapping treats the observed sample as the population and resamples it with replacement many times. Leaving one out at a time is the jackknife, and drawing from an assumed distribution is Monte Carlo."
+  },
+  {
+   "id": "L1.QM.09.monte-carlo-and-bootstrap.q03",
+   "topic": "L1.QM.09.monte-carlo-and-bootstrap",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "recall"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q21, reworded",
+   "status": "draft",
+   "stem": "What is the basic difference between Monte Carlo simulation and bootstrapping?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bootstrapping gives exact formulas, while Monte Carlo only approximates"
+    },
+    {
+     "key": "B",
+     "text": "Monte Carlo draws from assumed probability distributions, while bootstrapping resamples the actual data with replacement"
+    },
+    {
+     "key": "C",
+     "text": "Monte Carlo samples without replacement, while bootstrapping samples with replacement"
+    },
+    {
+     "key": "D",
+     "text": "Bootstrapping assumes returns are independent and normally distributed"
+    }
+   ],
+   "hint": "Where do the simulated values come from?",
+   "explanation": "Monte Carlo generates values from distributions the analyst specifies. Bootstrapping makes no distributional assumption: it resamples the observed data with replacement. Neither gives exact formulas."
+  },
+  {
+   "id": "L1.QM.10.regression-functional-forms.q01",
+   "topic": "L1.QM.10.regression-functional-forms",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "interpret"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q28, reworded",
+   "status": "draft",
+   "stem": "A regression of monthly return on a dummy D (1 in earnings months, 0 otherwise) gives Y = b0 + b1·D. What does b1 measure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "The percentage change in return per unit of earnings"
+    },
+    {
+     "key": "B",
+     "text": "The mean return in earnings months"
+    },
+    {
+     "key": "C",
+     "text": "The mean return in other months"
+    },
+    {
+     "key": "D",
+     "text": "The difference between mean returns in earnings months and other months"
+    }
+   ],
+   "hint": "What does a dummy coefficient say about the two groups' averages?",
+   "explanation": "When D = 0, Y = b0, the mean in other months. When D = 1, Y = b0 + b1, the mean in earnings months. So b1 is the difference between the two means."
+  },
+  {
+   "id": "L1.QM.10.regression-functional-forms.q02",
+   "topic": "L1.QM.10.regression-functional-forms",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "interpret"
+   ],
+   "answer": "D",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q29, reworded",
+   "status": "draft",
+   "stem": "In the lin-log model Y = b0 + b1·ln X, how is b1 read?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Percentage change in Y for an absolute change in X"
+    },
+    {
+     "key": "B",
+     "text": "Absolute change in Y for a one-unit change in X"
+    },
+    {
+     "key": "C",
+     "text": "Percentage change in Y for a percentage change in X"
+    },
+    {
+     "key": "D",
+     "text": "Absolute change in Y for a relative (percentage) change in X"
+    }
+   ],
+   "hint": "Which variable is in logs?",
+   "explanation": "Only X is logged, so b1 is the absolute change in Y for a relative change in X. A 1% rise in X changes Y by about b1/100."
+  },
+  {
+   "id": "L1.QM.10.simple-linear-regression.q01",
+   "topic": "L1.QM.10.simple-linear-regression",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "B",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q27, reworded",
+   "status": "draft",
+   "stem": "In a regression of a stock's returns on market returns, the correlation is −0.60. What is R²?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.64"
+    },
+    {
+     "key": "B",
+     "text": "0.36"
+    },
+    {
+     "key": "C",
+     "text": "−0.36"
+    },
+    {
+     "key": "D",
+     "text": "0.60"
+    }
+   ],
+   "hint": "With one independent variable, R² = r².",
+   "explanation": "(−0.60)² = 0.36. R² can't be negative: 36% of the variation in the stock's returns is explained by the market."
+  },
+  {
+   "id": "L1.QM.10.simple-linear-regression.q02",
+   "topic": "L1.QM.10.simple-linear-regression",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q23, reworded",
+   "status": "draft",
+   "stem": "For six companies, an analyst regresses return on assets (Y, %) on capital spending (X, %). The mean of Y is 12.50%, the mean of X is 6.10%, Σ(X − X̄)² = 122.64 and Σ(Y − Ȳ)(X − X̄) = 153.30. What is the estimated intercept?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.875%"
+    },
+    {
+     "key": "B",
+     "text": "7.625%"
+    },
+    {
+     "key": "C",
+     "text": "1.250%"
+    },
+    {
+     "key": "D",
+     "text": "2.016%"
+    }
+   ],
+   "hint": "Find the slope first, then use b0 = Ȳ − b1·X̄.",
+   "explanation": "b1 = 153.30 / 122.64 = 1.25. b0 = 12.50 − 1.25 × 6.10 = 12.50 − 7.625 = 4.875%."
+  },
+  {
+   "id": "L1.QM.10.simple-linear-regression.q03",
+   "topic": "L1.QM.10.simple-linear-regression",
+   "format": "mcq",
+   "difficulty": 3,
+   "skills": [
+    "calculate"
+   ],
+   "answer": "C",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, hard set Q24, reworded",
+   "status": "draft",
+   "stem": "A regression of short interest ratio (Y) on debt ratio (X) gives R² = 0.0933 and a slope of −4.1589. What is the correlation between X and Y?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.3055"
+    },
+    {
+     "key": "B",
+     "text": "−0.0087"
+    },
+    {
+     "key": "C",
+     "text": "−0.3055"
+    },
+    {
+     "key": "D",
+     "text": "−4.1589"
+    }
+   ],
+   "hint": "Take the square root of R² and give it the slope's sign.",
+   "explanation": "√0.0933 = 0.3055, and the slope is negative, so r = −0.3055."
+  },
+  {
+   "id": "L1.QM.11.big-data-and-machine-learning.q01",
+   "topic": "L1.QM.11.big-data-and-machine-learning",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": "A",
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q30, reworded",
+   "status": "draft",
+   "stem": "A machine-learning model fits its training data almost perfectly but does badly on new validation data. What has happened?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Overfitting"
+    },
+    {
+     "key": "B",
+     "text": "A data curation error"
+    },
+    {
+     "key": "C",
+     "text": "High latency"
+    },
+    {
+     "key": "D",
+     "text": "Underfitting"
+    }
+   ],
+   "hint": "What happens when a model learns noise as if it were signal?",
+   "explanation": "Overfitting: the model memorised noise in the training set, so it doesn't generalise. An underfit model would do badly on both sets."
+  },
+  {
+   "id": "L1.QM.11.big-data-and-machine-learning.q02",
+   "topic": "L1.QM.11.big-data-and-machine-learning",
+   "format": "multi",
+   "difficulty": 2,
+   "skills": [
+    "recall"
+   ],
+   "answer": [
+    "A",
+    "C",
+    "D"
+   ],
+   "source": "upload 2026-12-12 Quantitative Methods.docx, medium set Q31, reworded",
+   "status": "draft",
+   "stem": "Which of these are core data-management steps in a big-data workflow? Select all that apply.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Storage"
+    },
+    {
+     "key": "B",
+     "text": "Bootstrapping"
+    },
+    {
+     "key": "C",
+     "text": "Curation"
+    },
+    {
+     "key": "D",
+     "text": "Capture"
+    }
+   ],
+   "hint": "Which steps are about collecting, cleaning and keeping data?",
+   "explanation": "Capture, curation, storage, search and transfer are the data-management steps. Bootstrapping is a resampling method for statistics, not a data-management task."
   }
  ],
  "stats": {
-  "topics": 3,
-  "content": 2,
-  "questions": 4,
+  "topics": 31,
+  "content": 9,
+  "questions": 61,
   "approvedQuestions": 3,
-  "topicsWithoutQuestions": [],
+  "topicsWithoutQuestions": [
+   "L1.QM.01.holding-period-return"
+  ],
   "questionsByArea": {
-   "L1.FSA": 4
+   "L1.FSA": 4,
+   "L1.QM": 57
   }
  }
 }

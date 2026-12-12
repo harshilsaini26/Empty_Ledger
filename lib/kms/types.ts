@@ -3,7 +3,7 @@
 export const STATUSES = ["draft", "approved"] as const;
 export const SKILLS = ["recall", "calculate", "interpret", "judge"] as const;
 export const CONTENT_TYPES = ["concept", "example", "drill", "case"] as const;
-export const FORMATS = ["mcq", "numeric", "ordering"] as const;
+export const FORMATS = ["mcq", "multi", "numeric", "ordering"] as const;
 
 export type Status = (typeof STATUSES)[number];
 export type Skill = (typeof SKILLS)[number];
@@ -58,7 +58,7 @@ export interface Question {
   format: Format;
   difficulty: number;
   skills: Skill[];
-  /** mcq: "B". numeric: 2.5. ordering: ["C", "A", "B"]. */
+  /** mcq: "B". multi (select all that apply): ["A", "C"]. numeric: 2.5. ordering: ["C", "A", "B"]. */
   answer: string | number | string[];
   /** numeric only: allowed absolute error. Default: 0.5% of the answer. */
   tolerance?: number;
@@ -69,6 +69,8 @@ export interface Question {
   status: Status;
   stem: string;
   options: Option[];
+  /** Optional nudge shown before the answer. */
+  hint?: string;
   explanation: string;
 }
 
