@@ -24,12 +24,12 @@ The reader picks a league with the symbol coins on the home page or in the foote
 
 | League | Coin | Swatch | Accent (light) |
 |---|---|---|---|
-| The Auditors (default) | $ | `#4e9a72` | `#2e6b4e` |
-| The Bulls | ₹ | `#e0a23a` | `#8f5a10` |
-| The Cash Cows | € | `#4db3a3` | `#1c7368` |
-| The Blue Chips | £ | `#5b85d0` | `#3b62ae` |
-| The Dividend Club | ¥ | `#a06bc0` | `#7a4796` |
-| The Red Pens | % | `#d8645a` | `#b23b35` |
+| The Bulls | ▲ | `#e0a23a` | `#8f5a10` |
+| The Bears | ▼ | `#d8645a` | `#b23b35` |
+| The Analyst (default) | Σ | `#4e9a72` | `#2e6b4e` |
+| The Fixer | % | `#5b85d0` | `#3b62ae` |
+
+A saved league that no longer exists falls back to The Analyst.
 
 ### The mark
 
@@ -67,7 +67,7 @@ Built with the motion-design skill. The personality is **Playful**, held back by
 ### Signature moments
 
 - **The market desk** (`components/MarketDesk.tsx`). A hand-printed candlestick chart that prints a new candle every 0.8s, with an 8-period moving average in the league colour. The pointer steers it: above the middle the bulls take over, below it the bears, and a crosshair reads out the candle underneath. A click rings the bell, jolting the price and floating a % tag. Formula chips drift over the chart, dodge the pointer and spring back.
-- **Pick your league** (`components/LeagueCoins.tsx`). Six coins stamped $, ₹, €, £, ¥ and %. They tilt in 3D toward the pointer, a glint sweeps across them, they spin when hovered, and the one you pick flips, hops and throws out a burst of symbols. The whole site re-colours.
+- **Pick your league** (`components/LeagueCoins.tsx`). Four coins stamped ▲, ▼, Σ and %, one for each league: the Bulls, the Bears, the Analyst and the Fixer. They tilt in 3D toward the pointer, a glint sweeps across them, they spin when hovered, and the one you pick flips, hops and throws out a burst of symbols. The whole site re-colours.
 - **Make the books balance** (`components/BalanceScale.tsx`). Drag a line item and it lifts off with a league-coloured shadow; the pans turn dashed while you drag and the one under the pointer swells to catch it. The chip squashes as it lands. Tap or Enter still moves an item one step, for keyboards and screen readers.
 - **The stamp** (carried over). Slams in from 2.2× with a tilt on every answer.
 

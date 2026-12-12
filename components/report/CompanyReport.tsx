@@ -11,6 +11,7 @@ import { QualityTab } from "./Quality";
 import { ForecastTab } from "./Forecast";
 import { DcfTab, ModelTab, VarianceTab } from "./Walkthroughs";
 import { Segmented } from "../fx";
+import { PlayButton } from "../play/PlayButton";
 
 export interface ReportProps {
   rec: CompanyRecord;
@@ -75,8 +76,9 @@ export function CompanyReport(props: ReportProps) {
         </div>
       </div>
 
-      <div className="mb-6">
+      <div className="mb-6 flex flex-wrap items-center gap-3">
         <Segmented items={TABS} value={tab} onChange={select} label="Report sections" />
+        <PlayButton key={tab} rec={rec} tab={tab} catalog={props.catalog} />
       </div>
 
       {tab === "overview" && <Overview {...props} meta={meta} />}

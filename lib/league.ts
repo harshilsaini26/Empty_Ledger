@@ -2,13 +2,14 @@
 // localStorage and applied as <html data-league="...">. The inline script in
 // app/layout.tsx applies it before first paint so the page never flashes.
 export const LEAGUES = [
-  { id: "green", symbol: "$", name: "The Auditors", swatch: "#4e9a72", motto: "Every number ties out." },
-  { id: "gold", symbol: "₹", name: "The Bulls", swatch: "#e0a23a", motto: "Revenue up and to the right." },
-  { id: "teal", symbol: "€", name: "The Cash Cows", swatch: "#4db3a3", motto: "Free cash flow, every quarter." },
-  { id: "blue", symbol: "£", name: "The Blue Chips", swatch: "#5b85d0", motto: "Steady compounding." },
-  { id: "plum", symbol: "¥", name: "The Dividend Club", swatch: "#a06bc0", motto: "Paid to wait." },
-  { id: "red", symbol: "%", name: "The Red Pens", swatch: "#d8645a", motto: "We find the red flags." },
+  { id: "gold", symbol: "▲", name: "The Bulls", swatch: "#e0a23a", motto: "Revenue up and to the right." },
+  { id: "red", symbol: "▼", name: "The Bears", swatch: "#d8645a", motto: "Every thesis gets stress-tested." },
+  { id: "green", symbol: "Σ", name: "The Analyst", swatch: "#4e9a72", motto: "Every number ties out." },
+  { id: "blue", symbol: "%", name: "The Fixer", swatch: "#5b85d0", motto: "Find what's broken and fix it." },
 ] as const;
+
+/** The league a new reader starts in. */
+export const DEFAULT_LEAGUE = "green";
 
 export type LeagueId = (typeof LEAGUES)[number]["id"];
 export const LEAGUE_KEY = "lol-league";
@@ -18,7 +19,7 @@ export function readLeague(): LeagueId {
     const v = localStorage.getItem(LEAGUE_KEY);
     if (v && LEAGUES.some((l) => l.id === v)) return v as LeagueId;
   } catch {}
-  return "green";
+  return DEFAULT_LEAGUE;
 }
 
 export function applyLeague(id: LeagueId) {
@@ -29,5 +30,5 @@ export function applyLeague(id: LeagueId) {
   window.dispatchEvent(new CustomEvent("league-change", { detail: id }));
 }
 
-/** Runs inline in <head> before paint: marks JS as available and applies the saved league. */
-export const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var v=localStorage.getItem('${LEAGUE_KEY}');if(v)d.dataset.league=v;}catch(e){}})();`;
+/** Runs inline in <head> before paint: marks JS as available and applies the saved league (if it still exists). */
+export const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var v=localStorage.getItem('${LEAGUE_KEY}');if(${JSON.stringify(LEAGUES.map((l) => l.id))}.indexOf(v)>=0)d.dataset.league=v;}catch(e){}})();`;

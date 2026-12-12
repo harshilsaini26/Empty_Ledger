@@ -1,14 +1,14 @@
 "use client";
-// "Pick your league": six coins, each stamped with a currency or math symbol.
+// "Pick your league": four coins, one per league (Bulls, Bears, Analyst, Fixer).
 // The coins tilt in 3D toward the pointer (ambient), a glint sweeps across
 // them now and then, they spin when hovered, and the one you pick flips,
 // hops and throws out a little burst of symbols. Picking one re-colours the
 // whole site through <html data-league>.
 import { useEffect, useRef, useState } from "react";
-import { LEAGUES, applyLeague, readLeague, type LeagueId } from "@/lib/league";
+import { DEFAULT_LEAGUE, LEAGUES, applyLeague, readLeague, type LeagueId } from "@/lib/league";
 
 export function useLeague() {
-  const [league, setLeague] = useState<LeagueId>("green");
+  const [league, setLeague] = useState<LeagueId>(DEFAULT_LEAGUE);
   useEffect(() => {
     setLeague(readLeague());
     const on = (e: Event) => setLeague((e as CustomEvent<LeagueId>).detail);
@@ -18,13 +18,13 @@ export function useLeague() {
   return league;
 }
 
-const BURST = ["+", "%", "Σ", "$", "÷", "₹", "×", "€"];
+const BURST = ["+", "%", "Σ", "$", "÷", "▲", "×", "▼"];
 
 export function LeagueCoins({ size = 46, showName = true, className = "" }: { size?: number; showName?: boolean; className?: string }) {
   const league = useLeague();
   const faces = useRef<(HTMLSpanElement | null)[]>([]);
   const [hop, setHop] = useState<{ id: LeagueId; n: number } | null>(null);
-  const current = LEAGUES.find((l) => l.id === league) ?? LEAGUES[0];
+  const current = LEAGUES.find((l) => l.id === league) ?? LEAGUES.find((l) => l.id === DEFAULT_LEAGUE)!;
 
   useEffect(() => {
     let px = -1;
