@@ -22,7 +22,10 @@ export function PlayOverlay({ rec, tab, catalog, onClose }: { rec: CompanyRecord
   const [mistakes, setMistakes] = useState(0);
   const [finished, setFinished] = useState(false);
   const [xp, setXp] = useState(0);
+  const [hint, setHintText] = useState<string | null>(null);
+  const [hintOpen, setHintOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const { p, ready, addXp, setGame } = useProgress();
 
@@ -30,16 +33,40 @@ export function PlayOverlay({ rec, tab, catalog, onClose }: { rec: CompanyRecord
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     heading.current?.focus();
+    // Keep keyboard and screen-reader focus inside the game: everything behind it goes inert.
+    const behind = [...document.body.children].filter((el) => el !== root.current && !el.contains(root.current)) as HTMLElement[];
+    const wasInert = behind.map((el) => el.inert);
+    behind.forEach((el) => (el.inert = true));
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", esc);
     return () => {
       document.body.style.overflow = prev;
+      behind.forEach((el, i) => (el.inert = wasInert[i]));
       window.removeEventListener("keydown", esc);
     };
   }, [onClose]);
 
   if (!game) return null;
   const st = game.stages[stage];
+  const onHint = (h: string | null) => {
+    setHintText(h);
+    setHintOpen(false);
+  };
+  const hintCard = (
+    <div className="card p-4">
+      <p className="text-sm font-bold">Stuck?</p>
+      {hint ? (
+        hintOpen ? (
+          <p className="mt-2 text-sm leading-relaxed" role="status">{hint}</p>
+        ) : (
+          <button className="btn btn-sm btn-ghost mt-3 w-full" onClick={() => setHintOpen(true)}>Show a hint</button>
+        )
+      ) : (
+        <p className="mt-2 text-sm text-muted">Nothing to hint at right now.</p>
+      )}
+      <p className="mt-3 text-xs text-muted">A hint points you in the right direction. It never gives the answer, and it doesn&apos;t cost stars.</p>
+    </div>
+  );
   const lastStage = stage === game.stages.length - 1;
   const stars = starsFor(mistakes);
 
@@ -71,9 +98,9 @@ export function PlayOverlay({ rec, tab, catalog, onClose }: { rec: CompanyRecord
   };
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-labelledby="play-title" className="fixed inset-0 z-50 flex flex-col bg-bg">
-      <header className="flex items-center gap-3 border-b-[1.5px] border-frame/70 px-4 py-3 sm:px-6">
-        <div className="min-w-0 flex-1">
+    <div ref={root} role="dialog" aria-modal="true" aria-labelledby="play-title" className="fixed inset-0 z-50 flex flex-col bg-bg">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b-[1.5px] border-frame/70 px-4 py-3 sm:px-6">
+        <div className="min-w-0 flex-1 basis-48">
           <p className="truncate text-xs font-semibold text-muted">
             {rec.uploaded ? "Your upload" : rec.ticker} · {rec.name}
           </p>
@@ -83,26 +110,37 @@ export function PlayOverlay({ rec, tab, catalog, onClose }: { rec: CompanyRecord
         </div>
         <div className="flex shrink-0 items-center gap-2 text-xs font-bold">
           {game.stages.length > 1 && <span className="chip">Round {stage + 1} of {game.stages.length}</span>}
-          <span className={`chip ${mistakes ? "bg-bad-soft text-bad" : ""}`} aria-live="polite">
+          <span className={`chip ${mistakes ? "bg-bad-soft text-bad" : ""}`}>
             {mistakes} miss{mistakes === 1 ? "" : "es"}
           </span>
-          <button className="btn btn-sm btn-ghost" onClick={onClose} aria-label="Close the game">
+          {!finished && (
+            <button
+              className="btn btn-sm btn-ghost pg-touch lg:hidden"
+              onClick={() => setHintOpen((o) => !o)}
+              disabled={!hint}
+              aria-expanded={hintOpen}
+              aria-controls="play-hint"
+            >
+              ? Hint
+            </button>
+          )}
+          <button className="btn btn-sm btn-ghost pg-touch" onClick={onClose} aria-label="Close the game">
             ✕<span className="hidden sm:inline"> Close</span>
           </button>
         </div>
       </header>
 
       <div ref={scroller} className="relative flex-1 overflow-y-auto overscroll-contain">
-        <div className="mx-auto grid max-w-5xl gap-4 px-4 py-5 pb-16 sm:px-6">
+        <div className={`mx-auto grid gap-6 px-4 py-5 pb-16 sm:px-6 ${finished ? "max-w-5xl" : "max-w-6xl lg:grid-cols-[minmax(0,1fr)_16rem]"}`}>
           {finished ? (
             <div className="relative grid justify-items-center gap-4 py-10 text-center">
               <Confetti fire={1} count={34} />
               <div className="relative h-24 w-56">
                 <Stamp large sub={rec.uploaded ? "your upload" : rec.ticker}>{stars === 3 ? "Perfect" : stars === 2 ? "Solved" : "Done"}</Stamp>
               </div>
-              <p className="text-3xl tracking-widest text-hi-deep" aria-label={`${stars} of 3 stars`}>
+              <p className="text-3xl tracking-widest text-gold" role="img" aria-label={`${stars} of 3 stars`}>
                 {"★".repeat(stars)}
-                <span className="text-line">{"★".repeat(3 - stars)}</span>
+                <span className="text-muted">{"☆".repeat(3 - stars)}</span>
               </p>
               <p className="max-w-md text-sm text-muted">
                 {mistakes === 0 ? "No misses at all." : `${mistakes} miss${mistakes === 1 ? "" : "es"} along the way.`}{" "}
@@ -116,14 +154,20 @@ export function PlayOverlay({ rec, tab, catalog, onClose }: { rec: CompanyRecord
             </div>
           ) : (
             <>
+            <div className="grid min-w-0 content-start gap-4">
+              {hintOpen && hint && (
+                <p id="play-hint" role="status" className="sticky top-0 z-10 rounded-md border-l-4 border-hi-deep bg-hi-soft px-3 py-2 text-sm shadow-sm lg:hidden">
+                  <b>Hint.</b> {hint}
+                </p>
+              )}
               <div>
                 <p className="eyebrow">{st.title}</p>
                 <p className="mt-1 max-w-3xl text-sm">{st.intro}</p>
               </div>
               {st.kind === "sort" ? (
-                <SortGame key={`${seed}-${stage}`} stage={st} scroller={scroller} onMistake={() => setMistakes((m) => m + 1)} onDone={finishStage} />
+                <SortGame key={`${seed}-${stage}`} stage={st} scroller={scroller} onMistake={() => setMistakes((m) => m + 1)} onDone={finishStage} onHint={onHint} />
               ) : (
-                <EquationGame key={`${seed}-${stage}`} stage={st} scroller={scroller} onMistake={() => setMistakes((m) => m + 1)} onDone={finishStage} />
+                <EquationGame key={`${seed}-${stage}`} stage={st} scroller={scroller} onMistake={() => setMistakes((m) => m + 1)} onDone={finishStage} onHint={onHint} />
               )}
               {stageDone && (
                 <div className="flex justify-end">
@@ -138,6 +182,10 @@ export function PlayOverlay({ rec, tab, catalog, onClose }: { rec: CompanyRecord
                   )}
                 </div>
               )}
+            </div>
+            <aside className="hidden lg:block" aria-label="Help">
+              <div className="sticky top-5">{hintCard}</div>
+            </aside>
             </>
           )}
         </div>
