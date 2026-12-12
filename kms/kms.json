@@ -1,0 +1,906 @@
+{
+ "version": 1,
+ "taxonomy": [
+  {
+   "id": "L1",
+   "title": "Level I",
+   "kind": "level",
+   "parent": null
+  },
+  {
+   "id": "L1.QM",
+   "title": "Quantitative Methods",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.QM.01",
+   "title": "What returns are and what they're made of",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.02",
+   "title": "Kinds of return and how to calculate them",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.03",
+   "title": "Comparing returns with benchmarks and indexes",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.04",
+   "title": "Valuing future cash flows today",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.05",
+   "title": "Describing returns: centre, spread, shape and co-movement",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.06",
+   "title": "Probability distributions for prices and returns",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.07",
+   "title": "Sampling, confidence and testing ideas with data",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.08",
+   "title": "A portfolio's return and risk",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.09",
+   "title": "Simulating prices and returns",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.10",
+   "title": "Fitting a straight line to financial data",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.QM.11",
+   "title": "Data science and AI in investing",
+   "kind": "module",
+   "parent": "L1.QM"
+  },
+  {
+   "id": "L1.ECO",
+   "title": "Economics",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.ECO.01",
+   "title": "How firms compete in different market structures",
+   "kind": "module",
+   "parent": "L1.ECO"
+  },
+  {
+   "id": "L1.ECO.02",
+   "title": "The business cycle and how we measure it",
+   "kind": "module",
+   "parent": "L1.ECO"
+  },
+  {
+   "id": "L1.ECO.03",
+   "title": "Government taxing and spending",
+   "kind": "module",
+   "parent": "L1.ECO"
+  },
+  {
+   "id": "L1.ECO.04",
+   "title": "Central banks and interest rates",
+   "kind": "module",
+   "parent": "L1.ECO"
+  },
+  {
+   "id": "L1.ECO.05",
+   "title": "Geopolitics and the institutions of world trade",
+   "kind": "module",
+   "parent": "L1.ECO"
+  },
+  {
+   "id": "L1.ECO.06",
+   "title": "Why countries trade, and barriers to trade",
+   "kind": "module",
+   "parent": "L1.ECO"
+  },
+  {
+   "id": "L1.ECO.07",
+   "title": "Capital flows and currency markets",
+   "kind": "module",
+   "parent": "L1.ECO"
+  },
+  {
+   "id": "L1.ECO.08",
+   "title": "Working with exchange rates",
+   "kind": "module",
+   "parent": "L1.ECO"
+  },
+  {
+   "id": "L1.CF",
+   "title": "Corporate Issuers",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.CF.01",
+   "title": "Business forms and who owns companies",
+   "kind": "module",
+   "parent": "L1.CF"
+  },
+  {
+   "id": "L1.CF.02",
+   "title": "Lenders, shareholders and other stakeholders",
+   "kind": "module",
+   "parent": "L1.CF"
+  },
+  {
+   "id": "L1.CF.03",
+   "title": "Governance: conflicts and how companies manage them",
+   "kind": "module",
+   "parent": "L1.CF"
+  },
+  {
+   "id": "L1.CF.04",
+   "title": "Working capital and staying liquid",
+   "kind": "module",
+   "parent": "L1.CF"
+  },
+  {
+   "id": "L1.CF.05",
+   "title": "Choosing which projects to invest in",
+   "kind": "module",
+   "parent": "L1.CF"
+  },
+  {
+   "id": "L1.CF.06",
+   "title": "Mixing debt and equity",
+   "kind": "module",
+   "parent": "L1.CF"
+  },
+  {
+   "id": "L1.CF.07",
+   "title": "How businesses make money",
+   "kind": "module",
+   "parent": "L1.CF"
+  },
+  {
+   "id": "L1.FSA",
+   "title": "Financial Statement Analysis",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.FSA.01",
+   "title": "What financial analysis is for and where its information comes from",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.02",
+   "title": "Reading the income statement",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.03",
+   "title": "Reading the balance sheet",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.04",
+   "title": "Building and linking the cash flow statement",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.05",
+   "title": "Analysing cash flows and free cash flow",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.06",
+   "title": "Inventory accounting and its effects",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.07",
+   "title": "Long-lived and intangible assets",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.08",
+   "title": "Leases, pensions and pay in shares",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.09",
+   "title": "Income taxes in the accounts",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.10",
+   "title": "How trustworthy the numbers are",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.11",
+   "title": "Ratio analysis and DuPont",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.FSA.12",
+   "title": "Building a simple forecast model",
+   "kind": "module",
+   "parent": "L1.FSA"
+  },
+  {
+   "id": "L1.EQ",
+   "title": "Equity Investments",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.EQ.01",
+   "title": "What a share is",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.02",
+   "title": "Share classes and voting",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.03",
+   "title": "How shares are issued and traded",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.04",
+   "title": "Where shareholders' returns come from",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.05",
+   "title": "Price versus value",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.06",
+   "title": "Valuing a company from its future cash",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.07",
+   "title": "Valuing with multiples and peers",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.08",
+   "title": "Forecast models for valuation",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.09",
+   "title": "Sizing up an industry",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.10",
+   "title": "Sizing up a company",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.11",
+   "title": "Reading an analyst's report",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.EQ.12",
+   "title": "Required return from risk models",
+   "kind": "module",
+   "parent": "L1.EQ"
+  },
+  {
+   "id": "L1.FI",
+   "title": "Fixed Income",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.FI.01",
+   "title": "What a bond is",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.02",
+   "title": "Bond cash flows and bond types",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.03",
+   "title": "How bonds are issued and traded",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.04",
+   "title": "Company borrowing markets",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.05",
+   "title": "Government borrowing markets",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.06",
+   "title": "Bond prices and yields",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.07",
+   "title": "Yield and spread measures for fixed-rate bonds",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.08",
+   "title": "Yield and spread measures for floating-rate debt",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.09",
+   "title": "The yield curve: spot, par and forward rates",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.10",
+   "title": "How rate changes affect bond returns",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.11",
+   "title": "Duration",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.12",
+   "title": "Convexity and portfolio measures",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.13",
+   "title": "Curve-based and real-world risk measures",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.14",
+   "title": "Credit risk basics",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.15",
+   "title": "Lending to governments: credit analysis",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.16",
+   "title": "Lending to companies: credit analysis",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.17",
+   "title": "Pooling loans into securities",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.18",
+   "title": "Asset-backed securities",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.FI.19",
+   "title": "Mortgage-backed securities",
+   "kind": "module",
+   "parent": "L1.FI"
+  },
+  {
+   "id": "L1.DER",
+   "title": "Derivatives",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.DER.01",
+   "title": "What derivatives are and where they trade",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.02",
+   "title": "Forwards, futures, swaps and options",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.03",
+   "title": "Who uses derivatives and why",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.04",
+   "title": "Arbitrage, replication and carrying costs",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.05",
+   "title": "Pricing forward contracts",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.06",
+   "title": "Pricing futures",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.07",
+   "title": "Pricing swaps",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.08",
+   "title": "What drives option values",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.09",
+   "title": "Put-call parity",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.DER.10",
+   "title": "A one-step binomial option model",
+   "kind": "module",
+   "parent": "L1.DER"
+  },
+  {
+   "id": "L1.ALT",
+   "title": "Alternative Investments",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.ALT.01",
+   "title": "What makes an investment \"alternative\"",
+   "kind": "module",
+   "parent": "L1.ALT"
+  },
+  {
+   "id": "L1.ALT.02",
+   "title": "Measuring alternative returns and fees",
+   "kind": "module",
+   "parent": "L1.ALT"
+  },
+  {
+   "id": "L1.ALT.03",
+   "title": "Private equity and private debt",
+   "kind": "module",
+   "parent": "L1.ALT"
+  },
+  {
+   "id": "L1.ALT.04",
+   "title": "Real estate and infrastructure",
+   "kind": "module",
+   "parent": "L1.ALT"
+  },
+  {
+   "id": "L1.ALT.05",
+   "title": "Commodities, farmland and timber",
+   "kind": "module",
+   "parent": "L1.ALT"
+  },
+  {
+   "id": "L1.ALT.06",
+   "title": "Hedge funds",
+   "kind": "module",
+   "parent": "L1.ALT"
+  },
+  {
+   "id": "L1.ALT.07",
+   "title": "Digital assets",
+   "kind": "module",
+   "parent": "L1.ALT"
+  },
+  {
+   "id": "L1.PM",
+   "title": "Portfolio Management",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.PM.01",
+   "title": "Risk, return and diversification",
+   "kind": "module",
+   "parent": "L1.PM"
+  },
+  {
+   "id": "L1.PM.02",
+   "title": "Market risk, CAPM and performance measures",
+   "kind": "module",
+   "parent": "L1.PM"
+  },
+  {
+   "id": "L1.PM.03",
+   "title": "The portfolio approach and the asset management industry",
+   "kind": "module",
+   "parent": "L1.PM"
+  },
+  {
+   "id": "L1.PM.04",
+   "title": "Planning a portfolio around goals and limits",
+   "kind": "module",
+   "parent": "L1.PM"
+  },
+  {
+   "id": "L1.PM.05",
+   "title": "Behavioural biases",
+   "kind": "module",
+   "parent": "L1.PM"
+  },
+  {
+   "id": "L1.PM.06",
+   "title": "Managing risk",
+   "kind": "module",
+   "parent": "L1.PM"
+  },
+  {
+   "id": "L1.ETH",
+   "title": "Ethical and Professional Standards",
+   "kind": "area",
+   "parent": "L1"
+  },
+  {
+   "id": "L1.ETH.01",
+   "title": "Ethics and trust in investing",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.02",
+   "title": "The profession's code and standards",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.03",
+   "title": "Professionalism",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.04",
+   "title": "Fair and honest markets",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.05",
+   "title": "Duties to clients",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.06",
+   "title": "Duties to employers",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.07",
+   "title": "Research and recommendations",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.08",
+   "title": "Conflicts of interest",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.09",
+   "title": "Responsibilities of members and candidates",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L1.ETH.10",
+   "title": "Applying the standards",
+   "kind": "module",
+   "parent": "L1.ETH"
+  },
+  {
+   "id": "L2",
+   "title": "Level II",
+   "kind": "level",
+   "parent": null
+  },
+  {
+   "id": "L3",
+   "title": "Level III",
+   "kind": "level",
+   "parent": null
+  }
+ ],
+ "topics": [
+  {
+   "id": "L1.FSA.03.accounting-equation",
+   "title": "The accounting equation",
+   "module": "L1.FSA.03",
+   "stage": 1,
+   "prereqs": [],
+   "star": "balance-sheet",
+   "aliases": [
+    "balance sheet equation",
+    "assets equal liabilities plus equity"
+   ],
+   "summary": "Everything a company owns was paid for by lenders or by its owners.",
+   "status": "approved",
+   "body": "Assets = liabilities + equity. Every transaction keeps the two sides equal, which is why the\nstatement is called a balance sheet."
+  },
+  {
+   "id": "L1.FSA.11.current-ratio",
+   "title": "Current ratio",
+   "module": "L1.FSA.11",
+   "stage": 2,
+   "prereqs": [
+    "L1.FSA.03.accounting-equation"
+   ],
+   "star": "liquidity-solvency",
+   "aliases": [
+    "working capital ratio"
+   ],
+   "summary": "Current assets divided by current liabilities, a first test of whether bills due this year can be paid.",
+   "status": "approved",
+   "body": "Current ratio = current assets / current liabilities. Above 1 means short-term assets cover\nshort-term debts on paper; how comfortable that is depends on how quickly those assets turn into cash."
+  },
+  {
+   "id": "L1.FSA.11.quick-ratio",
+   "title": "Quick ratio",
+   "module": "L1.FSA.11",
+   "stage": 2,
+   "prereqs": [
+    "L1.FSA.11.current-ratio"
+   ],
+   "star": "liquidity-solvency",
+   "aliases": [
+    "acid-test ratio"
+   ],
+   "summary": "A stricter current ratio that counts only cash, short-term investments and receivables.",
+   "status": "approved",
+   "body": "Quick ratio = (cash + short-term marketable investments + receivables) / current liabilities.\nInventory and prepaid expenses are left out because they can't be turned into cash quickly or reliably."
+  }
+ ],
+ "content": [
+  {
+   "id": "L1.FSA.11.current-ratio.explainer",
+   "title": "Reading the current ratio",
+   "type": "concept",
+   "topics": [
+    "L1.FSA.11.current-ratio"
+   ],
+   "skills": [
+    "calculate",
+    "interpret"
+   ],
+   "source": "own words, written as a starter example",
+   "status": "approved",
+   "body": "The current ratio compares what a company expects to turn into cash within a year with what it\nmust pay within a year.\n\n**Formula:** current assets / current liabilities\n\n**Reading it**\n- Below 1: the bills due this year are bigger than the assets that turn into cash this year.\n- Around 1.5 to 2: a common comfort zone for many industrial companies.\n- Very high: safe, but it can mean idle cash or slow-moving inventory.\n\nCompare it with the company's own history and its peers rather than a single rule of thumb. A\ngrocery chain that collects cash at the till can run safely below 1."
+  },
+  {
+   "id": "L1.FSA.11.quick-ratio.worked-example",
+   "title": "Current versus quick ratio, worked",
+   "type": "example",
+   "topics": [
+    "L1.FSA.11.current-ratio",
+    "L1.FSA.11.quick-ratio"
+   ],
+   "skills": [
+    "calculate"
+   ],
+   "source": "own words, written as a starter example",
+   "status": "approved",
+   "body": "A retailer reports (in $ millions): cash 40, receivables 60, inventory 200, prepaid expenses 10,\ncurrent liabilities 250.\n\n1. Current assets = 40 + 60 + 200 + 10 = 310\n2. Current ratio = 310 / 250 = **1.24**\n3. Quick assets = 40 + 60 = 100\n4. Quick ratio = 100 / 250 = **0.40**\n\nThe gap between 1.24 and 0.40 says the retailer's liquidity rests on selling its inventory."
+  }
+ ],
+ "questions": [
+  {
+   "id": "L1.FSA.03.accounting-equation.q01",
+   "topic": "L1.FSA.03.accounting-equation",
+   "format": "mcq",
+   "difficulty": 1,
+   "skills": [
+    "recall"
+   ],
+   "answer": "B",
+   "source": "own words, written as a starter example",
+   "status": "approved",
+   "stem": "A company borrows $1,000 from a bank and keeps the money as cash. What happens to its balance sheet?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Assets rise by $1,000 and equity rises by $1,000",
+     "why": "Borrowing creates a debt to the bank, not a stake for the owners."
+    },
+    {
+     "key": "B",
+     "text": "Assets rise by $1,000 and liabilities rise by $1,000",
+     "why": "Cash goes up, and so does what the company owes. Both sides grow by the same amount."
+    },
+    {
+     "key": "C",
+     "text": "Assets stay the same and liabilities rise by $1,000",
+     "why": "The cash received is a new asset, so assets can't stay the same."
+    }
+   ],
+   "explanation": "Every transaction keeps assets equal to liabilities plus equity. A loan adds cash on one side and\nan equal debt on the other."
+  },
+  {
+   "id": "L1.FSA.11.current-ratio.q01",
+   "topic": "L1.FSA.11.current-ratio",
+   "format": "numeric",
+   "difficulty": 1,
+   "skills": [
+    "calculate"
+   ],
+   "answer": 1.6,
+   "tolerance": 0.01,
+   "unit": "x",
+   "source": "own words, written as a starter example",
+   "status": "approved",
+   "stem": "A company has current assets of $480 million and current liabilities of $300 million.\nWhat is its current ratio?",
+   "options": [],
+   "explanation": "Current ratio = 480 / 300 = 1.6. The company holds $1.60 of short-term assets for every $1 due within a year."
+  },
+  {
+   "id": "L1.FSA.11.current-ratio.q02",
+   "topic": "L1.FSA.11.current-ratio",
+   "format": "mcq",
+   "difficulty": 2,
+   "skills": [
+    "interpret",
+    "judge"
+   ],
+   "answer": "C",
+   "source": "own words, written as a starter example",
+   "status": "draft",
+   "stem": "A supermarket chain reports a current ratio of 0.8. Which reading is most reasonable?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It will probably miss its bill payments this year",
+     "why": "Tempting, since it's below 1, but it ignores how fast this business collects cash."
+    },
+    {
+     "key": "B",
+     "text": "The ratio is too low to tell us anything",
+     "why": "The ratio is informative; it just has to be read against the business model."
+    },
+    {
+     "key": "C",
+     "text": "It may be fine, because customers pay at the till while suppliers are paid later",
+     "why": "Grocers turn stock into cash fast and pay suppliers on credit, so they often run below 1 safely."
+    }
+   ],
+   "explanation": "A current ratio below 1 is a warning only when cash comes in slower than bills go out. Supermarkets\nsell for cash within days and pay suppliers in weeks, so a low ratio is normal for them."
+  },
+  {
+   "id": "L1.FSA.11.quick-ratio.q01",
+   "topic": "L1.FSA.11.quick-ratio",
+   "format": "ordering",
+   "difficulty": 2,
+   "skills": [
+    "recall",
+    "judge"
+   ],
+   "answer": [
+    "C",
+    "A",
+    "D",
+    "B"
+   ],
+   "source": "own words, written as a starter example",
+   "status": "approved",
+   "stem": "Order these current assets from the quickest to turn into cash to the slowest.",
+   "options": [
+    {
+     "key": "A",
+     "text": "Accounts receivable"
+    },
+    {
+     "key": "B",
+     "text": "Prepaid expenses"
+    },
+    {
+     "key": "C",
+     "text": "Cash"
+    },
+    {
+     "key": "D",
+     "text": "Inventory"
+    }
+   ],
+   "explanation": "Cash already is cash. Receivables become cash when customers pay. Inventory must first be sold, and\nthen often becomes a receivable. Prepaid expenses never turn back into cash, which is why the quick\nratio leaves both inventory and prepaids out."
+  }
+ ],
+ "stats": {
+  "topics": 3,
+  "content": 2,
+  "questions": 4,
+  "approvedQuestions": 3,
+  "topicsWithoutQuestions": [],
+  "questionsByArea": {
+   "L1.FSA": 4
+  }
+ }
+}

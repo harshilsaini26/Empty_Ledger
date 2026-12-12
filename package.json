@@ -10,7 +10,9 @@
     "test": "vitest run",
     "data:practice": "cd pipeline && python3 build_practice.py",
     "coverage:hidden": "tsx scripts/coverage.ts",
-    "check:originality": "tsx scripts/originality.ts"
+    "check:originality": "tsx scripts/originality.ts",
+    "kms:check": "tsx scripts/kms.ts check",
+    "kms:build": "tsx scripts/kms.ts build"
   },
   "dependencies": {
     "katex": "^0.16.47",

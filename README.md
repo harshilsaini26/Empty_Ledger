@@ -32,6 +32,7 @@ lib/game/            XP, badges, question generators
 lib/learn/           lesson content
 lib/research/        paper content and the models behind the research labs
 lib/bogleheads/      Bogleheads chapters and their calculators
+kms/                 knowledge base: tagged topics, content and questions -> kms.json (npm run kms:build)
 ```
 
 The site is fully static: pages are generated from `pipeline/data` at build time, which keeps it
