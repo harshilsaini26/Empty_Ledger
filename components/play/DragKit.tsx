@@ -59,7 +59,7 @@ export function useDragDrop({
         const edge = Math.min(80, r.height * 0.12);
         // The sticky tray covers the bottom of the board, so scrolling down happens in a band
         // just above it, and only once the chip has been lifted clear of the tray.
-        const tray = sc.querySelector<HTMLElement>("[data-drop=tray], [data-drop=pool]")?.getBoundingClientRect();
+        const tray = sc.querySelector<HTMLElement>("[data-tray]")?.getBoundingClientRect();
         const floor = tray && tray.top > r.top + r.height * 0.4 ? Math.min(r.bottom, tray.top) : r.bottom;
         const top = r.top + edge;
         const bot = floor - edge;
@@ -181,5 +181,17 @@ export function Floating({ drag, chip }: { drag: DragState | null; chip: PlayChi
       <ChipFace chip={chip} />
     </div>,
     document.body,
+  );
+}
+
+/** A chip that has been placed correctly: green, ticked and no longer draggable. */
+export function LockedChip({ chip, landed, where }: { chip: PlayChip; landed?: boolean; where: string }) {
+  const amt = chipAmount(chip);
+  return (
+    <span className={`pg-chip is-locked ${landed ? "bs-landed" : ""}`} role="img" aria-label={`${chip.label} ${amt}, correct, locked in ${where}`}>
+      <span aria-hidden className="pg-tick">✓</span>
+      {chip.label && <span className="pg-label">{chip.label}</span>}
+      {amt && <span className={`num font-mono ${chip.label ? "pg-amt" : "font-bold"}`}>{amt}</span>}
+    </span>
   );
 }

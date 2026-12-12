@@ -18,8 +18,10 @@ export interface PlayChip {
 export interface SortChip extends PlayChip {
   /** The bucket it belongs in. */
   answer: string;
-  /** Shown after it lands (instant mode) or when the stage is solved. */
+  /** Shown once it lands in the right bucket. */
   why?: string;
+  /** A nudge for the Hint button. Never names the bucket. */
+  hint?: string;
 }
 
 export interface Bucket {
@@ -38,8 +40,6 @@ export interface SortStage {
   intro: string;
   buckets: Bucket[];
   chips: SortChip[];
-  /** true: a wrong drop bounces back straight away. false: chips land anywhere and the totals tell you. */
-  instant: boolean;
   /** Show a balance beam comparing left buckets with right buckets. */
   balance?: { left: string; right: string };
   /** Text for the solved state. */
@@ -63,6 +63,8 @@ export interface Puzzle {
   answer: string[];
   pool: PlayChip[];
   why: string;
+  /** A nudge for the Hint button. Never gives the answer away. */
+  hint?: string;
 }
 
 export interface EquationStage {
