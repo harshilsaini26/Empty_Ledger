@@ -1,0 +1,132 @@
+# The fixed curriculum skeleton: Level > topic area > learning module.
+# One line per node: <id> <title>. A node's parent must appear above it.
+# Concepts are NOT listed here: each concept is a file in topics/, named <module id>.<concept-slug>.md.
+# Level I module titles are our own paraphrase and match lib/map/curriculum.ts (a test keeps them in step).
+# Add Level II and III areas and modules here when their content arrives.
+
+L1          Level I
+
+L1.QM       Quantitative Methods
+L1.QM.01    What returns are and what they're made of
+L1.QM.02    Kinds of return and how to calculate them
+L1.QM.03    Comparing returns with benchmarks and indexes
+L1.QM.04    Valuing future cash flows today
+L1.QM.05    Describing returns: centre, spread, shape and co-movement
+L1.QM.06    Probability distributions for prices and returns
+L1.QM.07    Sampling, confidence and testing ideas with data
+L1.QM.08    A portfolio's return and risk
+L1.QM.09    Simulating prices and returns
+L1.QM.10    Fitting a straight line to financial data
+L1.QM.11    Data science and AI in investing
+
+L1.ECO      Economics
+L1.ECO.01   How firms compete in different market structures
+L1.ECO.02   The business cycle and how we measure it
+L1.ECO.03   Government taxing and spending
+L1.ECO.04   Central banks and interest rates
+L1.ECO.05   Geopolitics and the institutions of world trade
+L1.ECO.06   Why countries trade, and barriers to trade
+L1.ECO.07   Capital flows and currency markets
+L1.ECO.08   Working with exchange rates
+
+L1.CF       Corporate Issuers
+L1.CF.01    Business forms and who owns companies
+L1.CF.02    Lenders, shareholders and other stakeholders
+L1.CF.03    Governance: conflicts and how companies manage them
+L1.CF.04    Working capital and staying liquid
+L1.CF.05    Choosing which projects to invest in
+L1.CF.06    Mixing debt and equity
+L1.CF.07    How businesses make money
+
+L1.FSA      Financial Statement Analysis
+L1.FSA.01   What financial analysis is for and where its information comes from
+L1.FSA.02   Reading the income statement
+L1.FSA.03   Reading the balance sheet
+L1.FSA.04   Building and linking the cash flow statement
+L1.FSA.05   Analysing cash flows and free cash flow
+L1.FSA.06   Inventory accounting and its effects
+L1.FSA.07   Long-lived and intangible assets
+L1.FSA.08   Leases, pensions and pay in shares
+L1.FSA.09   Income taxes in the accounts
+L1.FSA.10   How trustworthy the numbers are
+L1.FSA.11   Ratio analysis and DuPont
+L1.FSA.12   Building a simple forecast model
+
+L1.EQ       Equity Investments
+L1.EQ.01    What a share is
+L1.EQ.02    Share classes and voting
+L1.EQ.03    How shares are issued and traded
+L1.EQ.04    Where shareholders' returns come from
+L1.EQ.05    Price versus value
+L1.EQ.06    Valuing a company from its future cash
+L1.EQ.07    Valuing with multiples and peers
+L1.EQ.08    Forecast models for valuation
+L1.EQ.09    Sizing up an industry
+L1.EQ.10    Sizing up a company
+L1.EQ.11    Reading an analyst's report
+L1.EQ.12    Required return from risk models
+
+L1.FI       Fixed Income
+L1.FI.01    What a bond is
+L1.FI.02    Bond cash flows and bond types
+L1.FI.03    How bonds are issued and traded
+L1.FI.04    Company borrowing markets
+L1.FI.05    Government borrowing markets
+L1.FI.06    Bond prices and yields
+L1.FI.07    Yield and spread measures for fixed-rate bonds
+L1.FI.08    Yield and spread measures for floating-rate debt
+L1.FI.09    The yield curve: spot, par and forward rates
+L1.FI.10    How rate changes affect bond returns
+L1.FI.11    Duration
+L1.FI.12    Convexity and portfolio measures
+L1.FI.13    Curve-based and real-world risk measures
+L1.FI.14    Credit risk basics
+L1.FI.15    Lending to governments: credit analysis
+L1.FI.16    Lending to companies: credit analysis
+L1.FI.17    Pooling loans into securities
+L1.FI.18    Asset-backed securities
+L1.FI.19    Mortgage-backed securities
+
+L1.DER      Derivatives
+L1.DER.01   What derivatives are and where they trade
+L1.DER.02   Forwards, futures, swaps and options
+L1.DER.03   Who uses derivatives and why
+L1.DER.04   Arbitrage, replication and carrying costs
+L1.DER.05   Pricing forward contracts
+L1.DER.06   Pricing futures
+L1.DER.07   Pricing swaps
+L1.DER.08   What drives option values
+L1.DER.09   Put-call parity
+L1.DER.10   A one-step binomial option model
+
+L1.ALT      Alternative Investments
+L1.ALT.01   What makes an investment "alternative"
+L1.ALT.02   Measuring alternative returns and fees
+L1.ALT.03   Private equity and private debt
+L1.ALT.04   Real estate and infrastructure
+L1.ALT.05   Commodities, farmland and timber
+L1.ALT.06   Hedge funds
+L1.ALT.07   Digital assets
+
+L1.PM       Portfolio Management
+L1.PM.01    Risk, return and diversification
+L1.PM.02    Market risk, CAPM and performance measures
+L1.PM.03    The portfolio approach and the asset management industry
+L1.PM.04    Planning a portfolio around goals and limits
+L1.PM.05    Behavioural biases
+L1.PM.06    Managing risk
+
+L1.ETH      Ethical and Professional Standards
+L1.ETH.01   Ethics and trust in investing
+L1.ETH.02   The profession's code and standards
+L1.ETH.03   Professionalism
+L1.ETH.04   Fair and honest markets
+L1.ETH.05   Duties to clients
+L1.ETH.06   Duties to employers
+L1.ETH.07   Research and recommendations
+L1.ETH.08   Conflicts of interest
+L1.ETH.09   Responsibilities of members and candidates
+L1.ETH.10   Applying the standards
+
+L2          Level II
+L3          Level III
