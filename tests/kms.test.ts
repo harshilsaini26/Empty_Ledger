@@ -87,6 +87,12 @@ describe("buildKms", () => {
     expect(e).toMatch(/q1.md: topic L1.FSA.11.a is not a topic/);
     expect(e).toMatch(/c1.md: topic L1.FSA.11.gone is not a topic/);
   });
+  it("reads an optional hint and sorts multi answers", () => {
+    const body = "Pick?\n\n- A) a\n- B) b\n- C) c\n\n## Hint\nThink.\n\n## Explanation\nE";
+    const r = buildKms(TAX, [topic("L1.FSA.11.a"), question("q1", "format: multi\nanswer: [C, A]\n", body)], refs);
+    expect(r.errors).toEqual([]);
+    expect(r.index.questions[0]).toMatchObject({ hint: "Think.", answer: ["A", "C"], explanation: "E" });
+  });
   it("checks answers against the format", () => {
     const t = topic("L1.FSA.11.a");
     expect(errs([t, question("q1", "format: mcq\nanswer: C\n", MCQ)])).toMatch(/one of the option letters \(A, B\)/);
@@ -97,5 +103,8 @@ describe("buildKms", () => {
     expect(errs([t, question("q1", "format: mcq\nanswer: A\n", "Stem?\n\n- A) one\n- B) two\nstray line")])).toMatch(/Explanation/);
     expect(errs([t, question("q1", "format: mcq\nanswer: A\ncompany: ZZZ\n", MCQ)])).toMatch(/company "ZZZ"/);
     expect(errs([t, question("q1", "format: mcq\nanswer: A\ntolerance: 1\n", MCQ)])).toMatch(/numeric questions only/);
+    expect(errs([t, question("q1", "format: multi\nanswer: [C, A]\n", items)])).toBe("");
+    expect(errs([t, question("q1", "format: multi\nanswer: [A, D]\n", items)])).toMatch(/each correct option letter once/);
+    expect(errs([t, question("q1", "format: mcq\nanswer: A\n", MCQ.replace("## Explanation", "## Notes"))])).toMatch(/unknown section/);
   });
 });

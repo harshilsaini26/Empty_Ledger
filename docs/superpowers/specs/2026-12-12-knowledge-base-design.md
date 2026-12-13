@@ -83,10 +83,10 @@ Body: free Markdown.
 |---|---|---|
 | `id` | yes | |
 | `topic` | yes | exactly one topic id |
-| `format` | yes | `mcq`, `numeric` or `ordering` |
+| `format` | yes | `mcq`, `multi` (select all that apply), `numeric` or `ordering` |
 | `difficulty` | yes | 1 to 3 within the topic's stage |
 | `skills` | yes | one or more of `recall`, `calculate`, `interpret`, `judge` |
-| `answer` | yes | mcq: a letter (`B`). numeric: a number (`1.6`). ordering: letters in order (`[C, A, D, B]`) |
+| `answer` | yes | mcq: a letter (`B`). multi: every correct letter (`[A, C, D]`). numeric: a number (`1.6`). ordering: letters in order (`[C, A, D, B]`) |
 | `tolerance` | no | numeric only: allowed absolute error (default 0.5% of the answer) |
 | `unit` | no | numeric only: `x`, `%`, `$m`, ... |
 | `company` | no | a loaded ticker (S&P 50 or practice company) for company-based games |
@@ -102,6 +102,9 @@ The question text (stem).
   Why: optional, why it's tempting or wrong
 - B) Second option
   Why: ...
+
+## Hint
+Optional nudge shown before the answer.
 
 ## Explanation
 Why the answer is right.

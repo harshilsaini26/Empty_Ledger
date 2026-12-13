@@ -94,12 +94,25 @@ function fields(fm: FrontMatter, where: string, errors: string[]) {
 }
 
 function splitQuestionBody(body: string, where: string, errors: string[]) {
-  const lines = body.split("\n");
-  const ex = lines.findIndex((l) => /^##\s+explanation\s*$/i.test(l.trim()));
-  if (ex < 0) errors.push(`${where}: needs an "## Explanation" section`);
-  const head = ex < 0 ? lines : lines.slice(0, ex);
-  const explanation = ex < 0 ? "" : lines.slice(ex + 1).join("\n").trim();
-  if (ex >= 0 && !explanation) errors.push(`${where}: the Explanation section is empty`);
+  // Sections: everything before the first "## " heading is the stem and options; then
+  // an optional "## Hint" and a required "## Explanation".
+  const head: string[] = [];
+  const sections: Record<string, string[]> = {};
+  let cur: string[] = head;
+  for (const line of body.split("\n")) {
+    const h = /^##\s+(.+?)\s*$/.exec(line.trim());
+    if (h) {
+      const name = h[1].toLowerCase();
+      if (name !== "hint" && name !== "explanation") errors.push(`${where}: unknown section "## ${h[1]}" (use Hint or Explanation)`);
+      if (name in sections) errors.push(`${where}: "## ${h[1]}" appears twice`);
+      cur = sections[name] = [];
+    } else cur.push(line);
+  }
+  if (!sections.explanation) errors.push(`${where}: needs an "## Explanation" section`);
+  const explanation = (sections.explanation ?? []).join("\n").trim();
+  if (sections.explanation && !explanation) errors.push(`${where}: the Explanation section is empty`);
+  const hint = (sections.hint ?? []).join("\n").trim();
+  if (sections.hint && !hint) errors.push(`${where}: the Hint section is empty`);
   const options: Option[] = [];
   const stem: string[] = [];
   for (const line of head) {
@@ -107,10 +120,10 @@ function splitQuestionBody(body: string, where: string, errors: string[]) {
     const w = WHY.exec(line);
     if (o) options.push({ key: o[1], text: o[2].trim() });
     else if (w && options.length) options[options.length - 1].why = w[1].trim();
-    else if (options.length && line.trim()) errors.push(`${where}: text after the options must go under "## Explanation": "${line.trim()}"`);
+    else if (options.length && line.trim()) errors.push(`${where}: text after the options must go under "## Hint" or "## Explanation": "${line.trim()}"`);
     else if (!options.length) stem.push(line);
   }
-  return { stem: stem.join("\n").trim(), options, explanation };
+  return { stem: stem.join("\n").trim(), options, explanation, hint };
 }
 
 const TOPIC_KEYS = ["id", "title", "stage", "prereqs", "star", "aliases", "summary", "status"];
@@ -175,7 +188,7 @@ export function buildKms(taxonomyText: string, files: SourceFile[], refs: Refs):
     } else if (folder === "questions") {
       r.unknown(QUESTION_KEYS);
       const format = r.oneOf("format", FORMATS);
-      const { stem, options, explanation } = splitQuestionBody(body, where, errors);
+      const { stem, options, explanation, hint } = splitQuestionBody(body, where, errors);
       if (!stem) errors.push(`${where}: the question text (stem) is empty`);
       const keys = options.map((o) => o.key);
       if (new Set(keys).size !== keys.length) errors.push(`${where}: option letters repeat`);
@@ -190,6 +203,12 @@ export function buildKms(taxonomyText: string, files: SourceFile[], refs: Refs):
         if (options.length) errors.push(`${where}: numeric questions have no options`);
         if (typeof raw !== "number") errors.push(`${where}: answer must be a number`);
         else answer = raw;
+      } else if (format === "multi") {
+        if (options.length < 3) errors.push(`${where}: multi needs at least three "- A) ..." options`);
+        const picks = Array.isArray(raw) ? raw : [];
+        if (!picks.length || new Set(picks).size !== picks.length || picks.some((k) => !keys.includes(k)))
+          errors.push(`${where}: answer must list each correct option letter once, e.g. [A, C]`);
+        else answer = [...picks].sort();
       } else if (format === "ordering") {
         if (options.length < 3) errors.push(`${where}: ordering needs at least three "- A) ..." items`);
         const order = Array.isArray(raw) ? raw : [];
@@ -207,7 +226,7 @@ export function buildKms(taxonomyText: string, files: SourceFile[], refs: Refs):
         id, topic: r.str("topic") ?? "", format: format ?? "mcq", difficulty: r.num("difficulty", 1, 3) ?? 1,
         skills: r.manyOf("skills", SKILLS), answer, ...(typeof tol === "number" ? { tolerance: tol } : {}),
         ...(unit ? { unit } : {}), ...(company ? { company } : {}),
-        source: r.str("source") ?? "", status, stem, options, explanation,
+        source: r.str("source") ?? "", status, stem, options, ...(hint ? { hint } : {}), explanation,
       });
     } else {
       warnings.push(`${where}: skipped (not in topics/, content/ or questions/)`);
